@@ -327,6 +327,8 @@ async function autoThreads(slots, max) {
   const due = (data.items || [])
     .filter((x) => slots.includes(x.slot) && x.date <= kstDate() && x.date >= kstDate(Date.now() - 2 * 86400e3))
     .filter((x) => x.status === "approved" || ((x.status || "draft") === "draft" && !blank(x.text)))
+    // 오늘 글 먼저(밀린 지난 초안이 오늘 글 자리를 먹지 않게), 같은 날은 목록 순서대로
+    .map((x, i) => [x, i]).sort((a, b) => b[0].date.localeCompare(a[0].date) || a[1] - b[1]).map(([x]) => x)
     .slice(0, max);
   const done = [];
   for (const it of due) {
@@ -619,6 +621,8 @@ async function handleCron(headers, which = "threads") {
   if (which === "morning") {
     await safe("threads", () => autoThreads(["am"], 1));
     await safe("insta", autoInstaStart);
+  } else if (which === "threads-pm") {
+    await safe("threads", () => autoThreads(["pm"], 1));
   } else if (which === "insta") {
     await safe("insta", autoInstaPublish);
   } else if (which === "metrics") {
@@ -627,7 +631,7 @@ async function handleCron(headers, which = "threads") {
     await safe("youtube", () => require("./youtube.js").autoUpload());
     await safe("reach", async () => (await reachGet()).items.length);
   } else {
-    await safe("threads", () => autoThreads(["noon", "pm"], 2));
+    await safe("threads", () => autoThreads(["noon"], 2));
     await safe("insta", autoInstaPublish);
   }
   return out;

@@ -23,19 +23,23 @@
     },
     {
       "path": "/api/cron/morning",
-      "schedule": "30 23 * * *"
+      "schedule": "0 23 * * *"
     },
     {
       "path": "/api/cron/threads",
-      "schedule": "30 3 * * *"
+      "schedule": "0 3 * * *"
+    },
+    {
+      "path": "/api/cron/threads-pm",
+      "schedule": "0 5 * * *"
     },
     {
       "path": "/api/cron/insta",
-      "schedule": "30 9 * * *"
+      "schedule": "0 9 * * *"
     },
     {
       "path": "/api/cron/insta",
-      "schedule": "30 12 * * *"
+      "schedule": "0 12 * * *"
     },
     {
       "path": "/api/cron/metrics",
