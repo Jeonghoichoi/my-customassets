@@ -1,16 +1,20 @@
 {
  "cards": {
   "p03": {
-   "status": "pending",
+   "status": "posted",
    "container": "18016781444766522",
-   "at": "2026-11-29T00:30:03.507Z"
+   "at": "2026-11-29T00:30:03.507Z",
+   "url": "https://www.instagram.com/p/DgTi62nDB5Y/",
+   "mediaId": "18118589714599665",
+   "postedAt": "2026-11-29T03:43:38.370Z"
   }
  },
  "reels": {
   "d1126": {
-   "status": "pending",
+   "status": "error",
    "container": "18016781468766522",
-   "at": "2026-11-29T00:30:05.855Z"
+   "at": "2026-11-29T00:30:05.855Z",
+   "error": "Error: Media upload has failed with error code 2207052"
   }
  }
 }
