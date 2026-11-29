@@ -470,6 +470,81 @@ async function autoMetrics() {
   return { threads: res.threads.length, insta: res.insta.length, youtube: res.youtube.length, errors: res.errors };
 }
 
+// ── 먼저 다가가기 (매일 아침 목록) ──
+// 좋아요·댓글은 노아 님이 직접 눌러요(자동 좋아요는 플랫폼이 계정을 제한해서 안 해요). 서버는 '누구에게 갈지' 목록만 만들어요:
+// ① 내 쓰레드 글에 달린 답글 ② 내 인스타 게시물 댓글 ③ 쓰레드 키워드 검색(최근 글). threads 브랜치 reach.json 에 하루 한 번 저장,
+// 댓글 초안(drafts)은 아침 예약 작업이 같은 파일에 채워요
+const REACH = "reach.json";
+const REACH_Q = ["배당주", "재테크", "미국주식", "SCHD", "직장인 부업"];
+const reachLinks = () => [
+  ...REACH_Q.map((q) => ({ pl: "threads", q, url: `https://www.threads.com/search?q=${encodeURIComponent(q)}&serp_type=default&filter=recent` })),
+  ...REACH_Q.map((q) => ({ pl: "insta", q, url: `https://www.instagram.com/explore/tags/${encodeURIComponent(q.replace(/\s+/g, ""))}/` })),
+];
+const short = (t) => String(t || "").replace(/\s+/g, " ").trim().slice(0, 220);
+async function reachBuild(old = {}) {
+  const out = { date: kstDate(), at: new Date().toISOString(), items: [], errors: [], links: reachLinks(), drafts: old.date === kstDate() ? old.drafts || {} : {} };
+  const seen = new Set();
+  let me = "";
+  const add = (x) => {
+    const k = `${x.pl}:${x.id}`;
+    if (!x.id || seen.has(k) || (me && x.user === me)) return;
+    seen.add(k);
+    out.items.push(x);
+  };
+  if (cfg().th.token) {
+    me = (await th("/me", { fields: "username" }, "GET").catch(() => ({}))).username || "";
+    // ① 내 글 답글 (최근 3일, 최대 6개 글)
+    try {
+      const { data } = await loadStore();
+      const mine = (data.items || []).filter((x) => x.status === "posted" && x.postId && x.date >= kstDate(Date.now() - 3 * 86400e3)).slice(-6);
+      for (const p of mine) {
+        const j = await th(`/${p.postId}/replies`, { fields: "id,text,username,permalink,timestamp" }, "GET");
+        (j.data || []).forEach((r) => add({ kind: "reply", pl: "threads", id: r.id, user: r.username, text: short(r.text), url: r.permalink, at: r.timestamp, on: p.id }));
+      }
+    } catch (e) {
+      out.errors.push(`쓰레드 내 글 답글: ${e.message}`);
+    }
+  }
+  // ② 인스타 내 게시물 댓글 (최근 6개)
+  try {
+    const c = cfg().ig;
+    if (c.token && c.user) {
+      const list = await ig(`/${c.user}/media`, { fields: "id,permalink", limit: "6" }, "GET");
+      for (const m of list.data || []) {
+        const j = await ig(`/${m.id}/comments`, { fields: "id,text,username,timestamp" }, "GET");
+        (j.data || []).filter((r) => Date.now() - new Date(r.timestamp) < 7 * 86400e3).forEach((r) => add({ kind: "comment", pl: "insta", id: r.id, user: r.username, text: short(r.text), url: m.permalink, at: r.timestamp }));
+      }
+    }
+  } catch (e) {
+    out.errors.push(`인스타 댓글: ${e.message}`);
+  }
+  // ③ 쓰레드 키워드 검색 (48시간 안 글, 링크·광고 글 빼고 키워드당 3개)
+  if (cfg().th.token) {
+    for (const q of REACH_Q) {
+      try {
+        const j = await th("/keyword_search", { q, search_type: "RECENT", fields: "id,text,permalink,timestamp,username" }, "GET");
+        (j.data || [])
+          .filter((r) => r.permalink && Date.now() - new Date(r.timestamp) < 48 * 3600e3 && String(r.text || "").length > 20 && !/https?:|협찬|광고|오픈채팅|리딩방/.test(r.text))
+          .slice(0, 3)
+          .forEach((r) => add({ kind: "search", pl: "threads", q, id: r.id, user: r.username, text: short(r.text), url: r.permalink, at: r.timestamp }));
+      } catch (e) {
+        out.errors.push(`쓰레드 검색(${q}): ${e.message}`);
+        break; // 권한이 없으면 키워드마다 같은 오류라 한 번만
+      }
+    }
+  }
+  // 내 글에 온 사람 먼저, 그다음 검색 글 — 하루 12명까지
+  out.items = out.items.filter((x) => x.kind !== "search").concat(out.items.filter((x) => x.kind === "search")).slice(0, 12);
+  return out;
+}
+async function reachGet(force) {
+  const { data: old, sha } = await loadStore(REACH).catch(() => ({ data: {}, sha: null }));
+  if (!force && old.date === kstDate()) return old;
+  const fresh = await reachBuild(old);
+  await saveStore(fresh, sha, `먼저 다가가기 ${fresh.date} (${fresh.items.length}명)`, REACH).catch(() => {});
+  return fresh;
+}
+
 async function handleCron(headers, which = "threads") {
   checkCron(headers);
   const out = {};
@@ -487,6 +562,7 @@ async function handleCron(headers, which = "threads") {
     await safe("metrics", autoMetrics);
   } else if (which === "youtube") {
     await safe("youtube", () => require("./youtube.js").autoUpload());
+    await safe("reach", async () => (await reachGet()).items.length);
   } else {
     await safe("threads", () => autoThreads(["noon", "pm"], 2));
     await safe("insta", autoInstaPublish);
@@ -517,6 +593,8 @@ async function status() {
 async function handleSns(path, headers) {
   if (path === "sns/status") return status();
   if (path === "sns/threads/drafts") return drafts();
+  if (path === "sns/reach") return reachGet(false);
+  if (path === "sns/reach/refresh") return reachGet(true);
   if (path === "sns/insta/items") return { ...instaList(), auto: (await loadStore(AUTO).catch(() => ({ data: {} }))).data };
   const k = path.match(/^sns\/insta\/skip\/((?:cards|reels):[\w-]{1,40})$/);
   if (k) return instaSkip(k[1]);
