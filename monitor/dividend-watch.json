@@ -1,23 +1,24 @@
 {
-  "updatedAt": "2026-11-27",
-  "lastFullScan": "2026-11-25",
-  "notes": "첫 실행: 2026-11-25 기준선(11/3 Simply Safe Dividends 수익률)으로 시작. 11/26 실행에서 11/25 종가를 확인할 수 있는 날짜 맞는 시세 페이지를 찾지 못해 수익률·배수는 기준선 값 유지(미확인). 11/26은 미국 추수감사절 휴장. 11/27 실행: 11/25 종가 기준 재계산(PEP는 공식 4PM 시세, MKC·MZTI는 장 마감 뒤 표시값으로 '공식 종가 표기 없음' 주석).",
+  "updatedAt": "2026-11-30",
+  "lastFullScan": "2026-11-30",
+  "notes": "첫 실행: 2026-11-25 기준선(11/3 Simply Safe Dividends 수익률)으로 시작. 11/26 실행에서 11/25 종가를 확인할 수 있는 날짜 맞는 시세 페이지를 찾지 못해 수익률·배수는 기준선 값 유지(미확인). 11/26은 미국 추수감사절 휴장. 11/27 실행: 11/25 종가 기준 재계산(PEP는 공식 4PM 시세, MKC·MZTI는 장 마감 뒤 표시값으로 '공식 종가 표기 없음' 주석). 11/30 실행(월요일 전체 스캔): 11/27(반일장) 종가로 재계산, 5년 평균은 Simply Safe Dividends 11/25 종가 기준 값으로 갱신. 전체 스캔에서 BRO 새로 '관찰' 진입.",
   "lastAlert": {
-    "date": null,
+    "date": "2026-11-30",
     "ratios": {
-      "MKC": 1.82,
-      "PEP": 1.44,
-      "MZTI": 1.78
+      "MKC": 1.8,
+      "PEP": 1.32,
+      "MZTI": 1.77,
+      "BRO": 1.39
     }
   },
   "stocks": {
     "MKC": {
       "name": "맥코믹",
       "streak": 41,
-      "yield": 4.09,
-      "avgYield": 2.25,
-      "ratio": 1.82,
-      "priceDate": "2026-11-25 (49.89, Fox Business 'Last Updated Nov 25 3:59 PM' 표시값·전일 49.04 +0.86. 공식 종가 표기 아님, roic.ai는 49.85로 약간 다름 — 어느 값이든 배수 1.82)",
+      "yield": 4.11,
+      "avgYield": 2.28,
+      "ratio": 1.8,
+      "priceDate": "2026-11-27 (49.66, financialcontent 'Official Closing Price Nov 27' 표시값; Fox 'Closed Market' 49.68 — 어느 값이든 배수 1.80)",
       "revenueDownYears10": 0,
       "revenueCagr5": null,
       "revenueAsOf": "기준선",
@@ -30,12 +31,14 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "통과",
-      "check": "2026-11-27: 11/17 배당 증액 1차 출처(PR Newswire) 확인, 증액 연수 41로 정정. 새 실적·매출 가이던스 변경 확인 안 됨(2차 기사에 FY26 보고 순매출 +13~17% 재확인 언급, 1차 출처 미확인).",
+      "check": "2026-11-30: 연 $2.04 ÷ 49.66 = 4.11% / 2.28%(SSD 11/25 기준) = 1.80배. 새 실적·가이던스·배당 변경 확인 안 됨. SSD 목록은 증액 40년으로 표기, 회사 발표 41년 유지.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 2.25%, 기준선)",
         "https://finviz.com/news/424367/mccormick-announces-increase-in-quarterly-dividend",
         "https://www.foxbusiness.com/quote?stockTicker=MKC",
-        "https://www.roic.ai/quote/MKC:US"
+        "https://www.roic.ai/quote/MKC:US",
+        "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed",
+        "https://markets.financialcontent.com/wss/quote?Symbol=ny%3Amkc"
       ],
       "dividend": {
         "quarterly": 0.51,
@@ -49,10 +52,10 @@
     "PEP": {
       "name": "펩시코",
       "streak": 54,
-      "yield": 4.11,
-      "avgYield": 3.08,
-      "ratio": 1.34,
-      "priceDate": "2026-11-25 (143.93, financialcontent 4:00 PM EST Nov 25 시세)",
+      "yield": 4.09,
+      "avgYield": 3.1,
+      "ratio": 1.32,
+      "priceDate": "2026-11-27 (144.60, Fox Business 'Closed Market' Last Updated Nov 27 1:00 PM 표시값, 전일 143.93 +0.67)",
       "revenueDownYears10": 1,
       "revenueCagr5": null,
       "revenueAsOf": "기준선 (감소 2016)",
@@ -73,20 +76,22 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "통과(주의)",
-      "check": "2026-11-27: 11/25 종가 143.93 확인 → 연 $5.92 기준 4.11% / 3.08% = 1.34배. 기준선 1.44배에서 0.10 하락(알림 기준 0.2 미만), 1.3배 기준선에 근접. 새 실적·가이던스 변경 확인 안 됨.",
+      "check": "2026-11-30: 연 $5.92 ÷ 144.60 = 4.09% / 3.10%(SSD 11/25 기준, 기존 3.08) = 1.32배. 지난 알림(1.44) 대비 -0.12, 1.3배 기준선에 근접. 새 실적·가이던스 변경 확인 안 됨.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 3.08%, 기준선)",
         "https://markets.financialcontent.com/wss/quote?Symbol=NQ%3APEP",
-        "https://www.pepsico.com/newsroom/press-releases/2026/pepsico-declares-quarterly-dividend-1126"
+        "https://www.pepsico.com/newsroom/press-releases/2026/pepsico-declares-quarterly-dividend-1126",
+        "https://www.simplysafedividends.com/world-of-dividends/posts/41-2026-dividend-kings-list-all-59-ranked-analyzed",
+        "https://www.foxbusiness.com/quote?stockTicker=PEP"
       ]
     },
     "MZTI": {
       "name": "마르체티",
       "streak": 64,
-      "yield": 3.71,
-      "avgYield": 2.06,
-      "ratio": 1.8,
-      "priceDate": "2026-11-25 (113.26, massive.com 'As of 7:30:05 PM EST Nov 25' 15분 지연 표시값. 공식 종가 표기 아님)",
+      "yield": 3.67,
+      "avgYield": 2.07,
+      "ratio": 1.77,
+      "priceDate": "2026-11-27 (114.53, massive.com 'At close · 15-minute delayed' as of 1:23 PM EST Nov 27 표시값, 전일 113.26. 공식 종가 표기 아님)",
       "revenueDownYears10": 0,
       "revenueCagr5": null,
       "revenueAsOf": "기준선",
@@ -106,11 +111,13 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "관찰",
-      "check": "2026-11-27: 새 분기 배당 $1.05×4=$4.20 기준 4.20/113.26 = 3.71% / 2.06% = 1.80배(기준선 1.78). 새 실적·가이던스 변경 확인 안 됨.",
+      "check": "2026-11-30: 연 $4.20 ÷ 114.53 = 3.67% / 2.07%(SSD 11/25 기준) = 1.77배. 새 실적·가이던스 변경 확인 안 됨.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 2.06%, 기준선)",
         "https://massive.com/quote/mzti.md",
-        "https://www.sec.gov/Archives/edgar/data/0000057515/000005751526000032/mzti-20261111.htm"
+        "https://www.sec.gov/Archives/edgar/data/0000057515/000005751526000032/mzti-20261111.htm",
+        "https://www.simplysafedividends.com/world-of-dividends/posts/41-2026-dividend-kings-list-all-59-ranked-analyzed",
+        "https://massive.com/quote/mzti.md"
       ]
     },
     "CLX": {
@@ -119,7 +126,12 @@
       "reason": "매출 조건 탈락 (기준선)",
       "sources": [
         "기준선"
-      ]
+      ],
+      "yield": 4.51,
+      "avgYield": 3.36,
+      "ratio": 1.34,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값) — 요약본 값, 미확인",
+      "check": "2026-11-30 전체 스캔: 배수만 갱신, 매출 조건 탈락 유지"
     },
     "BF.B": {
       "name": "브라운포맨",
@@ -127,7 +139,12 @@
       "reason": "매출 조건 탈락 (기준선)",
       "sources": [
         "기준선"
-      ]
+      ],
+      "yield": 3.18,
+      "avgYield": 1.81,
+      "ratio": 1.76,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값)",
+      "check": "2026-11-30 전체 스캔: 배수만 갱신, 매출 조건 탈락 유지"
     },
     "HRL": {
       "name": "호멜푸드",
@@ -135,7 +152,12 @@
       "reason": "매출 조건 탈락 (기준선)",
       "sources": [
         "기준선"
-      ]
+      ],
+      "yield": 5.11,
+      "avgYield": 3.55,
+      "ratio": 1.44,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값) — 요약본 값, 미확인",
+      "check": "2026-11-30 전체 스캔: 배수만 갱신, 매출 조건 탈락 유지"
     },
     "FUL": {
       "name": "H.B. 풀러",
@@ -143,7 +165,12 @@
       "reason": "매출 조건 탈락 (기준선)",
       "sources": [
         "기준선"
-      ]
+      ],
+      "yield": 1.97,
+      "avgYield": 1.19,
+      "ratio": 1.66,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값) — 요약본 값, 미확인",
+      "check": "2026-11-30 전체 스캔: 배수만 갱신, 매출 조건 탈락 유지"
     },
     "BDX": {
       "name": "벡톤디킨슨",
@@ -151,7 +178,160 @@
       "reason": "매출 조건 탈락 (기준선)",
       "sources": [
         "기준선"
+      ],
+      "yield": 1.92,
+      "avgYield": 1.61,
+      "ratio": 1.19,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값)",
+      "check": "2026-11-30 전체 스캔: 배수만 갱신, 매출 조건 탈락 유지"
+    },
+    "BRO": {
+      "name": "브라운앤브라운",
+      "streak": 33,
+      "yield": 0.92,
+      "avgYield": 0.66,
+      "ratio": 1.39,
+      "priceDate": "2026-11-27 (78.35, Fox Business 'Closed Market' Last Updated Nov 27 12:59 PM 표시값; 11/25 종가 78.43)",
+      "revenueDownYears10": 0,
+      "revenueCagr5": 17.2,
+      "revenueAsOf": "FY2025 (5.76B, FY2020 2.61B), stockanalysis",
+      "guidance": {
+        "text": "3분기 실적 발표(10/26)에 연간 매출·EPS 가이던스 없음 (3분기 유기적 +1.2%, 9개월 +0.3%)",
+        "date": "2026-10-26",
+        "clear": false,
+        "cut": false,
+        "epsCut": false
+      },
+      "dividend": {
+        "quarterly": 0.18,
+        "annual": 0.72,
+        "declared": "2026-10-21",
+        "record": "2026-11-04",
+        "pay": "2026-11-11",
+        "note": "$0.165→$0.18(+9%), 회사 발표상 33년 연속 증액"
+      },
+      "lastEarnings": "2026-10-26 3분기",
+      "status": "관찰",
+      "check": "2026-11-30 전체 스캔에서 신규: 증액 33년·배수 1.39·매출 10년 감소 0번 → 3개 충족, 매출 가이던스 숫자 범위 없음으로 '관찰'.",
+      "sources": [
+        "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed",
+        "https://stockanalysis.com/stocks/bro/revenue/",
+        "https://www.sec.gov/Archives/edgar/data/0000079282/000119312526432142/bro-ex99_1.htm",
+        "https://finviz.com/news/405988/brown-brown-inc-announces-9-increase-in-quarterly-cash-dividend-rate",
+        "https://www.foxbusiness.com/quote?stockTicker=BRO"
+      ]
+    },
+    "ALB": {
+      "name": "앨버말",
+      "streak": 31,
+      "yield": 2.01,
+      "avgYield": 1.17,
+      "ratio": 1.72,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값)",
+      "revenueDownYears10": 4,
+      "revenueCagr5": 10.4,
+      "revenueAsOf": "FY2025, stockanalysis (감소 2016·2020·2024·2025)",
+      "guidance": {
+        "text": "미확인",
+        "date": null,
+        "clear": null,
+        "cut": null,
+        "epsCut": null
+      },
+      "lastEarnings": "미확인",
+      "status": "제외",
+      "check": "2026-11-30 전체 스캔: 배수 1.72이나 매출 감소 4번으로 탈락",
+      "sources": [
+        "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed",
+        "https://stockanalysis.com/stocks/alb/revenue/"
+      ]
+    },
+    "ROP": {
+      "name": "로퍼 테크놀로지스",
+      "streak": 33,
+      "yield": 0.83,
+      "avgYield": 0.59,
+      "ratio": 1.41,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값)",
+      "revenueDownYears10": 2,
+      "revenueCagr5": 14.5,
+      "revenueAsOf": "FY2025, stockanalysis (감소 2019·2020)",
+      "guidance": {
+        "text": "10/22 3분기 8-K에 매출 범위 없음(2차 기사: 총 8% 이상·유기적 약 6% 유지), 조정 DEPS $22.35~22.40으로 상향",
+        "date": "2026-10-22",
+        "clear": false,
+        "cut": false,
+        "epsCut": false
+      },
+      "lastEarnings": "미확인",
+      "status": "제외",
+      "check": "2026-11-30 전체 스캔: 배수 1.41이나 매출 감소 2번, 매출 가이던스 숫자 범위 미확인 → 2개만 충족",
+      "sources": [
+        "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed",
+        "https://stockanalysis.com/stocks/rop/revenue/",
+        "https://www.sec.gov/Archives/edgar/data/0000882835/000088283526000042/a2026q3earningsrelease.htm"
+      ]
+    },
+    "UVV": {
+      "name": "유니버설",
+      "streak": 56,
+      "yield": 10.2,
+      "avgYield": 6.11,
+      "ratio": 1.67,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값) — 요약본 값, 미확인",
+      "revenueDownYears10": 4,
+      "revenueCagr5": 8.1,
+      "revenueAsOf": "FY2026(3월 결산), stockanalysis (감소 FY17·18·20·26)",
+      "guidance": {
+        "text": "미확인",
+        "date": null,
+        "clear": null,
+        "cut": null,
+        "epsCut": null
+      },
+      "lastEarnings": "미확인",
+      "status": "제외",
+      "check": "2026-11-30 전체 스캔: 매출 감소 4번으로 탈락 (수익률·평균은 페이지 요약본 값, 미확인)",
+      "sources": [
+        "https://www.simplysafedividends.com/world-of-dividends/posts/41-2026-dividend-kings-list-all-59-ranked-analyzed",
+        "https://stockanalysis.com/stocks/uvv/revenue/"
+      ]
+    },
+    "SCL": {
+      "name": "스테판",
+      "streak": 59,
+      "yield": 2.47,
+      "avgYield": 1.86,
+      "ratio": 1.33,
+      "priceDate": "2026-11-25 종가 (SSD 목록 값) — 요약본 값, 미확인",
+      "revenueDownYears10": 4,
+      "revenueCagr5": 4.5,
+      "revenueAsOf": "FY2025, stockanalysis (감소 2016·2019·2023·2024)",
+      "guidance": {
+        "text": "미확인",
+        "date": null,
+        "clear": null,
+        "cut": null,
+        "epsCut": null
+      },
+      "lastEarnings": "미확인",
+      "status": "제외",
+      "check": "2026-11-30 전체 스캔: 매출 감소 4번으로 탈락 (수익률·평균은 페이지 요약본 값, 미확인)",
+      "sources": [
+        "https://www.simplysafedividends.com/world-of-dividends/posts/41-2026-dividend-kings-list-all-59-ranked-analyzed",
+        "https://stockanalysis.com/stocks/scl/revenue/"
       ]
     }
+  },
+  "nearWatch": {
+    "asOf": "2026-11-25 종가 (SSD 목록), 배수 1.2~1.3 구간",
+    "MSEX": 1.23,
+    "ABT": 1.22,
+    "AOS": 1.21,
+    "CWT": 1.21,
+    "RLI": 1.2,
+    "KMB": 1.24,
+    "GPC": 1.22,
+    "note": "KMB·GPC는 페이지 요약본 값(미확인)"
   }
 }
