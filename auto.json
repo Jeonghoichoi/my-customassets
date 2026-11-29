@@ -9,5 +9,21 @@
    "postedAt": "2026-11-29T03:43:38.370Z"
   }
  },
- "reels": {}
+ "reels": {},
+ "cross": {
+  "tiktok": {
+   "d1126": {
+    "status": "posted",
+    "url": "https://www.tiktok.com/@baedangchef/video/7713566038297791751",
+    "at": "2026-11-29T12:16:15Z"
+   }
+  },
+  "clip": {
+   "d1126": {
+    "status": "error",
+    "error": "clip.naver.com이 크롬 확장 안전 제한으로 열리지 않음",
+    "at": "2026-11-29T12:16:15Z"
+   }
+  }
+ }
 }
