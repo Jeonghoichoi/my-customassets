@@ -84,4 +84,19 @@ const SCENES = {
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
 };
-module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${SCENES[k]()}</svg>`;
+// 보유 종목 보드: "port:0,1" → 0·1번 줄 강조. 종목·수량은 노아 님이 알려 준 것만 (2026-11-29), 월 배당은 공개 배당 자료로 계산
+const PORT = [["유나이티드헬스", "100주"], ["펩시", "20주"], ["구글", "10주 +매주 1"], ["마이크로소프트", "10주 +매주 1"], ["SCHD", "700주"], ["JEPQ", "350주"], ["월 배당 (세전)", "약 47만 원"], ["홈디포", "올라서 매도"], ["보험주·버크셔", "헤지용"]];
+function port(hl) {
+  const F = `font-family="Noto Sans CJK KR"`;
+  const rows = PORT.map(([n, v], i) => {
+    const y = 124 + i * 62, on = hl.includes(i), dim = hl.length && !on;
+    return `<g opacity="${dim ? 0.38 : 1}">${on ? `<rect x="44" y="${y - 44}" width="572" height="58" rx="12" fill="#C9A646"/>` : ""}
+      <text x="66" y="${y}" font-size="33" font-weight="${on ? 900 : 700}" fill="${on ? "#fff" : INK}" ${F}>${n}</text>
+      <text x="596" y="${y}" font-size="33" font-weight="900" text-anchor="end" fill="${on ? "#fff" : INK}" ${F}${i === 7 ? ' text-decoration="line-through"' : ""}>${v}</text></g>`;
+  }).join("");
+  return `<rect x="24" y="10" width="612" height="690" rx="22" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <text x="330" y="62" font-size="36" font-weight="900" text-anchor="middle" fill="${INK}" ${F}>내 배당 포트</text>
+    <line x1="60" y1="80" x2="600" y2="80" stroke="#E5DDD0" stroke-width="3"/>${rows}
+    <g transform="translate(490,500) scale(.6)">${person({ e: "happy", m: "smile", arm: "thumb" })}</g>`;
+}
+module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
