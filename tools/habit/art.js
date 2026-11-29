@@ -63,6 +63,26 @@ const SCENES = {
   trade: () => `${desk}${person({ e: "wide", m: "grin", arm: "desk" })}
     ${bubble(80, 170, 150, "매수", "#E5484D", "#fff")}${bubble(570, 170, 150, "매도", "#3B82F6", "#fff")}${bubble(100, 330, 150, "매수", "#E5484D", "#fff")}${bubble(550, 330, 150, "매도", "#3B82F6", "#fff")}
     <text x="400" y="110" font-size="44" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">도파민 ↑ 일상 재미 ↓</text>`,
+  // 떨어지는 날 = 담는 날 (파란 하락 차트 + 장바구니)
+  dip: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
+    <g transform="translate(60,150)"><rect width="250" height="190" rx="14" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <polyline points="20,40 70,70 110,60 160,120 220,160" fill="none" stroke="#3182F6" stroke-width="7"/><circle cx="220" cy="160" r="10" fill="#3182F6"/></g>
+    ${bubble(80, 370, 230, "추매 타이밍 ✓", "#C9A646", "#fff")}`,
+  // 50 → 100 목표 카드
+  goal: () => `${desk}${person({ e: "normal", m: "smile", arm: "desk" })}
+    <g transform="translate(500,300) rotate(5)"><rect width="240" height="280" rx="10" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <text x="120" y="50" font-size="28" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">월 배당</text>
+    <text x="120" y="120" font-size="46" font-weight="900" text-anchor="middle" fill="#aaa" text-decoration="line-through" font-family="Noto Sans CJK KR">50만 ✓</text>
+    <text x="120" y="160" font-size="34" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">↓</text>
+    <text x="120" y="230" font-size="58" font-weight="900" text-anchor="middle" fill="#C9A646" font-family="Noto Sans CJK KR">100만</text></g>`,
+  // 월 100 × 12 = 연 1,200
+  salary: () => `${desk}${person({ e: "happy", m: "smile", arm: "desk" })}
+    <g transform="translate(470,170)"><rect width="290" height="250" rx="14" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <text x="145" y="60" font-size="34" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">월 100만 원</text>
+    <text x="145" y="120" font-size="34" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">× 12개월</text>
+    <line x1="30" y1="145" x2="260" y2="145" stroke="${INK}" stroke-width="3"/>
+    <text x="145" y="215" font-size="50" font-weight="900" text-anchor="middle" fill="#C9A646" font-family="Noto Sans CJK KR">1,200만</text></g>
+    ${bubble(50, 480, 230, "연봉 +1,200", "#C9A646", "#fff")}`,
   rule: () => `${desk}${person({ e: "normal", m: "smile", arm: "desk" })}
     <g transform="translate(500,330) rotate(6)"><rect width="230" height="260" rx="10" fill="#fff" stroke="${INK}" stroke-width="4"/>
     <text x="115" y="50" font-size="28" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">내 기준</text>
