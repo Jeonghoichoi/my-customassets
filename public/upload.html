@@ -832,7 +832,8 @@
         const A = { cards: AUTOST.cards || {}, reels: AUTOST.reels || {} };
         for (const [id, v] of Object.entries(A.cards)) if (v.status === "posted" || v.status === "skipped") done[id] = done[id] || { url: v.url || "", skipped: v.status === "skipped" };
         for (const [id, v] of Object.entries(A.reels)) if (v.status === "posted" || v.status === "skipped") sdone[id] = { ...(sdone[id] || {}), reels: sdone[id]?.reels || { url: v.url || "", skipped: v.status === "skipped" } };
-        const autoNote = (v) => (v?.status === "pending" ? `<span class="state">⏳ 자동 게시 대기 · 12시 30분</span>` : v?.status === "error" ? `<span class="state err">자동 게시 실패 · ${esc(v.error || "")}</span>` : "");
+        const slotTxt = (t) => { const [h, m] = String(t || "12:30").split(":").map(Number); return `${h > 12 ? "오후 " + (h - 12) : h === 12 ? "낮 12" : "오전 " + h}시${m ? " " + m + "분" : ""}`; };
+        const autoNote = (v) => (v?.status === "pending" ? `<span class="state">⏳ 자동 게시 대기 · ${slotTxt(v.slot)}${v.slot ? " (반응 좋은 시간대)" : ""}</span>` : v?.status === "error" ? `<span class="state err">자동 게시 실패 · ${esc(v.error || "")}</span>` : "");
         show("#instaCard", true);
         const ready = snsOk("reels");
         const keep = store("instaPick", {});
@@ -865,7 +866,7 @@
             </div>
           </div>`;
         $("#instaList").innerHTML = `
-          <p class="muted">자동 운영 중이에요: 매일 아침 8시 30분에 준비해서 12시 30분에 카드뉴스 1개·릴스 1개(공개된 쇼츠)가 올라가요. 빼고 싶은 건 '자동 게시에서 빼기'를 눌러 주세요.</p>
+          <p class="muted">자동 운영 중이에요: 매일 아침 8시 30분에 준비해서 시간대별로 올려요 — 카드뉴스는 낮 12시 30분, 릴스(공개된 쇼츠)는 오후 9시 30분이 기본이고, 매주 성과·팔로워 접속 시간을 보고 12:30·18:30·21:30 중 더 좋은 시간으로 바꿔요. 빼고 싶은 건 '자동 게시에서 빼기'를 눌러 주세요.</p>
           <h3 class="isub">카드뉴스</h3>
           ${cardHtml || `<p class="muted">올릴 카드뉴스가 아직 없어요.</p>`}
           ${cardsDone.length ? `<details><summary>올린 카드뉴스 기록 · ${cardsDone.length}개</summary>${cardsDone.map((c) => `<p class="meta"><b>${esc(c.title)}</b> ${done[c.id].skipped ? `<span class="state">건너뜀</span>` : doneLine(done[c.id].url)}</p>`).join("")}</details>` : ""}

@@ -393,6 +393,7 @@ async function handle(path, headers = {}) {
     if (path === "cron/threads") return { status: 200, body: await handleCron(headers, "threads"), maxAge: 0 };
     if (path === "cron/morning") return { status: 200, body: await handleCron(headers, "morning"), maxAge: 0 };
     if (path === "cron/youtube") return { status: 200, body: await handleCron(headers, "youtube"), maxAge: 0 };
+    if (path === "cron/insta") return { status: 200, body: await handleCron(headers, "insta"), maxAge: 0 };
     if (path === "cron/metrics") return { status: 200, body: await handleCron(headers, "metrics"), maxAge: 0 };
     if (code && headers["x-access-code"] !== code)
       return { status: 401, body: { error: "접근 코드가 맞지 않아요." }, maxAge: 0 };

@@ -355,6 +355,17 @@ async function nextReel(state) {
     .filter((x) => x.kind !== "long" && x.video && !x.draft && pub.has(cleanTitle(x.title)) && !state.reels[x.id])
     .sort((a, b) => String(b.publishAt).localeCompare(String(a.publishAt)))[0] || null;
 }
+// 인스타 게시 시간대: 하루 여러 번 크론(12:30·18:30·21:30 KST)이 돌고, 항목마다 정해 둔 시간대가 되면 올려요.
+// 시간대는 playbook.json best_times.insta_cards / insta_reels (주간 분석이 성과·팔로워 접속 시간으로 고쳐요)를 따르고, 없으면 기본값
+const IG_SLOTS = ["12:30", "18:30", "21:30"];
+const IG_DEFAULT = { cards: "12:30", reels: "21:30" };
+async function igSlot(kind) {
+  const pb = (await loadStore("playbook.json").catch(() => ({ data: {} }))).data || {};
+  const want = (pb.best_times || {})[kind === "cards" ? "insta_cards" : "insta_reels"];
+  const t = [].concat(want || []).find((x) => IG_SLOTS.includes(x));
+  return t || IG_DEFAULT[kind];
+}
+const kstHour = (ms = Date.now()) => new Date(ms + 9 * 3600e3).getUTCHours();
 async function autoInstaStart() {
   const c = cfg().ig;
   if (!c.token || !c.user) return { skipped: "인스타 키 없음" };
@@ -366,7 +377,7 @@ async function autoInstaStart() {
   if (card) {
     try {
       const { container } = await instaStart(card.id);
-      st.cards[card.id] = { status: "pending", container, at: new Date().toISOString() };
+      st.cards[card.id] = { status: "pending", container, slot: await igSlot("cards"), at: new Date().toISOString() };
       out.card = card.id;
     } catch (e) {
       st.cards[card.id] = { status: "error", error: e.message, at: new Date().toISOString() };
@@ -376,7 +387,7 @@ async function autoInstaStart() {
   if (reel) {
     try {
       const { container } = await igStart(reel.id, { "x-sns-text": encodeURIComponent(reelCaption(reel)) });
-      st.reels[reel.id] = { status: "pending", container, at: new Date().toISOString() };
+      st.reels[reel.id] = { status: "pending", container, slot: await igSlot("reels"), at: new Date().toISOString() };
       out.reel = reel.id;
     } catch (e) {
       st.reels[reel.id] = { status: "error", error: e.message, at: new Date().toISOString() };
@@ -392,6 +403,10 @@ async function autoInstaPublish() {
   for (const kind of ["cards", "reels"]) {
     for (const [id, v] of Object.entries(st[kind] || {})) {
       if (v.status !== "pending") continue;
+      // 정해 둔 시간대 전이면 기다려요 (크론은 그 시간 안에서 조금 늦게 돌 수 있어서 '시'로 비교)
+      // 전날 준비한 게 남아 있으면(크론이 빠진 날) 컨테이너가 24시간 뒤 만료되니 시간대와 상관없이 올려요
+      const prepDay = v.at ? kstDate(new Date(v.at).getTime()) : kstDate();
+      if (v.slot && prepDay === kstDate() && kstHour() < Number(v.slot.slice(0, 2))) continue;
       changed = true;
       try {
         const c = await igCheck(v.container);
@@ -458,6 +473,16 @@ async function autoMetrics() {
   } catch (e) {
     res.errors.push(`인스타: ${e.message}`);
   }
+  // 인스타 팔로워 접속 시간대 (게시 시간대 고르는 근거, 시간은 메타 기준 태평양 시간이라 +17시간이 한국 시간)
+  try {
+    const c = cfg().ig;
+    if (c.token && c.user) {
+      const j = await ig(`/${c.user}/insights`, { metric: "online_followers", period: "lifetime" }, "GET");
+      res.instaOnline = { tz: "America/Los_Angeles", hours: j.data?.[0]?.values?.slice(-1)[0]?.value || {} };
+    }
+  } catch (e) {
+    res.errors.push(`인스타 접속 시간: ${e.message}`);
+  }
   // 유튜브
   try {
     res.youtube = await require("./youtube.js").stats();
@@ -482,7 +507,7 @@ const reachLinks = () => [
 ];
 const short = (t) => String(t || "").replace(/\s+/g, " ").trim().slice(0, 220);
 async function reachBuild(old = {}) {
-  const out = { date: kstDate(), at: new Date().toISOString(), items: [], errors: [], links: reachLinks(), drafts: old.date === kstDate() ? old.drafts || {} : {} };
+  const out = { date: kstDate(), at: new Date().toISOString(), items: [], errors: [], links: reachLinks(), drafts: old.date === kstDate() ? old.drafts || {} : {}, sent: old.date === kstDate() ? old.sent || {} : {} };
   const seen = new Set();
   let me = "";
   const add = (x) => {
@@ -537,6 +562,42 @@ async function reachBuild(old = {}) {
   out.items = out.items.filter((x) => x.kind !== "search").concat(out.items.filter((x) => x.kind === "search")).slice(0, 12);
   return out;
 }
+// 댓글 보내기: 노아 님이 앱에서 누른 것만 (초안은 reach.json drafts). 쓰레드는 그 글에 답글, 인스타는 내 게시물 댓글에 답글.
+// 좋아요는 공식 API가 없어서 직접 눌러요
+async function reachSend(key, headers = {}) {
+  const { data: r, sha } = await loadStore(REACH);
+  const x = (r.items || []).find((i) => `${i.pl}:${i.id}` === key);
+  if (!x) throw fail(404, "목록에 없는 글이에요. 새로고침해 주세요.");
+  r.sent = r.sent || {};
+  if (r.sent[key]) return { ok: true, already: true, ...r.sent[key] };
+  const edited = headers["x-sns-text"] ? decodeURIComponent(headers["x-sns-text"]) : "";
+  const text = String(edited || (r.drafts || {})[key] || "").trim();
+  if (!text) throw fail(400, "보낼 댓글 초안이 없어요.");
+  if (/https?:|#/.test(text)) throw fail(400, "링크·해시태그가 든 댓글은 보내지 않아요.");
+  let res;
+  if (x.pl === "threads") {
+    const { id: container } = await th(`/${cfg().th.user}/threads`, { media_type: "TEXT", text: text.slice(0, 500), reply_to_id: x.id });
+    let last;
+    for (let i = 0; i < 5 && !res; i++) {
+      try {
+        const j = await th(`/${cfg().th.user}/threads_publish`, { creation_id: container });
+        const p = await th(`/${j.id}`, { fields: "permalink" }, "GET").catch(() => ({}));
+        res = { id: j.id, url: p.permalink || "" };
+      } catch (e) {
+        last = e;
+        await sleep(2500);
+      }
+    }
+    if (!res) throw last;
+  } else {
+    const j = await ig(`/${x.id}/replies`, { message: text.slice(0, 300) });
+    res = { id: j.id, url: x.url };
+  }
+  const fresh = await loadStore(REACH);
+  fresh.data.sent = { ...(fresh.data.sent || {}), [key]: { ...res, text, at: new Date().toISOString() } };
+  await saveStore(fresh.data, fresh.sha, `먼저 다가가기 댓글 ${key}`, REACH).catch(() => {});
+  return { ok: true, ...res };
+}
 async function reachGet(force) {
   const { data: old, sha } = await loadStore(REACH).catch(() => ({ data: {}, sha: null }));
   if (!force && old.date === kstDate()) return old;
@@ -558,6 +619,8 @@ async function handleCron(headers, which = "threads") {
   if (which === "morning") {
     await safe("threads", () => autoThreads(["am"], 1));
     await safe("insta", autoInstaStart);
+  } else if (which === "insta") {
+    await safe("insta", autoInstaPublish);
   } else if (which === "metrics") {
     await safe("metrics", autoMetrics);
   } else if (which === "youtube") {
@@ -595,6 +658,8 @@ async function handleSns(path, headers) {
   if (path === "sns/threads/drafts") return drafts();
   if (path === "sns/reach") return reachGet(false);
   if (path === "sns/reach/refresh") return reachGet(true);
+  const rs = path.match(/^sns\/reach\/send\/((?:threads|insta):[\w-]{1,60})$/);
+  if (rs) return reachSend(rs[1], headers);
   if (path === "sns/insta/items") return { ...instaList(), auto: (await loadStore(AUTO).catch(() => ({ data: {} }))).data };
   const k = path.match(/^sns\/insta\/skip\/((?:cards|reels):[\w-]{1,40})$/);
   if (k) return instaSkip(k[1]);

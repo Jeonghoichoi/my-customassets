@@ -223,12 +223,13 @@
         const list = r.items || [];
         const n = list.filter((x) => done.includes(`${x.pl}:${x.id}`)).length;
         const rows = list.map((x) => {
-          const k = `${x.pl}:${x.id}`, ok = done.includes(k), d = (r.drafts || {})[k];
+          const k = `${x.pl}:${x.id}`, d = (r.drafts || {})[k], sent = (r.sent || {})[k], ok = done.includes(k) || Boolean(sent);
           return `<div class="ritem ${ok ? "ok" : ""}">
             <div class="rwho"><span class="chip">${x.pl === "insta" ? "인스타" : "쓰레드"}</span><b>@${esc(x.user)}</b><span class="muted">${esc(KIND[x.kind] || "")}${x.q ? ` · ${esc(x.q)}` : ""}</span></div>
             <p class="rtext">${esc(x.text)}</p>
-            ${d ? `<div class="rdraft">${esc(d)}</div>` : ""}
-            <div class="racts"><a class="main" href="${esc(x.url)}" target="_blank" rel="noopener">열어서 ♥</a>${d ? `<button data-rcopy="${esc(d)}">댓글 복사</button>` : ""}<button data-rdone="${esc(k)}">${ok ? "취소" : "했어요"}</button></div>
+            ${sent ? `<div class="rdraft">✓ 댓글 보냈어요: ${esc(sent.text)}${sent.url ? ` · <a href="${esc(sent.url)}" target="_blank" rel="noopener">보기</a>` : ""}</div>` : d ? `<textarea class="rdraft" data-rtext="${esc(k)}" rows="2" style="min-height:0;width:100%;border:0">${esc(d)}</textarea>` : ""}
+            <div class="racts"><a class="main" href="${esc(x.url)}" target="_blank" rel="noopener">열어서 ♥</a>${d && !sent ? `<button data-rsend="${esc(k)}">댓글 보내기</button>` : ""}<button data-rdone="${esc(k)}">${ok ? "취소" : "했어요"}</button></div>
+            <p class="err" data-rerr="${esc(k)}" hidden></p>
           </div>`;
         }).join("");
         const links = (r.links || []).map((l) => `<a href="${esc(l.url)}" target="_blank" rel="noopener">${l.pl === "insta" ? "인스타" : "쓰레드"} #${esc(l.q)}</a>`).join("");
@@ -237,10 +238,30 @@
           <summary><div><h2>먼저 다가가기</h2><p class="muted">좋아요는 직접 눌러요 · 내 글에 온 사람부터</p></div><span class="rcount">${n} / ${list.length || 0}</span></summary>
           <div class="rbar"><i style="width:${list.length ? Math.round((n / list.length) * 100) : 0}%"></i></div>
           ${list.length ? rows : `<p class="muted" style="margin-top:10px">오늘 목록이 비어 있어요. 아래 관심사 검색에서 최근 글 ${goal}개에 좋아요·댓글을 남겨 보세요.</p>`}
+          ${list.some((x) => (r.drafts || {})[`${x.pl}:${x.id}`] && !(r.sent || {})[`${x.pl}:${x.id}`]) ? `<button class="btn" data-rsendall>초안 있는 댓글 한 번에 보내기</button><p class="muted" style="margin-top:6px">좋아요는 공식 연동이 없어서 '열어서 ♥'로 직접 눌러요.</p>` : ""}
           <p class="muted" style="margin-top:12px"><b>관심사 검색으로 더 둘러보기</b></p><div class="rlinks">${links}</div>
           ${(r.errors || []).length ? `<p class="muted" style="margin-top:10px">못 가져온 것: ${esc(r.errors.join(" · "))}</p>` : ""}
           <button class="ghost" data-rrefresh>목록 새로 만들기</button>
         </details>`;
+      }
+      async function reachSend(keys) {
+        for (const k of keys) {
+          const box = document.querySelector(`[data-rtext="${CSS.escape(k)}"]`);
+          const text = (box ? box.value : (REACHD.drafts || {})[k] || "").trim();
+          const er = document.querySelector(`[data-rerr="${CSS.escape(k)}"]`);
+          const b = document.querySelector(`[data-rsend="${CSS.escape(k)}"]`);
+          if (b) { b.disabled = true; b.textContent = "보내는 중…"; }
+          try {
+            const r = await api(`sns/reach/send/${k}`, { "x-sns-text": encodeURIComponent(text) });
+            REACHD.sent = { ...(REACHD.sent || {}), [k]: { text, url: r.url } };
+          } catch (err) {
+            if (er) { er.textContent = err.message; er.hidden = false; }
+            if (b) { b.disabled = false; b.textContent = "다시 보내기"; }
+            if (keys.length > 1) break;
+            return;
+          }
+        }
+        renderReach(true);
       }
       async function loadReach(force) {
         try { REACHD = await api(force ? "sns/reach/refresh" : "sns/reach"); renderReach(force ? true : undefined); }
@@ -256,6 +277,13 @@
           Object.keys(all).filter((x) => x !== REACHD.date).sort().slice(0, -6).forEach((x) => delete all[x]);
           try { localStorage.setItem("reachDone", JSON.stringify(all)); } catch {}
           return renderReach(true);
+        }
+        const one = e.target.closest("[data-rsend]");
+        if (one) return reachSend([one.dataset.rsend]);
+        if (e.target.closest("[data-rsendall]")) {
+          const keys = (REACHD.items || []).map((x) => `${x.pl}:${x.id}`).filter((k) => (REACHD.drafts || {})[k] && !(REACHD.sent || {})[k]);
+          if (keys.length && confirm(`댓글 ${keys.length}개를 내 계정으로 바로 보내요. 보낼까요?`)) return reachSend(keys);
+          return;
         }
         const rf = e.target.closest("[data-rrefresh]");
         if (rf) { rf.disabled = true; rf.textContent = "만드는 중…"; loadReach(true); }

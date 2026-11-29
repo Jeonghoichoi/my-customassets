@@ -30,6 +30,14 @@
       "schedule": "30 3 * * *"
     },
     {
+      "path": "/api/cron/insta",
+      "schedule": "30 9 * * *"
+    },
+    {
+      "path": "/api/cron/insta",
+      "schedule": "30 12 * * *"
+    },
+    {
       "path": "/api/cron/metrics",
       "schedule": "0 11 * * 0"
     }
