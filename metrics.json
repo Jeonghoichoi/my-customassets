@@ -1,0 +1,597 @@
+{
+ "at": "2026-11-29T11:22:34.708Z",
+ "threads": [
+  {
+   "id": "2026-11-26-intro",
+   "date": "2026-11-26",
+   "slot": "pm",
+   "topic": "",
+   "series": "",
+   "auto": false,
+   "hook": "나는 주식을 살 때 8명한테 먼저 물어본다.",
+   "views": 407,
+   "likes": 3,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0
+  },
+  {
+   "id": "2026-11-27-pm",
+   "date": "2026-11-27",
+   "slot": "pm",
+   "topic": "재테크",
+   "series": "judge-buffett",
+   "auto": true,
+   "hook": "워렌 버핏은 싼 주식을 찾지 않는다.",
+   "views": 19,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0
+  },
+  {
+   "id": "2026-11-27-noon",
+   "date": "2026-11-27",
+   "slot": "noon",
+   "topic": "재테크",
+   "series": "",
+   "auto": true,
+   "hook": "결혼하고 알게 된 계산법",
+   "views": 55,
+   "likes": 0,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0
+  },
+  {
+   "id": "2026-11-28-noon",
+   "date": "2026-11-28",
+   "slot": "noon",
+   "topic": "주식공부",
+   "series": "philo-3",
+   "auto": false,
+   "hook": "이번 주 코스피, 이틀 만에 날씨가 뒤집혔다.",
+   "views": 38,
+   "likes": 1,
+   "replies": 0,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0
+  },
+  {
+   "id": "2026-11-29-am",
+   "date": "2026-11-29",
+   "slot": "am",
+   "topic": "배당주",
+   "series": "내 포트",
+   "auto": false,
+   "hook": "내 배당 포트 그대로 공개해 볼게.",
+   "views": 1063,
+   "likes": 4,
+   "replies": 6,
+   "reposts": 0,
+   "quotes": 0,
+   "shares": 0
+  }
+ ],
+ "insta": [
+  {
+   "id": "18035124092681371",
+   "type": "reel",
+   "at": "2026-11-29T05:59:40+0000",
+   "url": "https://www.instagram.com/reel/DgUImZgznFh/",
+   "hook": "코스피 5천 하루 만에 붕괴, −6%… 사이드카까지",
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "18118589714599665",
+   "type": "CAROUSEL_ALBUM",
+   "at": "2026-11-29T03:43:34+0000",
+   "url": "https://www.instagram.com/p/DgTi62nDB5Y/",
+   "hook": "왜 하필 '셰프'냐고요?",
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "18117508877118403",
+   "type": "reel",
+   "at": "2026-11-28T00:33:32+0000",
+   "url": "https://www.instagram.com/reel/DgQ-fAgO2lF/",
+   "hook": "같은 배당주인데 평생 11% 더 받는 법",
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "18349455874249376",
+   "type": "CAROUSEL_ALBUM",
+   "at": "2026-11-27T22:34:04+0000",
+   "url": "https://www.instagram.com/p/DgQw1joDfXp/",
+   "hook": "주식은 지루해야 돈이 된다고 생각해요.",
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "18086925743716248",
+   "type": "CAROUSEL_ALBUM",
+   "at": "2026-11-27T06:20:37+0000",
+   "url": "https://www.instagram.com/p/DgPBcASDVOg/",
+   "hook": "단타 성공률 10%, 그래서 저는 배당으로 갈아탔어요.",
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "17944512315384531",
+   "type": "reel",
+   "at": "2026-11-27T06:07:40+0000",
+   "url": "https://www.instagram.com/reel/DgO_7C_qYHn/",
+   "hook": "단타 성공률 10%도 안 됐다는 15년 투자자의 고백.",
+   "likes": 1,
+   "comments": 0
+  }
+ ],
+ "youtube": [
+  {
+   "id": "daHZ-Ba9kDk",
+   "title": "코스피 5천 하루 만에 붕괴, −6% 폭락장에서 제가 현금을 모으는 이유",
+   "publishedAt": "2026-11-28T23:00:18Z",
+   "duration": "PT5M20S",
+   "views": 5,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "MpSuPY7qACI",
+   "title": "코스피 5천 하루 만에 붕괴, −6%… 사이드카까지 | 11월 26일 시장 한 줄 #shorts",
+   "publishedAt": "2026-11-28T03:00:01Z",
+   "duration": "PT48S",
+   "views": 201,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "5qLnMdF2DrA",
+   "title": "같은 배당주인데 평생 11% 더 받는 법 #shorts",
+   "publishedAt": "2026-11-27T22:33:19Z",
+   "duration": "PT33S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "HCo6BJM07QU",
+   "title": "빅쇼트 마이클버리가 베팅을 접은 날 #shorts",
+   "publishedAt": "2026-11-27T22:33:14Z",
+   "duration": "PT34S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "KJd6UcPa6tw",
+   "title": "코스피 5천, 딱 하루 천하였습니다 (−6% 사이드카) #shorts",
+   "publishedAt": "2026-11-27T22:33:06Z",
+   "duration": "PT33S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "e5sP7U-sQDw",
+   "title": "어제 +31% 엔비디아, 오늘 −6%… 코스피는 5천 탈환 | 11월 25일 시장 한 줄 #shorts",
+   "publishedAt": "2026-11-26T03:00:21Z",
+   "duration": "PT48S",
+   "views": 26,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "f0zWP-rKDVE",
+   "title": "A 받으려고 1년 야근했는데, B랑 차이가 월 몇십만 원 #shorts",
+   "publishedAt": "2026-11-25T22:00:23Z",
+   "duration": "PT35S",
+   "views": 721,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "yOtqJORm4sw",
+   "title": "아빠는 16만 원에 다 팔고, 딸 계좌는 +520% #shorts",
+   "publishedAt": "2026-11-25T21:30:33Z",
+   "duration": "PT36S",
+   "views": 880,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "ULwnMtyi83k",
+   "title": "주식창을 덜 봤더니 회사 일을 더 잘하게 됐다 #shorts",
+   "publishedAt": "2026-11-25T21:30:31Z",
+   "duration": "PT35S",
+   "views": 523,
+   "likes": 3,
+   "comments": 0
+  },
+  {
+   "id": "mLB5Letx8lo",
+   "title": "고과 한 단계에 매달리면 안 되는 이유 | 월급 받는 직장인인 난 이렇게 한다",
+   "publishedAt": "2026-11-25T21:30:29Z",
+   "duration": "PT6M5S",
+   "views": 156,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "_CP60KCAf1M",
+   "title": "수익률 1%인데, 움직인 돈이 한 달 월급이었다 #shorts",
+   "publishedAt": "2026-11-25T21:30:01Z",
+   "duration": "PT36S",
+   "views": 454,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Jk0ZUBERdZ0",
+   "title": "아빠 계좌보다 딸 계좌가 더 번 이유 | 아이 계좌는 이렇게 시작하세요",
+   "publishedAt": "2026-11-24T21:30:17Z",
+   "duration": "PT6M32S",
+   "views": 55,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Ur0dmgZQXUc",
+   "title": "5천만 원 증여한 아이 계좌, 지금 얼마? 아빠도 모른다 #shorts",
+   "publishedAt": "2026-11-24T21:30:16Z",
+   "duration": "PT35S",
+   "views": 594,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "vD8nSBMnJgk",
+   "title": "2007년생 첫째는 반토막, 2009년생 둘째는 바닥에서 #shorts",
+   "publishedAt": "2026-11-24T21:30:09Z",
+   "duration": "PT36S",
+   "views": 1093,
+   "likes": 3,
+   "comments": 0
+  },
+  {
+   "id": "iqnFz8F-t8I",
+   "title": "검은 금요일에 판 사람이 월요일에 후회한 이유 | 젠슨황 왕의 귀환, 엔비디아 11일의 기록",
+   "publishedAt": "2026-11-24T10:00:07Z",
+   "duration": "PT5M58S",
+   "views": 5,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "AbNv9zTixB8",
+   "title": "버핏이 폭락 다음 해에 한 딱 한 가지 #shorts",
+   "publishedAt": "2026-11-24T08:55:35Z",
+   "duration": "PT35S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "BTsxWVbhL8Y",
+   "title": "나스닥 −5% 날, 절반도 안 빠진 주식들의 정체 #shorts",
+   "publishedAt": "2026-11-24T08:55:29Z",
+   "duration": "PT34S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "Qbo1sScKwJ0",
+   "title": "검은 금요일은 또 옵니다, 그날 할 일 3가지 #shorts",
+   "publishedAt": "2026-11-24T08:55:24Z",
+   "duration": "PT36S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "6-THGpXWq1M",
+   "title": "개미가 폭락장에서 돈 잃는 진짜 이유 (엔비디아 8천억 → 평가손 6조) #shorts",
+   "publishedAt": "2026-11-24T08:55:19Z",
+   "duration": "PT34S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "ZEYJpyKP4Iw",
+   "title": "\"다시는 주식 안 해요\" 금요일에 판 사람이 월요일에 더 아팠던 이유 #shorts",
+   "publishedAt": "2026-11-24T08:55:13Z",
+   "duration": "PT39S",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "v_xusDZzYco",
+   "title": "은퇴 계획표를 보냈더니 아내 답장 \"니가 알아서 해라\" #shorts",
+   "publishedAt": "2026-11-23T22:00:14Z",
+   "duration": "PT36S",
+   "views": 437,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "K3TrZ-l-EpE",
+   "title": "부부가 돈 얘기를 안 하면 새는 이유 | 우리 집 계좌, 이렇게 나누세요",
+   "publishedAt": "2026-11-23T22:00:05Z",
+   "duration": "PT6M18S",
+   "views": 1,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "790imbzEeu8",
+   "title": "같은 주식인데 남편은 현대차우, 아내는 2우B를 산 이유 #shorts",
+   "publishedAt": "2026-11-23T21:30:05Z",
+   "duration": "PT34S",
+   "views": 607,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "h3OJsgaoBd8",
+   "title": "\"오빠, ISA가 뭐야? 이사 가라는 거야?\" #shorts",
+   "publishedAt": "2026-11-23T21:00:34Z",
+   "duration": "PT36S",
+   "views": 1164,
+   "likes": 4,
+   "comments": 0
+  },
+  {
+   "id": "DMU546nW39A",
+   "title": "10년 모은 연금 몰빵했다가 녹았다… 주식의 신은 없다 #shorts",
+   "publishedAt": "2026-11-23T14:10:22Z",
+   "duration": "PT36S",
+   "views": 331,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "i7y2ffkWNNw",
+   "title": "계좌 −7억, 그래도 용돈 쥐어짜서 샀다 #shorts",
+   "publishedAt": "2026-11-23T14:05:19Z",
+   "duration": "PT36S",
+   "views": 484,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "_Inyqfectzk",
+   "title": "폭락장이 무서운 이유, 다음엔 이렇게 하세요 | 하루 −5% 날 다섯 사람의 기록",
+   "publishedAt": "2026-11-23T14:00:39Z",
+   "duration": "PT5M44S",
+   "views": 247,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "4AzO3Rnhcgk",
+   "title": "하루 −5% 폭락장, 다들 팔 때 2주 동안 매일 샀다 #shorts",
+   "publishedAt": "2026-11-23T14:00:28Z",
+   "duration": "PT36S",
+   "views": 225,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "yGil2OFU3nk",
+   "title": "가계부 없이 생활비 찾는 법, 월급 전날 통장 0원 #shorts",
+   "publishedAt": "2026-11-11T21:15:06Z",
+   "duration": "PT14S",
+   "views": 212,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "Eir6TjrQLNI",
+   "title": "현금 30% 들고 폭락 기다렸는데 1/3만 넣었다 #shorts  #배당셰프",
+   "publishedAt": "2026-11-11T21:00:39Z",
+   "duration": "PT14S",
+   "views": 208,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "VTgNAYuccGI",
+   "title": "배당이 멈춘 회사들, 인텔과 월그린스 #shorts",
+   "publishedAt": "2026-11-10T22:00:24Z",
+   "duration": "PT28S",
+   "views": 956,
+   "likes": 3,
+   "comments": 0
+  },
+  {
+   "id": "04kSMiPsj6g",
+   "title": "월세 100만 원 내며 무력감에 빠졌던 직장인 | 5년 뒤 매달 100만 원이 들어왔다",
+   "publishedAt": "2026-11-10T22:00:12Z",
+   "duration": "PT6M4S",
+   "views": 3,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "ZD2AlByGwwE",
+   "title": "배당 월 3만 원에서 월 100만 원까지, 5년 기록 #shorts  #배당셰프",
+   "publishedAt": "2026-11-10T21:00:04Z",
+   "duration": "PT29S",
+   "views": 1009,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "Madj7LVbORg",
+   "title": "두 자녀 학원비를 배당금으로 냅니다, 휴직한 엄마의 7년 #shorts  #배당셰프",
+   "publishedAt": "2026-11-10T03:00:22Z",
+   "duration": "PT24S",
+   "views": 240,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "QuvSwsesabA",
+   "title": "월급만으로는 학원비가 안 된다 | 배당금으로 두 아이 학원비를 내는 엄마의 7년",
+   "publishedAt": "2026-11-10T00:00:17Z",
+   "duration": "PT6M1S",
+   "views": 8,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "9_UrPoppHaI",
+   "title": "\"나 매달 치킨값 벌고 싶어\" 배당으로 받으려면 얼마? #shorts  #배당셰프",
+   "publishedAt": "2026-11-09T21:00:16Z",
+   "duration": "PT30S",
+   "views": 1024,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "XMdML0r29ss",
+   "title": "\"지금 다시 하면 QYLD는 안 산다\" 배당 투자자의 고백 #shorts",
+   "publishedAt": "2026-11-08T21:30:11Z",
+   "duration": "PT30S",
+   "views": 1028,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "IMTkLGSJ0NU",
+   "title": "너무 일찍 팔았다, 12만 원에 판 주식이 51만 원 | 배당 투자자들이 직접 쓴 후회",
+   "publishedAt": "2026-11-08T21:00:14Z",
+   "duration": "PT6M2S",
+   "views": 10,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "ARW2RsUlb6Q",
+   "title": "삼성생명 7만 9천 원에 사서 팔고 나니 51만 원 #shorts",
+   "publishedAt": "2026-11-08T21:00:10Z",
+   "duration": "PT29S",
+   "views": 1025,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "ePUgkCBCswA",
+   "title": "성심당 15만 원, 빵 대신 JEPI에 넣으면 20년 뒤? #shorts  #배당셰프",
+   "publishedAt": "2026-11-08T08:00:01Z",
+   "duration": "PT26S",
+   "views": 1031,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "1L5OW491xI0",
+   "title": "천억 부자가 고른 9천 원 찌개집, 그리고 47세 은퇴 #shorts",
+   "publishedAt": "2026-11-08T06:56:46Z",
+   "duration": "PT14S",
+   "views": 307,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "yfFpeBmU9HE",
+   "title": "최저임금 월급으로 배당 월 100만 원, 비결은 가계부 #shorts  #배당셰프",
+   "publishedAt": "2026-11-08T02:00:14Z",
+   "duration": "PT25S",
+   "views": 1016,
+   "likes": 3,
+   "comments": 0
+  },
+  {
+   "id": "06owT-1pqFg",
+   "title": "물가는 오르는데 월급은 최저임금 | 그래도 매달 100만 원을 만든 30대의 가계부",
+   "publishedAt": "2026-11-08T02:00:08Z",
+   "duration": "PT6M4S",
+   "views": 65,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "0UeRvMZiJIY",
+   "title": "쇼츠 계좌일기 성심당15만원 v1",
+   "publishedAt": "2026-11-08T01:51:18Z",
+   "duration": "PT25S",
+   "views": 0,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "HJygQGowrYM",
+   "title": "SCHD 1억 넣으면 매달 얼마? 세후 약 21만 원 #shorts",
+   "publishedAt": "2026-11-07T06:00:36Z",
+   "duration": "PT27S",
+   "views": 1034,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "VWRu8MasaOY",
+   "title": "월급은 그대로인데 물가만 오른다 | 월 500 만들고 퇴사한 40대가 다시 SCHD로 간 이유",
+   "publishedAt": "2026-11-07T02:00:13Z",
+   "duration": "PT7M36S",
+   "views": 15,
+   "likes": 0,
+   "comments": 0
+  },
+  {
+   "id": "pDnO3hWXSV0",
+   "title": "슈드는 비효율적이라던 월 500 퇴사자, 다시 SCHD를 산다 #shorts  #배당셰프",
+   "publishedAt": "2026-11-07T01:33:47Z",
+   "duration": "PT31S",
+   "views": 1015,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "EjzU5tp3-TQ",
+   "title": "TSLY 3년 수익률 실화 | 대출로 월 680만 원 배당 포트, 은퇴는 됐을까",
+   "publishedAt": "2026-11-01T21:00:30Z",
+   "duration": "PT6M22S",
+   "views": 31,
+   "likes": 1,
+   "comments": 0
+  },
+  {
+   "id": "IxPh4x4UWSU",
+   "title": "대출로 만든 월 680만 원 배당 포트, 3년 뒤 TSLY +28% vs S&P 500 +81% #shorts",
+   "publishedAt": "2026-11-01T21:00:15Z",
+   "duration": "PT34S",
+   "views": 1078,
+   "likes": 2,
+   "comments": 0
+  },
+  {
+   "id": "GFrjL4JF62Y",
+   "title": "같은 한 주가 주는 돈 −92%, TSLY 3년의 기록 #shorts",
+   "publishedAt": "2026-11-01T21:00:07Z",
+   "duration": "PT29S",
+   "views": 1006,
+   "likes": 0,
+   "comments": 0
+  }
+ ],
+ "errors": [],
+ "history": [
+  {
+   "at": "2026-11-29T11:22:34.708Z",
+   "threads": 5,
+   "insta": 6,
+   "youtube": 50
+  }
+ ]
+}
