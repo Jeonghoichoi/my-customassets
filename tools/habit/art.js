@@ -119,4 +119,13 @@ function port(hl) {
     <line x1="60" y1="80" x2="600" y2="80" stroke="#E5DDD0" stroke-width="3"/>${rows}
     <g transform="translate(490,500) scale(.6)">${person({ e: "happy", m: "smile", arm: "thumb" })}</g>`;
 }
-module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
+// 범용 숫자 카드: "card:위 글|큰 숫자|아래 글|r" (r 이면 큰 숫자를 파랑-하락색으로)
+function card(arg) {
+  const [a = "", b = "", c = "", tone = ""] = arg.split("|"), F = `font-family="Noto Sans CJK KR"`;
+  return `<g transform="translate(-130,0)">${desk}${person({ e: "normal", m: "smile", arm: "desk" })}</g>
+    <g transform="translate(460,170) rotate(3)"><rect width="320" height="300" rx="16" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <text x="160" y="70" font-size="32" font-weight="800" text-anchor="middle" fill="${INK}" ${F}>${a}</text>
+    <text x="160" y="175" font-size="${b.length > 6 ? 56 : 72}" font-weight="900" text-anchor="middle" fill="${tone === "r" ? "#3182F6" : "#C9A646"}" ${F}>${b}</text>
+    <text x="160" y="245" font-size="28" font-weight="700" text-anchor="middle" fill="#777" ${F}>${c}</text></g>`;
+}
+module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("card:") ? card(k.slice(5)) : k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
