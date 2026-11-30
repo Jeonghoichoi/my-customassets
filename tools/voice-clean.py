@@ -1,4 +1,5 @@
 # 목소리 A 후처리 (노아 님이 고른 설정): 긴 쉼 줄이기 → 잡음 제거 → 저역·고역 정리 → 압축 → 음량 -15 LUFS
+# ⚠ 2026-11-30: 노아 님이 이 처리(잡음제거·쉼 줄이기)를 거친 목소리를 싫어함 → 본편·쇼츠·릴스는 tools/voice-eq.sh 를 써요.
 # 사용: python3 tools/voice-clean.py 입력.wav 출력.wav [timings.json 출력_timings.json]
 # 필요: pip install --break-system-packages noisereduce soundfile numpy  (없으면 잡음 제거만 건너뛰어요)
 import sys, json, subprocess, numpy as np, soundfile as sf
