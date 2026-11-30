@@ -393,6 +393,7 @@ async function handle(path, headers = {}) {
     if (path === "cron/threads") return { status: 200, body: await handleCron(headers, "threads"), maxAge: 0 };
     if (path === "cron/morning") return { status: 200, body: await handleCron(headers, "morning"), maxAge: 0 };
     if (path === "cron/youtube") return { status: 200, body: await handleCron(headers, "youtube"), maxAge: 0 };
+    if (path === "cron/threads-eve") return { status: 200, body: await handleCron(headers, "threads-eve"), maxAge: 0 };
     if (path === "cron/threads-pm") return { status: 200, body: await handleCron(headers, "threads-pm"), maxAge: 0 };
     if (path === "cron/insta") return { status: 200, body: await handleCron(headers, "insta"), maxAge: 0 };
     if (path === "cron/metrics") return { status: 200, body: await handleCron(headers, "metrics"), maxAge: 0 };

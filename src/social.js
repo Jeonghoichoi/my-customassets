@@ -621,6 +621,8 @@ async function handleCron(headers, which = "threads") {
   if (which === "morning") {
     await safe("threads", () => autoThreads(["am"], 1));
     await safe("insta", autoInstaStart);
+  } else if (which === "threads-eve") {
+    await safe("threads", () => autoThreads(["eve"], 1));
   } else if (which === "threads-pm") {
     await safe("threads", () => autoThreads(["pm"], 1));
   } else if (which === "insta") {
