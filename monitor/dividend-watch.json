@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-01",
   "lastFullScan": "2026-11-30",
-  "notes": "첫 실행: 2026-11-25 기준선(11/3 Simply Safe Dividends 수익률)으로 시작. 11/26 실행에서 11/25 종가를 확인할 수 있는 날짜 맞는 시세 페이지를 찾지 못해 수익률·배수는 기준선 값 유지(미확인). 11/26은 미국 추수감사절 휴장. 11/27 실행: 11/25 종가 기준 재계산(PEP는 공식 4PM 시세, MKC·MZTI는 장 마감 뒤 표시값으로 '공식 종가 표기 없음' 주석). 11/30 실행(월요일 전체 스캔): 11/27(반일장) 종가로 재계산, 5년 평균은 Simply Safe Dividends 11/25 종가 기준 값으로 갱신. 전체 스캔에서 BRO 새로 '관찰' 진입.",
+  "notes": "첫 실행: 2026-11-25 기준선(11/3 Simply Safe Dividends 수익률)으로 시작. 11/26 실행에서 11/25 종가를 확인할 수 있는 날짜 맞는 시세 페이지를 찾지 못해 수익률·배수는 기준선 값 유지(미확인). 11/26은 미국 추수감사절 휴장. 11/27 실행: 11/25 종가 기준 재계산(PEP는 공식 4PM 시세, MKC·MZTI는 장 마감 뒤 표시값으로 '공식 종가 표기 없음' 주석). 11/30 실행(월요일 전체 스캔): 11/27(반일장) 종가로 재계산, 5년 평균은 Simply Safe Dividends 11/25 종가 기준 값으로 갱신. 전체 스캔에서 BRO 새로 '관찰' 진입. 12/1 실행(화요일): 11/30 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(stockanalysis·Fox·Google Finance 모두 11/27 이전 캐시) → 수익률·배수는 11/27 값 유지(미확인). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨.",
   "lastAlert": {
     "date": "2026-11-30",
     "ratios": {
@@ -31,14 +31,15 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "통과",
-      "check": "2026-11-30: 연 $2.04 ÷ 49.66 = 4.11% / 2.28%(SSD 11/25 기준) = 1.80배. 새 실적·가이던스·배당 변경 확인 안 됨. SSD 목록은 증액 40년으로 표기, 회사 발표 41년 유지.",
+      "check": "2026-12-01: 11/30 종가 미확인(시세 페이지가 11/27 이전 날짜) → 수익률·배수 11/27 값 유지. 11/27 이후 실적·가이던스·배당 변경 발표 확인 안 됨.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 2.25%, 기준선)",
         "https://finviz.com/news/424367/mccormick-announces-increase-in-quarterly-dividend",
         "https://www.foxbusiness.com/quote?stockTicker=MKC",
         "https://www.roic.ai/quote/MKC:US",
         "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed",
-        "https://markets.financialcontent.com/wss/quote?Symbol=ny%3Amkc"
+        "https://markets.financialcontent.com/wss/quote?Symbol=ny%3Amkc",
+        "https://stockanalysis.com/stocks/mkc (At close Nov 25 49.85 — 오래된 값)"
       ],
       "dividend": {
         "quarterly": 0.51,
@@ -76,13 +77,14 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "통과(주의)",
-      "check": "2026-11-30: 연 $5.92 ÷ 144.60 = 4.09% / 3.10%(SSD 11/25 기준, 기존 3.08) = 1.32배. 지난 알림(1.44) 대비 -0.12, 1.3배 기준선에 근접. 새 실적·가이던스 변경 확인 안 됨.",
+      "check": "2026-12-01: 11/30 종가 미확인(시세 페이지가 11/27 이전 날짜) → 수익률·배수 11/27 값 유지. 11/27 이후 실적·가이던스·배당 변경 발표 확인 안 됨.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 3.08%, 기준선)",
         "https://markets.financialcontent.com/wss/quote?Symbol=NQ%3APEP",
         "https://www.pepsico.com/newsroom/press-releases/2026/pepsico-declares-quarterly-dividend-1126",
         "https://www.simplysafedividends.com/world-of-dividends/posts/41-2026-dividend-kings-list-all-59-ranked-analyzed",
-        "https://www.foxbusiness.com/quote?stockTicker=PEP"
+        "https://www.foxbusiness.com/quote?stockTicker=PEP",
+        "https://www.trefis.com/stock/pep/articles/629691/is-pepsico-stock-ready-for-rising-input-costs/2026-11-30 (11/30, 새 발표 없음 확인)"
       ]
     },
     "MZTI": {
@@ -111,7 +113,7 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "관찰",
-      "check": "2026-11-30: 연 $4.20 ÷ 114.53 = 3.67% / 2.07%(SSD 11/25 기준) = 1.77배. 새 실적·가이던스 변경 확인 안 됨.",
+      "check": "2026-12-01: 11/30 종가 미확인(시세 페이지가 11/27 이전 날짜) → 수익률·배수 11/27 값 유지. 11/27 이후 실적·가이던스·배당 변경 발표 확인 안 됨.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 2.06%, 기준선)",
         "https://massive.com/quote/mzti.md",
@@ -212,7 +214,7 @@
       },
       "lastEarnings": "2026-10-26 3분기",
       "status": "관찰",
-      "check": "2026-11-30 전체 스캔에서 신규: 증액 33년·배수 1.39·매출 10년 감소 0번 → 3개 충족, 매출 가이던스 숫자 범위 없음으로 '관찰'.",
+      "check": "2026-12-01: 11/30 종가 미확인(시세 페이지가 11/27 이전 날짜) → 수익률·배수 11/27 값 유지. 11/27 이후 실적·가이던스·배당 변경 발표 확인 안 됨.",
       "sources": [
         "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed",
         "https://stockanalysis.com/stocks/bro/revenue/",
