@@ -35,7 +35,7 @@
     },
     {
       "path": "/api/cron/threads-eve",
-      "schedule": "0 12 * * *"
+      "schedule": "0 10 * * *"
     },
     {
       "path": "/api/cron/insta",
