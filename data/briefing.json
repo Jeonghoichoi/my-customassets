@@ -1,202 +1,465 @@
 {
-  "date": "2026-12-01",
-  "generatedAt": "2026-11-30T21:58:57Z",
-  "headline": "증안펀드 가동과 외국인 3조 원대 순매수에 코스피가 6.21% 뛰었고, 미국은 AI·반도체 반등에 나스닥이 1.45% 올랐어요.",
+  "date": "2026-12-02",
+  "generatedAt": "2026-12-01T22:05:00Z",
+  "headline": "외국인 9천억 원대 순매수에 코스피가 1.21% 올라 4일째 상승했고, 미국은 AI·반도체 랠리에 나스닥이 1.31% 올랐어요. 다만 미 10년물 금리가 5%를 넘었어요.",
   "us": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "closed": false,
     "indices": [
-      { "name": "S&P 500", "value": 7344.73, "changePct": 0.65 },
-      { "name": "나스닥", "value": 24479.21, "changePct": 1.45 },
-      { "name": "다우", "value": 50823.73, "changePct": 0.1 },
-      { "name": "러셀2000", "value": 2756.45, "changePct": 0.22 }
+      {
+        "name": "S&P 500",
+        "value": 7404.2,
+        "changePct": 0.81
+      },
+      {
+        "name": "나스닥",
+        "value": 24800.05,
+        "changePct": 1.31
+      },
+      {
+        "name": "다우",
+        "value": 50935.33,
+        "changePct": 0.22
+      },
+      {
+        "name": "러셀2000",
+        "value": null,
+        "changePct": null
+      }
     ],
     "macro": [
-      { "name": "미 10년물", "value": "4.92%", "change": "-0.01%p", "dir": -1 },
-      { "name": "달러인덱스", "value": null, "change": null, "dir": 0 },
-      { "name": "WTI", "value": "$82.73", "change": "-0.42%", "dir": -1 },
-      { "name": "금", "value": "$3,660", "change": "-0.23%", "dir": -1 },
-      { "name": "비트코인", "value": "$58,537", "change": "-1.50%", "dir": -1 },
-      { "name": "VIX", "value": "21.8", "change": "-8.4%", "dir": -1 }
+      {
+        "name": "미 10년물",
+        "value": "5.05%",
+        "change": "+0.12%p",
+        "dir": 1
+      },
+      {
+        "name": "달러인덱스",
+        "value": null,
+        "change": null,
+        "dir": 0
+      },
+      {
+        "name": "WTI",
+        "value": "$86.41",
+        "change": "+4.87%",
+        "dir": 1
+      },
+      {
+        "name": "금",
+        "value": "$3,635.6",
+        "change": "-0.82%",
+        "dir": -1
+      },
+      {
+        "name": "비트코인",
+        "value": null,
+        "change": null,
+        "dir": 0
+      },
+      {
+        "name": "VIX",
+        "value": "19.36",
+        "change": "-11.84%",
+        "dir": -1
+      }
     ],
     "movers": [
-      { "name": "서밋 테라퓨틱스", "symbol": null, "changePct": 92.0, "why": "폐암 3상에서 키트루다 병용보다 진행 위험을 30% 줄였다는 결과가 나왔어요" },
-      { "name": "앤트로픽", "symbol": null, "changePct": 15.86, "why": "AI 투자 심리가 살아나며 상장 후 처음으로 100달러 위로 올라섰어요" },
-      { "name": "팔로알토네트웍스", "symbol": null, "changePct": 10.14, "why": "사이버보안주 전반에 매수세가 몰렸어요" },
-      { "name": "알파벳", "symbol": null, "changePct": 7.35, "why": "AI 관련 대형 기술주 반등을 이끌었어요" },
-      { "name": "마이크론", "symbol": "MU", "changePct": 6.73, "why": "메모리·저장장치주가 함께 강했어요" }
+      {
+        "name": "블룸에너지",
+        "symbol": null,
+        "changePct": 18.09,
+        "why": "스페이스X 데이터센터 전력 프로젝트와 연결되며 크게 올랐어요"
+      },
+      {
+        "name": "AMD",
+        "symbol": "AMD",
+        "changePct": 8.4,
+        "why": "AI 반도체 반등을 이끌며 필라델피아 반도체 지수가 4.71% 뛰었어요"
+      },
+      {
+        "name": "팔란티어",
+        "symbol": "PLTR",
+        "changePct": 7.22,
+        "why": "AI 소프트웨어주로 매수세가 돌아왔어요"
+      },
+      {
+        "name": "엔비디아",
+        "symbol": "NVDA",
+        "changePct": 2.7,
+        "why": "트럼프 대통령이 정부의 엔비디아 지분 인수를 언급했다는 보도가 나왔어요"
+      },
+      {
+        "name": "마이크로소프트",
+        "symbol": null,
+        "changePct": -2.41,
+        "why": "AI 랠리 속에서도 대형 기술주 중 약했어요"
+      }
     ]
   },
   "kr": {
-    "date": "2026-11-30",
+    "date": "2026-12-01",
     "closed": false,
     "indices": [
-      { "name": "코스피", "value": 5221.17, "changePct": 6.21 },
-      { "name": "코스닥", "value": 736.55, "changePct": 3.89 }
+      {
+        "name": "코스피",
+        "value": 5284.58,
+        "changePct": 1.21
+      },
+      {
+        "name": "코스닥",
+        "value": 731.72,
+        "changePct": -0.66
+      }
     ],
-    "fx": { "name": "원·달러", "value": "1,324.8원", "change": "-13.1원", "dir": -1 },
+    "fx": {
+      "name": "원·달러",
+      "value": "1,326.1원",
+      "change": "+1.3원",
+      "dir": 1
+    },
     "movers": [
-      { "name": "SK하이닉스", "symbol": "000660", "changePct": 11.44, "why": "하루 자사주 매입 물량을 35만 주에서 70만 주로 늘리고 외국인 매수가 몰렸어요" },
-      { "name": "SK스퀘어", "symbol": null, "changePct": 12.08, "why": "SK하이닉스 강세가 지주사로 이어졌어요" },
-      { "name": "삼성생명", "symbol": null, "changePct": 11.04, "why": "보험 업종 전체가 7%대 올랐어요" },
-      { "name": "삼성전자", "symbol": "005930", "changePct": 7.04, "why": "외국인이 9,484억 원어치 사들였어요" },
-      { "name": "레인보우로보틱스", "symbol": null, "changePct": 7.91, "why": "로봇주 기대감에 코스닥 상위권에서 강했어요" }
+      {
+        "name": "비나텍",
+        "symbol": null,
+        "changePct": 24.05,
+        "why": "스페이스X가 블룸에너지 전력 장비를 쓴다는 소식에 납품사로 주목받았어요"
+      },
+      {
+        "name": "두산퓨얼셀",
+        "symbol": null,
+        "changePct": 11.9,
+        "why": "스페이스X가 AI 데이터센터에 연료전지를 쓴다는 소식이 나왔어요"
+      },
+      {
+        "name": "GS",
+        "symbol": null,
+        "changePct": 6.43,
+        "why": "앤트로픽과 동해 데이터센터를 논의 중이라는 보도가 나왔어요"
+      },
+      {
+        "name": "삼성생명",
+        "symbol": "032830",
+        "changePct": 4.97,
+        "why": "보험 업종이 3.91% 오르며 함께 강했어요"
+      },
+      {
+        "name": "삼성바이오로직스",
+        "symbol": "207940",
+        "changePct": -2.99,
+        "why": "제약·바이오 업종이 약세였어요"
+      }
     ],
     "flows": {
       "foreign": {
-        "kospi": 31736,
-        "kosdaq": -1144,
+        "kospi": 9251,
+        "kosdaq": 1432,
         "buy": [
-          { "name": "SK하이닉스", "symbol": "000660", "amount": 13741 },
-          { "name": "삼성전자", "symbol": "005930", "amount": 9484 }
+          {
+            "name": "삼성전자",
+            "symbol": "005930",
+            "amount": null
+          },
+          {
+            "name": "SK하이닉스",
+            "symbol": "000660",
+            "amount": null
+          },
+          {
+            "name": "삼성전기",
+            "symbol": "009150",
+            "amount": null
+          }
         ],
-        "sell": [],
-        "into": "반도체·전기전자",
-        "outOf": null,
-        "note": "시간외 대량매매를 포함한 기준이에요. 정규장 기준으로는 약 2조 8,900억 원이에요."
+        "sell": [
+          {
+            "name": "SK스퀘어",
+            "symbol": null,
+            "amount": null
+          },
+          {
+            "name": "현대모비스",
+            "symbol": null,
+            "amount": null
+          },
+          {
+            "name": "키움증권",
+            "symbol": null,
+            "amount": null
+          }
+        ],
+        "into": "반도체·전자부품·은행지주",
+        "outOf": "조선·전력기기·통신",
+        "note": "3거래일 연속 순매수예요. 넥스트레이드를 합치면 1조 966억 원이에요. 종목별 금액은 확인하지 못했어요."
       },
       "institution": {
-        "kospi": -12135,
-        "kosdaq": 2835,
+        "kospi": -4580,
+        "kosdaq": -1020,
         "buy": [],
         "sell": [],
         "into": null,
         "outOf": null,
-        "note": null
+        "note": "연기금은 3거래일 연속 순매수했고, 금융투자가 순매도했어요."
       },
       "individual": {
-        "kospi": -27953,
-        "kosdaq": -1596,
+        "kospi": -13336,
+        "kosdaq": -395,
         "buy": [],
         "sell": [],
         "into": null,
         "outOf": null,
-        "note": null
+        "note": "이틀 연속 1조 원 넘게 팔며 차익을 챙겼어요."
       },
-      "summary": "외국인이 코스피를 3조 원 넘게 사들였고, 개인과 기관은 급등을 틈타 차익을 챙겼어요. 코스닥은 기관 홀로 샀어요."
+      "summary": "외국인 혼자 사고 기관과 개인이 함께 팔며 엇갈렸어요."
     }
   },
   "usFlows": null,
   "issues": [
     {
-      "title": "증안펀드 가동·증액 합의",
-      "body": "금융위원장이 금융지주 회장들과 긴급 회의를 열었고, 이미 약정된 10조 7,600억 원의 납입이 시작됐어요. 증액에도 합의했지만 규모와 시기는 아직 정해지지 않았어요."
+      "title": "AI·반도체 반등 이어져",
+      "body": "엔비디아가 스페이스X와 우주 컴퓨팅 시스템을 내놓고 세레브라스와 다년 계약을 맺었어요. AMD·브로드컴·마이크론이 5~8% 올랐어요."
     },
     {
-      "title": "외국인, 반도체로 돌아왔어요",
-      "body": "지난주 금요일 미국 필라델피아 반도체 지수가 4.69% 오른 데 이어 외국인이 SK하이닉스·삼성전자를 2조 원 넘게 샀어요. 코스피는 사흘 동안 약 11% 올랐고 매수 사이드카도 나왔어요."
+      "title": "미 10년물 금리 다시 5% 위로",
+      "body": "10월 구인 건수(JOLTS)가 약 774만 건으로 2024년 5월 이후 최고였고, 11월 ISM 제조업 지수도 55.4로 강했어요. 9일 FOMC에서 0.25%p 금리 인상이 거의 확실하게 반영돼 있어요."
     },
     {
-      "title": "미국 AI 매매 재개, 소프트웨어는 약세",
-      "body": "알파벳·마이크론·앤트로픽이 크게 오르며 나스닥이 1.45% 올랐어요. 반면 AI가 외부 소프트웨어를 대체할 수 있다는 발언에 세일즈포스 등 소프트웨어주는 내렸어요."
+      "title": "유가 5% 가까이 급등",
+      "body": "WTI가 4.87% 오른 86.41달러, 브렌트유가 4.81% 오른 94.79달러로 마감했어요."
     },
     {
-      "title": "방어주에서 돈이 빠졌어요",
-      "body": "월마트(-2.33%), 필립모리스(-2.58%), 코카콜라(-1.50%) 등 경기 방어주가 약했고, VIX는 8% 넘게 내려 위험 선호가 살아났어요."
+      "title": "11월 수출 사상 최대",
+      "body": "11월 수출이 1,216억 달러로 1년 전보다 100.2% 늘었어요. 반도체 수출이 264.9% 늘어 전체의 51.8%를 차지했어요."
     },
     {
-      "title": "테슬라·스페이스X 합병설",
-      "body": "WSJ를 인용한 CNBC 보도로 두 회사의 주식 맞교환 합병이 임박했다는 소식이 나와 테슬라가 3% 넘게 올랐어요. 두 회사는 아직 발표하지 않았어요."
+      "title": "증안펀드 납입 시작",
+      "body": "10조 7,600억 원 규모 증권시장안정펀드 납입이 시작됐고 증액도 논의 중이에요. 코스피는 4거래일 동안 12.5% 올랐어요."
     }
   ],
   "dividend": [
-    "국내 보험 업종이 7.34% 오르고 삼성생명이 11.04% 뛰었어요.",
-    "미국 배당 방어주는 약했어요. 필립모리스 -2.58%, 존슨앤드존슨 -1.65%, 코카콜라 -1.50%예요.",
-    "KB금융(+0.28%)·신한지주(+1.79%) 등 은행 금융지주는 지수보다 덜 올랐어요."
+    "국내 보험 업종이 3.91%, 금융 업종이 2.34% 올랐어요. 삼성생명이 4.97%, KB금융이 3.23% 상승했어요.",
+    "미국 대표 배당주는 약했어요. 코카콜라 -1.50%, 존슨앤드존슨 -1.90%, 애브비 -2.15%로 마감했어요."
   ],
   "today": [
-    { "time": "09:00", "title": "한국 11월 수출입동향" },
-    { "time": "종일", "title": "MSCI 지수 리밸런싱 적용 (12월 1일부터)" },
-    { "time": "내일 00:00", "title": "미국 ISM 제조업 지수·10월 구인건수(JOLTS)" },
-    { "time": "내일 새벽", "title": "마벨 테크놀로지 실적 (미국 장 마감 후)" }
+    {
+      "time": "08:00",
+      "title": "한국 11월 소비자물가 발표"
+    },
+    {
+      "time": "17:40",
+      "title": "라가르드 ECB 총재 발언"
+    },
+    {
+      "time": "4일 22:30",
+      "title": "미국 11월 고용보고서 (이번 주 금요일)"
+    }
   ],
   "sources": [
-    { "title": "Fox Business — Stocks end final trading session of November higher", "url": "https://www.foxbusiness.com/markets/stocks-11-30-2026" },
-    { "title": "서울신문 서울데이터랩 — 미국 증시, 기술주 강세에 일제히 상승 마감", "url": "https://www.seoul.co.kr/news/economy/2026/12/01/20261201500005" },
-    { "title": "Vista Partners — Stock Market Today November 30 2026", "url": "https://vistapglobal.com/stocks-rally-into-month-end-november-30-2026-nasdaq-jumps-1-45-as-ai-trade-rebounds-summit-therapeutics-soars-and-cybersecurity-climbs-on-way-to-jobs-data-ant-eprx-googl-modd-mu-nflx-n/" },
-    { "title": "StockTitan — Stock Market Today Live, November 30, 2026", "url": "https://www.stocktitan.net/articles/stock-market-today-live-november-30-2026" },
-    { "title": "뉴스핌 — [마감시황] 돌아온 외국인 '3.2조' 베팅…코스피 5221.17 마감", "url": "https://www.newspim.com/news/view/20261130001050" },
-    { "title": "파이낸셜뉴스 — 증안펀드 가동에 외국인 3.2조 매수…코스피 6.21% 급등", "url": "https://www.fnnews.com/news/202611301604406485" },
-    { "title": "비즈니스코리아 — [마감 시황] 코스피, '증안펀드' 가동에 6.21% 폭등", "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282528" },
-    { "title": "디지털타임스 — 반도체 훈풍에 증안펀드까지…코스피 5220선 안착", "url": "https://www.dt.co.kr/article/12098030" },
-    { "title": "시사저널e — [e마켓클로징] 증안펀드 증액 합의에 코스피 5200선 회복", "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425432" }
+    {
+      "title": "Motley Fool — Stock Market Today, Dec. 1",
+      "url": "https://www.fool.com/coverage/stock-market-today/2026/12/01/stock-market-today-dec-1-stocks-roar-back-after-a-brutal-november-is-wall-street-setting-up-for-a-december-rally/"
+    },
+    {
+      "title": "StockTitan — Stock Market Today Live, December 1, 2026",
+      "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-1-2026"
+    },
+    {
+      "title": "서울신문 서울데이터랩 — 미국 증시, 기술주·반도체 강세에 일제히 상승 마감",
+      "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/02/20261202500005"
+    },
+    {
+      "title": "블록미디어 — 12월 첫날 AI주 랠리 타고 나스닥 1.3%↑",
+      "url": "https://www.blockmedia.co.kr/archives/1172957"
+    },
+    {
+      "title": "MTN — 다시 불붙은 AI주로 12월 첫 거래일 상승",
+      "url": "https://news.mtn.co.kr/article/2026120206131727634"
+    },
+    {
+      "title": "글로벌이코노믹 — 트럼프 엔비디아 지분 인수 언급에 반도체주 강세",
+      "url": "https://www.g-enews.com/article/Securities/2026/12/202612020630349579e250e8e188_1"
+    },
+    {
+      "title": "서울경제 — '돌아온 외국인' 9251억 순매수에 코스피 4거래일 상승",
+      "url": "https://www.sedaily.com/article/20121335"
+    },
+    {
+      "title": "시사저널e — [e마켓클로징] 외국인 1兆 '사자'… 코스피 5280선",
+      "url": "https://www.sisajournal-e.com/news/articleView.html?idxno=425460"
+    },
+    {
+      "title": "한국경제 — 코스피, 4거래일째 상승…외국인 9000억 넘게 쓸어 담았다",
+      "url": "https://www.hankyung.com/article/2026120121636"
+    },
+    {
+      "title": "비즈니스코리아 — [마감 시황] 코스피 5,280선 안착",
+      "url": "https://www.businesskorea.co.kr/news/articleView.html?idxno=282621"
+    },
+    {
+      "title": "핀포인트뉴스 — [거래소 외국인] 삼성전자 1순위로 쓸어 담았다",
+      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=510085"
+    },
+    {
+      "title": "위키트리 — 코스피 5284.58 상승 마감",
+      "url": "https://www.wikitree.co.kr/articles/1179426"
+    },
+    {
+      "title": "Saxo — Options Brief, 1 December 2026",
+      "url": "https://www.home.saxo/content/articles/options/one-day-fear-fades-the-week-stays-priced---options-brief---1-december-2026-01122026"
+    },
+    {
+      "title": "FinPip — Economic Calendar This Week: Nov 30–Dec 4, 2026",
+      "url": "https://finpip.com/news/economic-calendar-this-week-nov-30-dec-4-2026/"
+    }
   ],
   "themes": [
     {
       "key": "semis",
       "name": "반도체",
       "hot": true,
-      "us": { "changePct": 2.74, "proxy": "필라델피아 반도체 지수" },
-      "kr": { "changePct": 8.94, "proxy": "반도체와반도체장비 업종" },
-      "summary": "양쪽 시장 모두 강했고, 한국은 외국인 매수가 반도체에 몰렸어요.",
-      "detail": "미국 메모리·저장장치주 랠리가 이어지며 마이크론이 6.73% 올랐어요. 한국은 외국인이 전기·전자 업종을 2조 6,774억 원 순매수했고, SK하이닉스는 자사주 매입 확대까지 겹쳐 11% 넘게 뛰었어요. 업종별 기관·개인 수급은 확인하지 못했어요.",
-      "flows": { "foreign": 26774, "institution": null, "individual": null },
+      "us": {
+        "changePct": 4.71,
+        "proxy": "필라델피아 반도체 지수"
+      },
+      "kr": {
+        "changePct": null,
+        "proxy": "삼성전자·SK하이닉스"
+      },
+      "summary": "미국 반도체 지수가 4.71% 뛰고, 한국은 외국인 매수에 지수를 이끌었어요.",
+      "detail": "엔비디아의 우주 컴퓨팅 발표와 세레브라스 계약, 트럼프 대통령의 지분 인수 언급 보도로 AI 반도체에 매수가 몰렸어요. 한국은 11월 반도체 수출이 264.9% 늘어난 가운데 외국인이 삼성전자를 가장 많이 샀어요. SK하이닉스는 4거래일 동안 22% 넘게 올라 차익실현 부담도 언급됐어요.",
+      "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "SK하이닉스", "symbol": "000660", "changePct": 11.44 },
-        { "name": "삼성전자", "symbol": "005930", "changePct": 7.04 },
-        { "name": "마이크론", "symbol": "MU", "changePct": 6.73 },
-        { "name": "브로드컴", "symbol": null, "changePct": 3.83 }
+        {
+          "name": "AMD",
+          "symbol": "AMD",
+          "changePct": 8.4
+        },
+        {
+          "name": "브로드컴",
+          "symbol": "AVGO",
+          "changePct": 5.41
+        },
+        {
+          "name": "마이크론",
+          "symbol": "MU",
+          "changePct": 5.96
+        },
+        {
+          "name": "SK하이닉스",
+          "symbol": "000660",
+          "changePct": 1.86
+        }
       ]
     },
     {
       "key": "bigtech",
       "name": "빅테크(AI·플랫폼)",
-      "us": { "changePct": 1.27, "proxy": "나스닥 100" },
+      "us": {
+        "changePct": 1.69,
+        "proxy": "나스닥 100"
+      },
       "kr": null,
-      "summary": "알파벳·앤트로픽은 크게 올랐지만 애플·MS는 내려 엇갈렸어요.",
-      "detail": "AI 매매가 다시 살아나며 알파벳이 7%대, 앤트로픽이 15%대 올랐어요. 반면 애플(-1.27%)과 마이크로소프트(-1.15%)는 내렸고, AI가 기존 소프트웨어를 대체할 수 있다는 우려에 소프트웨어주에서 돈이 빠졌어요.",
+      "summary": "AI주가 살아났지만 마이크로소프트·애플은 약했어요.",
+      "detail": "팔란티어(+7.22%)와 메타(+2.29%), 알파벳이 오르며 나스닥 100이 1.69% 올랐어요. 반면 마이크로소프트는 2.41%, 애플은 0.79% 내렸어요. 아마존은 130억 달러 전환사채 발행 소식에도 1.45% 올랐어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "앤트로픽", "symbol": null, "changePct": 15.86 },
-        { "name": "알파벳", "symbol": null, "changePct": 7.35 },
-        { "name": "엔비디아", "symbol": "NVDA", "changePct": 0.72 },
-        { "name": "마이크로소프트", "symbol": null, "changePct": -1.15 }
+        {
+          "name": "팔란티어",
+          "symbol": "PLTR",
+          "changePct": 7.22
+        },
+        {
+          "name": "메타",
+          "symbol": "META",
+          "changePct": 2.29
+        },
+        {
+          "name": "마이크로소프트",
+          "symbol": null,
+          "changePct": -2.41
+        }
       ]
     },
     {
       "key": "security",
       "name": "정보보안",
-      "hot": true,
-      "us": { "changePct": null, "proxy": "사이버보안 ETF" },
+      "us": null,
       "kr": null,
-      "summary": "미국 사이버보안주가 10% 안팎 급등했어요.",
-      "detail": "고도화된 AI가 기존 암호 체계를 위협할 수 있다는 이야기가 돌며 보안주에 매수가 몰렸어요. 다만 그 주장 자체는 검증되지 않았다는 평가예요. ETF 등락률은 확인하지 못했어요.",
+      "summary": "보안주는 엇갈렸어요.",
+      "detail": "팔로알토네트웍스는 1.58% 내렸어요. 실적을 낸 루브릭은 장중 15% 넘게 빠졌고, 실리스크(SEALSQ)는 앤트로픽 암호 연구의 영향이 없다고 밝히며 장중 27% 올랐어요. 한국 보안주 움직임은 확인하지 못했어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "팔로알토네트웍스", "symbol": null, "changePct": 10.14 }
+        {
+          "name": "팔로알토네트웍스",
+          "symbol": null,
+          "changePct": -1.58
+        }
       ]
     },
     {
       "key": "health",
       "name": "헬스케어·바이오",
-      "us": { "changePct": null, "proxy": "S&P 500 헬스케어" },
-      "kr": { "changePct": -0.22, "proxy": "코스피 제약" },
-      "summary": "서밋 테라퓨틱스가 급등했지만 업종 전체는 잠잠했어요.",
-      "detail": "서밋 테라퓨틱스는 폐암 3상 결과로 92% 뛰었어요. 한국은 시장이 반도체로 쏠리면서 제약 업종이 소폭 내렸고, 삼성바이오로직스도 약보합이었어요.",
+      "us": null,
+      "kr": {
+        "changePct": -1.33,
+        "proxy": "코스피 제약"
+      },
+      "summary": "양쪽 시장 모두 약했어요.",
+      "detail": "미국은 카디널헬스(-5.53%)와 애브비·존슨앤드존슨·일라이릴리·유나이티드헬스가 함께 내렸어요. 백시트는 영아 백신 2상 결과 일부가 기준에 못 미쳐 장중 23% 넘게 빠졌어요. 한국은 삼성바이오로직스와 알테오젠이 약했어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "서밋 테라퓨틱스", "symbol": null, "changePct": 92.0 },
-        { "name": "알테오젠", "symbol": null, "changePct": 4.03 },
-        { "name": "유나이티드헬스", "symbol": null, "changePct": 1.06 }
+        {
+          "name": "카디널헬스",
+          "symbol": null,
+          "changePct": -5.53
+        },
+        {
+          "name": "일라이릴리",
+          "symbol": "LLY",
+          "changePct": -1.16
+        },
+        {
+          "name": "삼성바이오로직스",
+          "symbol": "207940",
+          "changePct": -2.99
+        },
+        {
+          "name": "알테오젠",
+          "symbol": "196170",
+          "changePct": -1.55
+        }
       ]
     },
     {
       "key": "battery",
       "name": "2차전지·전기차",
       "us": null,
-      "kr": { "changePct": null, "proxy": "2차전지 대표주" },
-      "summary": "지수보다 덜 올랐고, 테슬라는 합병설에 3%대 올랐어요.",
-      "detail": "외국인 돈이 반도체로 몰리면서 에코프로·LG에너지솔루션은 1~3%대 오르는 데 그쳤어요. 미국은 스페이스X 합병 임박 보도에 테슬라가 3.36% 올랐어요.",
+      "kr": null,
+      "summary": "테슬라는 올랐고 한국 2차전지는 약했어요.",
+      "detail": "테슬라가 2.59% 올랐고, 팩토리얼은 대형 완성차와 전고체 배터리 계약 소식에 장중 19% 넘게 뛰었어요. 니오는 4분기 인도 전망이 약해 장중 9% 넘게 내렸어요. 한국은 에코프로비엠·에코프로가 1%대 내렸고 LG에너지솔루션은 0.47% 올랐어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "테슬라", "symbol": null, "changePct": 3.36 },
-        { "name": "에코프로", "symbol": "086520", "changePct": 3.29 },
-        { "name": "LG에너지솔루션", "symbol": "373220", "changePct": 1.42 }
+        {
+          "name": "테슬라",
+          "symbol": "TSLA",
+          "changePct": 2.59
+        },
+        {
+          "name": "LG에너지솔루션",
+          "symbol": "373220",
+          "changePct": 0.47
+        },
+        {
+          "name": "에코프로비엠",
+          "symbol": "247540",
+          "changePct": -1.89
+        }
       ]
     },
     {
@@ -204,29 +467,71 @@
       "name": "금융·보험",
       "hot": true,
       "us": null,
-      "kr": { "changePct": 6.32, "proxy": "코스피 증권" },
-      "summary": "증안펀드 기대에 한국 증권·보험주가 크게 올랐어요.",
-      "detail": "증안펀드 가동과 거래 증가 기대에 증권 업종이 6.32%, 보험 업종이 7.34% 올랐어요. 은행 금융지주는 덜 올랐고, 미국 대형 은행주는 소폭 내렸어요(JP모건 -0.20%, 뱅크오브아메리카 -0.88%).",
+      "kr": {
+        "changePct": 3.91,
+        "proxy": "코스피 보험"
+      },
+      "summary": "한국 보험·금융이 업종 상승률 상위였어요.",
+      "detail": "코스피 보험 업종이 3.91%, 금융 업종이 2.34% 올랐어요. 외국인은 KB금융·우리금융지주·삼성화재를 사고 키움증권·삼성증권은 팔았어요. 미국은 로빈후드가 1월 주말 거래 계획을 밝히며 6.52% 올랐어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "한국금융지주", "symbol": null, "changePct": 11.89 },
-        { "name": "삼성생명", "symbol": null, "changePct": 11.04 },
-        { "name": "KB금융", "symbol": "105560", "changePct": 0.28 }
+        {
+          "name": "삼성생명",
+          "symbol": "032830",
+          "changePct": 4.97
+        },
+        {
+          "name": "KB금융",
+          "symbol": "105560",
+          "changePct": 3.23
+        },
+        {
+          "name": "로빈후드",
+          "symbol": null,
+          "changePct": 6.52
+        },
+        {
+          "name": "JP모건",
+          "symbol": "JPM",
+          "changePct": 0.56
+        }
       ]
     },
     {
       "key": "energy",
       "name": "에너지·원자재",
-      "us": null,
+      "hot": true,
+      "us": {
+        "changePct": 4.87,
+        "proxy": "WTI 유가"
+      },
       "kr": null,
-      "summary": "유가와 금이 소폭 내렸고, OPEC은 증산 결정을 미뤘어요.",
-      "detail": "WTI는 0.42% 내린 82달러대, 금은 0.23% 내린 3,660달러였어요. OPEC은 생산량 결정을 2027년 6월로 미뤘어요. 한국에서는 두산에너빌리티가 6.61% 올랐어요.",
+      "summary": "유가 급등과 AI 데이터센터 전력 수요에 관련주가 뛰었어요.",
+      "detail": "WTI가 86.41달러로 4.87% 올랐어요. 스페이스X 데이터센터 소식에 블룸에너지가 18% 넘게 올랐고, 한국에서도 납품사 비나텍과 두산퓨얼셀이 급등했어요. GS는 앤트로픽 동해 데이터센터 논의 보도에 6.43% 올랐지만 외국인은 두산에너빌리티·LS ELECTRIC 등 전력주를 팔았어요. 금은 0.82% 내렸어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "두산에너빌리티", "symbol": null, "changePct": 6.61 },
-        { "name": "엑슨모빌", "symbol": null, "changePct": 0.78 }
+        {
+          "name": "블룸에너지",
+          "symbol": null,
+          "changePct": 18.09
+        },
+        {
+          "name": "비나텍",
+          "symbol": null,
+          "changePct": 24.05
+        },
+        {
+          "name": "두산퓨얼셀",
+          "symbol": null,
+          "changePct": 11.9
+        },
+        {
+          "name": "엑슨모빌",
+          "symbol": "XOM",
+          "changePct": 0.42
+        }
       ]
     },
     {
@@ -234,52 +539,58 @@
       "name": "방산·조선",
       "us": null,
       "kr": null,
-      "summary": "이번에는 확인된 등락 자료가 없어요.",
-      "detail": "마감 시황 기사에서 방산·조선 업종 등락률을 확인하지 못했어요. 미국에서는 GE에어로스페이스가 2.40% 올랐어요.",
+      "summary": "조선주가 올랐지만 외국인은 팔았어요.",
+      "detail": "삼성중공업이 6.82%, 한화오션이 3.88% 올랐어요. 다만 외국인은 HD현대중공업·삼성중공업·HD한국조선해양을 순매도했어요. 방산주 움직임은 확인하지 못했어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "GE에어로스페이스", "symbol": null, "changePct": 2.4 }
+        {
+          "name": "삼성중공업",
+          "symbol": "010140",
+          "changePct": 6.82
+        },
+        {
+          "name": "한화오션",
+          "symbol": "042660",
+          "changePct": 3.88
+        }
       ]
     },
     {
       "key": "consumer",
       "name": "소비재",
       "us": null,
-      "kr": { "changePct": -0.31, "proxy": "코스피 음식료·담배" },
-      "summary": "필수소비재에서 돈이 빠져 양쪽 모두 약했어요.",
-      "detail": "위험 선호가 살아나자 월마트(-2.33%)·코스트코(-1.65%)·코카콜라(-1.50%) 같은 방어 소비재가 내렸어요. 한국도 음식료·담배 업종이 몇 안 되는 하락 업종이었어요.",
+      "kr": {
+        "changePct": -1.15,
+        "proxy": "코스피 음식료·담배"
+      },
+      "summary": "필수소비재가 양쪽 모두 약했어요.",
+      "detail": "미국은 월마트(-2.06%)와 코카콜라(-1.50%)가 내렸어요. 한국은 음식료·담배 업종이 1.15% 내렸고, 현대차는 11월 자동차 수출이 2.8% 줄어든 가운데 0.71% 내렸어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        { "name": "아마존", "symbol": null, "changePct": 1.82 },
-        { "name": "월마트", "symbol": null, "changePct": -2.33 },
-        { "name": "필립모리스", "symbol": null, "changePct": -2.58 }
+        {
+          "name": "월마트",
+          "symbol": "WMT",
+          "changePct": -2.06
+        },
+        {
+          "name": "현대차",
+          "symbol": "005380",
+          "changePct": -0.71
+        }
       ]
     },
     {
       "key": "defensive",
       "name": "통신·유틸리티",
       "us": null,
-      "kr": { "changePct": -1.48, "proxy": "다각화통신 업종" },
-      "summary": "급등장에서 소외돼 통신이 내렸어요.",
-      "detail": "외국인 돈이 반도체로 쏠리면서 통신 업종은 하락 상위에 들었어요. 미국 유틸리티 등락률은 확인하지 못했어요.",
+      "kr": null,
+      "summary": "뚜렷한 움직임은 확인하지 못했어요.",
+      "detail": "미국 유틸리티 업종 등락은 확인하지 못했어요. 한국에서는 외국인이 KT·SK텔레콤을 팔고 LG유플러스를 샀어요.",
       "flows": null,
       "usFlow": null,
       "leaders": []
-    },
-    {
-      "key": "robot",
-      "name": "로봇",
-      "us": null,
-      "kr": { "changePct": 5.86, "proxy": "코스닥 기계·장비" },
-      "summary": "코스닥 로봇·장비주가 강했어요.",
-      "detail": "레인보우로보틱스가 7.91% 올랐어요. 기관 매수 덕이라는 분석과 삼성 휴머노이드 공개 기대라는 분석이 함께 나왔어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        { "name": "레인보우로보틱스", "symbol": null, "changePct": 7.91 }
-      ]
     }
   ]
 }
