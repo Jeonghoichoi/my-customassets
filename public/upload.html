@@ -991,6 +991,7 @@
           renderInsta();
           show("#setupCard", !s.ready);
           show("#connectCard", s.ready && !s.connected && $("#tokenCard").hidden);
+          if (s.expired) err("유튜브 연결 키가 만료됐어요. 아래 '유튜브 연결'을 눌러 새 키를 받고, Vercel의 YT_REFRESH_TOKEN 을 바꾼 뒤 다시 배포해 주세요. (구글 OAuth 동의 화면을 '프로덕션'으로 바꿔 두면 7일마다 끊기지 않아요)");
           show("#sumCard", true);
           $("#channel").textContent = s.connected ? `${s.channel} 채널에 연결됐어요` : "아직 연결 전이라 올린 상태는 확인하지 못해요";
           $("#allBtn").hidden = !s.connected;

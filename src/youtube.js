@@ -114,7 +114,14 @@ async function status() {
   const q = queue();
   const base = { ready: Boolean(c.id && c.secret), connected: Boolean(c.id && c.secret && c.refresh), items: q.items };
   if (!base.connected) return base;
-  const u = await uploads();
+  let u;
+  try {
+    u = await uploads();
+  } catch (e) {
+    // 연결 키가 만료·취소됐으면(구글 OAuth 앱이 '테스트' 상태면 7일마다) 화면에서 다시 연결할 수 있게 연결 전 상태로 돌려줘요
+    if (e.status === 401) return { ...base, connected: false, expired: true };
+    throw e;
+  }
   const byTitle = new Map(u.videos.map((v) => [norm(v.title), v]));
   return { ...base, channel: u.channel, items: q.items.map((it) => ({ ...it, done: byTitle.get(norm(it.title)) || null })) };
 }
