@@ -5,7 +5,8 @@ const art = require("./art.js");
 const [specPath, out] = process.argv.slice(2);
 const spec = JSON.parse(fs.readFileSync(specPath, "utf8"));
 const esc = s => String(s).replace(/[&<>]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-const CSS = `*{margin:0;padding:0;box-sizing:border-box}
+const PEN = fs.existsSync(path.join(__dirname, "../fonts/pen.css")) ? fs.readFileSync(path.join(__dirname, "../fonts/pen.css"), "utf8") : "";
+const CSS = PEN + `*{margin:0;padding:0;box-sizing:border-box}
 body{width:1080px;height:1920px;background:#F3EEE4;font-family:'Noto Sans CJK KR',sans-serif;color:#1E1B18;word-break:keep-all;overflow:hidden}
 .t{position:absolute;left:80px;right:80px;top:250px;text-align:center;font-size:76px;font-weight:900;line-height:1.28;letter-spacing:-2px}
 .t y{color:#B8862B}

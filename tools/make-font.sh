@@ -10,4 +10,12 @@ d,out=sys.argv[1],sys.argv[2]; css=open(os.path.join(d,'400.css')).read()
 css=re.sub(r"url\(\./(files/[^)]+\.woff2)\)",lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open(os.path.join(d,m.group(1)),'rb').read()).decode()+')',css)
 css=re.sub(r",\s*url\(\./files/[^)]+\.woff\)\s*format\('woff'\)","",css); open(out,'w').write(css)
 PY
-echo "폰트 준비 완료: $D/fonts/bhs.css"
+# 손글씨(칠판·노트용) Nanum Pen Script → tools/fonts/pen.css
+npm pack -q @fontsource/nanum-pen-script >/dev/null && mkdir y && tar xzf fontsource-nanum-pen-script-*.tgz -C y
+python3 - "$T/y/package" "$D/fonts/pen.css" <<'PY'
+import re,base64,os,sys
+d,out=sys.argv[1],sys.argv[2]; css=open(os.path.join(d,'400.css')).read()
+css=re.sub(r"url\(\./(files/[^)]+\.woff2)\)",lambda m:'url(data:font/woff2;base64,'+base64.b64encode(open(os.path.join(d,m.group(1)),'rb').read()).decode()+')',css)
+css=re.sub(r",\s*url\(\./files/[^)]+\.woff\)\s*format\('woff'\)","",css); open(out,'w').write(css)
+PY
+echo "폰트 준비 완료: $D/fonts/bhs.css, $D/fonts/pen.css"

@@ -128,4 +128,28 @@ function card(arg) {
     <text x="160" y="175" font-size="${b.length > 6 ? 56 : 72}" font-weight="900" text-anchor="middle" fill="${tone === "r" ? "#3182F6" : "#C9A646"}" ${F}>${b}</text>
     <text x="160" y="245" font-size="28" font-weight="700" text-anchor="middle" fill="#777" ${F}>${c}</text></g>`;
 }
-module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("card:") ? card(k.slice(5)) : k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
+// ⑧ 칠판·분필: "chalk:첫 줄|*강조 줄|셋째 줄" (* 로 시작하면 노란 분필·크게). 손글씨 글꼴은 frames.js 가 fonts/pen.css 로 넣어요
+function chalk(arg) {
+  const L = arg.split("|"), P = `font-family="Nanum Pen Script, Noto Sans CJK KR"`;
+  const rows = L.map((t, i) => { const hl = t.startsWith("*"), s = hl ? t.slice(1) : t; return `<text x="70" y="${170 + i * 150}" font-size="${hl ? 118 : 78}" fill="${hl ? "#FFE38A" : "#F3F1E8"}" ${P}>${s.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`; }).join("");
+  return `<defs><filter id="chk"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .10 0"/></filter>
+    <filter id="dust"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2"/><feComposite in2="SourceGraphic" operator="in"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter></defs>
+    <rect x="10" y="20" width="780" height="740" rx="18" fill="#7a4e26"/><rect x="40" y="50" width="720" height="680" rx="8" fill="#2c4537"/>
+    <rect x="40" y="50" width="720" height="680" rx="8" filter="url(#chk)"/>
+    <g>${rows}</g><g filter="url(#dust)">${rows}</g>
+    <rect x="300" y="736" width="200" height="20" rx="6" fill="#d9d3c4"/>`;
+}
+// ③ 판독기 앱 화면: "app:<png 경로>|y0|y1|원x,원y,원r" — 캡처(tools/app-shot.js)에서 y0~y1(px) 부분을 휴대폰 틀에 넣고, 원을 주면 빨간 동그라미로 짚어요(좌표는 잘라낸 그림 기준 0~1)
+function app(arg) {
+  const [file, y0 = "0", y1 = "", circ = ""] = arg.split("|");
+  const fs = require("fs"); const b64 = fs.readFileSync(file).toString("base64");
+  const png = Buffer.from(b64, "base64"), W = png.readUInt32BE(16), H = png.readUInt32BE(20);
+  const top = Number(y0), bot = y1 ? Number(y1) : Math.min(H, top + W * 1.55), h = bot - top;
+  const sw = 540, sh = Math.min(760, (sw * h) / W), sx = 130, sy = 20 + (760 - sh) / 2;
+  const [cx, cy, cr] = circ ? circ.split(",").map(Number) : [];
+  return `<defs><clipPath id="scr"><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="26"/></clipPath></defs>
+    <rect x="${sx - 16}" y="${sy - 16}" width="${sw + 32}" height="${sh + 32}" rx="40" fill="#111" stroke="#333" stroke-width="3"/>
+    <g clip-path="url(#scr)"><image href="data:image/png;base64,${b64}" x="${sx}" y="${sy - (top * sw) / W}" width="${sw}" height="${(H * sw) / W}"/></g>
+    ${circ ? `<ellipse cx="${sx + cx * sw}" cy="${sy + cy * sh}" rx="${cr * sw}" ry="${cr * sw * 0.72}" fill="none" stroke="#E5332F" stroke-width="9" transform="rotate(-6 ${sx + cx * sw} ${sy + cy * sh})"/>` : ""}`;
+}
+module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("chalk:") ? chalk(k.slice(6)) : k.startsWith("app:") ? app(k.slice(4)) : k.startsWith("card:") ? card(k.slice(5)) : k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
