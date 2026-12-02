@@ -145,11 +145,11 @@ function app(arg) {
   const fs = require("fs"); const b64 = fs.readFileSync(file).toString("base64");
   const png = Buffer.from(b64, "base64"), W = png.readUInt32BE(16), H = png.readUInt32BE(20);
   const top = Number(y0), bot = y1 ? Number(y1) : Math.min(H, top + W * 1.55), h = bot - top;
-  const sw = 540, sh = Math.min(760, (sw * h) / W), sx = 130, sy = 20 + (760 - sh) / 2;
+  const sh0 = (440 * h) / W, sh = Math.min(790, sh0), sw = sh0 > 790 ? (790 * W) / h : 440, sx = 400 - sw / 2, sy = 15 + (790 - sh) / 2;
   const [cx, cy, cr] = circ ? circ.split(",").map(Number) : [];
   return `<defs><clipPath id="scr"><rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="26"/></clipPath></defs>
     <rect x="${sx - 16}" y="${sy - 16}" width="${sw + 32}" height="${sh + 32}" rx="40" fill="#111" stroke="#333" stroke-width="3"/>
-    <g clip-path="url(#scr)"><image href="data:image/png;base64,${b64}" x="${sx}" y="${sy - (top * sw) / W}" width="${sw}" height="${(H * sw) / W}"/></g>
-    ${circ ? `<ellipse cx="${sx + cx * sw}" cy="${sy + cy * sh}" rx="${cr * sw}" ry="${cr * sw * 0.72}" fill="none" stroke="#E5332F" stroke-width="9" transform="rotate(-6 ${sx + cx * sw} ${sy + cy * sh})"/>` : ""}`;
+    <g clip-path="url(#scr)"><image href="data:image/png;base64,${b64}" x="${sx}" y="${sy - (top * sw) / W}" width="${sw}" height="${(H * sw) / W}"/>
+    ${circ ? `<ellipse cx="${sx + cx * sw}" cy="${sy + cy * sh}" rx="${cr * sw}" ry="${cr * sw * 0.6}" fill="none" stroke="#E5332F" stroke-width="8" transform="rotate(-6 ${sx + cx * sw} ${sy + cy * sh})"/>` : ""}</g>`;
 }
 module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("chalk:") ? chalk(k.slice(6)) : k.startsWith("app:") ? app(k.slice(4)) : k.startsWith("card:") ? card(k.slice(5)) : k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
