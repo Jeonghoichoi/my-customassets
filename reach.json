@@ -1,107 +1,7 @@
 {
- "date": "2026-12-02",
- "at": "2026-12-01T22:45:05.235Z",
+ "date": "2026-12-03",
+ "at": "2026-12-02T22:45:03.230Z",
  "items": [
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18103396976555338",
-   "user": "issue.horok",
-   "text": "저는 30일 금융위 회의랑 4일 고용보고서 둘 다 보려고요 ㅋㅋ 25일 -6%는 진짜 멘탈 나갔는데 27일 반등으로 조금 살았네요",
-   "url": "https://www.threads.com/@issue.horok/post/DgWdVBSEdsw",
-   "at": "2026-11-30T03:38:52+0000",
-   "on": "2026-11-29-noon"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18091095710295606",
-   "user": "gildong97",
-   "text": "다음 주 일정을 이렇게 깔끔하게 정리해 주시다니 정말 센스 있으세요! 😊 이벤트가 몰린 주일수록 숫자 하나하나에 반응하기보다, 미리 정해둔 나만의 점검 순서를 따라가면 마음이 한결 편해지더라고요.",
-   "url": "https://www.threads.com/@gildong97/post/DgWdKqNDb_D",
-   "at": "2026-11-30T03:37:28+0000",
-   "on": "2026-11-29-noon"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18169402558490172",
-   "user": "mj_knit_crochet",
-   "text": "유나헬 평단 몇달러이신지 궁그매요,,",
-   "url": "https://www.threads.com/@mj_knit_crochet/post/DgX_3bqk_Ew",
-   "at": "2026-11-30T17:59:55+0000",
-   "on": "2026-11-29-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "17995386120088425",
-   "user": "yoga_dorami",
-   "text": "이번에 버핏이 매수한 레나A 주식 74달러에 매수했어! 배당은 2후반대이지만 추후에 금리인하 하기시작하면 연 20프로 계산해서 수익 기대중이야! 중간에 팔아도되구 !",
-   "url": "https://www.threads.com/@yoga_dorami/post/DgWdmRoGrXN",
-   "at": "2026-11-30T03:41:14+0000",
-   "on": "2026-11-29-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18123273616965421",
-   "user": "gladtrees",
-   "text": "SCHD·JEPQ 조합에 개별 배당주까지 얹으신 걸 보니 월배당 흐름을 꽤 신경 쓰신 듯하네요. 저는 아직 ETF 중심이라 개별 종목은 조심스럽게 보고 있습니다.",
-   "url": "https://www.threads.com/@gladtrees/post/DgWG2moH3Qf",
-   "at": "2026-11-30T00:22:29+0000",
-   "on": "2026-11-29-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18031036667875759",
-   "user": "buyun_jo",
-   "text": "현금흐름 400~500을 먼저 세팅해 두고 그 위에서 공격적으로 가는 순서, 저도 같은 생각입니다. 불안이 줄어야 판단이 흔들리지 않더라고요. 생활 현금흐름이 바닥이면 좋은 종목도 못 버티고 파는 일이 생기니까요. 지키기 제일 어려운 순서인데 잘 하고 계신 것 같습니다.",
-   "url": "https://www.threads.com/@buyun_jo/post/DgVB0-ZIIAZ",
-   "at": "2026-11-29T14:19:20+0000",
-   "on": "2026-11-29-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18116583254273399",
-   "user": "buyun_jo",
-   "text": "포트 공개 감사합니다. 세전 47만 원이면 미국 원천징수 15%를 떼고 나면 실수령은 40만 원 안팎일 텐데, 그 차이를 미리 계산해 두면 현금흐름 계획이 훨씬 편해지더라고요. JEPQ 비중이 커지면 상승장에서 SCHD와 총수익률이 갈리니 \"매달 현금\"과 \"총수익\" 중 무엇을 우선할지 정해두는 게 중요하다고 봅니다. 저는 배당은 세후로, 성장은 총수익으로 나눠서 보고 있어요.",
-   "url": "https://www.threads.com/@buyun_jo/post/DgUluJJIP__",
-   "at": "2026-11-29T10:13:44+0000",
-   "on": "2026-11-29-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "17897378487617237",
-   "user": "shin1.shin1",
-   "text": "SCHD 700주와 JEPQ 350주 비중을 어떻게 가져가시나요? JEPQ는 커버드콜이라 배당은 크지만 상승장에선 SCHD와 총수익률이 갈리던데, 47만원 중 어느 쪽이 더 큰 비중인지 궁금합니다.",
-   "url": "https://www.threads.com/@shin1.shin1/post/DgUkYMckzHy",
-   "at": "2026-11-29T10:02:00+0000",
-   "on": "2026-11-29-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18096749276194768",
-   "user": "subway_count",
-   "text": "schd에 편입된 단일종목 하나 잘골라서 포폴에 넣음",
-   "url": "https://www.threads.com/@subway_count/post/DgUHoymk77V",
-   "at": "2026-11-29T05:50:51+0000",
-   "on": "2026-11-29-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "17890328271689607",
-   "user": "startup_miju",
-   "text": "VIX 8% 빠지는 날 방어주 약한 건 오히려 정상이라 나는 이런 날 배당 재투자만 돌리고 새로 안 담음. 필립모리스 −2.58%는 실적보다 금리 탓 같고, 펩시는 배당 증액 속도랑 FCF 중에 뭐 보고 계속 모으는 중임?",
-   "url": "https://www.threads.com/@startup_miju/post/DgZPub2Gg2v",
-   "at": "2026-12-01T05:37:44+0000",
-   "on": "2026-12-01-noon"
-  },
   {
    "kind": "reply",
    "pl": "threads",
@@ -121,6 +21,46 @@
    "url": "https://www.threads.com/@xorelan_/post/DgZ1K7ak0pH",
    "at": "2026-12-01T11:04:56+0000",
    "on": "2026-12-01-eve"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18133398082828146",
+   "user": "chip.yeopjip",
+   "text": "저도 미장 위주인데 요즘 국장 보면 배아픔 ㅋㅋ",
+   "url": "https://www.threads.com/@chip.yeopjip/post/DgZ0h16kiTo",
+   "at": "2026-12-01T10:59:19+0000",
+   "on": "2026-12-01-eve"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18179156440456958",
+   "user": "lasttwo223",
+   "text": "저는 반반인데 요즘 국장이 부럽긴 하네요 ㅎㅎ 배당은 어디가 더 쏠쏠해요?",
+   "url": "https://www.threads.com/@lasttwo223/post/DgZunGjkrNq",
+   "at": "2026-12-01T10:07:37+0000",
+   "on": "2026-12-01-eve"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18137383109506102",
+   "user": "goldsignalkr",
+   "text": "따라 사지 않고 현금 모으는 게 맞는 것 같다",
+   "url": "https://www.threads.com/@goldsignalkr/post/DgbS06RIyBQ",
+   "at": "2026-12-02T00:43:19+0000",
+   "on": "2026-12-02-am"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "17969533716234425",
+   "user": "skfmsgksgkfn",
+   "text": "5%면 난 예금이야 배당은 조금씩 모으는 맛으로 가는 거지",
+   "url": "https://www.threads.com/@skfmsgksgkfn/post/Dgb95J6koB9",
+   "at": "2026-12-02T06:59:38+0000",
+   "on": "2026-12-02-noon"
   }
  ],
  "errors": [
@@ -178,19 +118,6 @@
    "url": "https://www.instagram.com/explore/tags/%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B6%80%EC%97%85/"
   }
  ],
- "drafts": {
-  "threads:18103396976555338": "고마워! 25일 -6%에서 27일 반등까지 롤러코스터였지 ㅋㅋ 30일 회의랑 4일 고용보고서 중엔 뭐가 더 궁금해?",
-  "threads:18091095710295606": "고마워! 맞아, 점검 순서 정해두면 숫자 하나에 덜 흔들리더라. 너는 이벤트 몰린 주엔 뭐부터 확인해?",
-  "threads:18169402558490172": "물어봐 줘서 고마워! 유나헬은 100주 들고 길게 보는 중이야. 너도 유나헬 보고 있어?",
-  "threads:17995386120088425": "공유 고마워! 레나 74달러에 담았구나. 금리 인하까지 들고 갈 생각이야? 나는 수익률 작아도 먹는 게 중요하더라",
-  "threads:18123273616965421": "고마워! ETF 중심도 좋지. 나는 개별주는 소비재 중 PER·PBR 낮은 것만 조금씩 봐. 요즘 보는 ETF 있어?",
-  "threads:18031036667875759": "공감해 줘서 고마워! 바닥이 받쳐줘야 흔들릴 때 버티더라. 너는 현금흐름 목표를 어느 정도로 잡았어?",
-  "threads:18116583254273399": "꼼꼼히 봐줘서 고마워! 세후로 계산하면 월 40만 원쯤이야. 성장 쪽 총수익은 어떤 기준으로 체크해?",
-  "threads:17897378487617237": "궁금해 줘서 고마워! 주식 수로는 SCHD 700, JEPQ 350이야. 너는 둘 중 어느 쪽 들고 있어?",
-  "threads:18096749276194768": "오 좋은 방법이다! 어떤 종목 골랐어? 나는 펩시를 계속 모으는 중이야",
-  "threads:17890328271689607": "좋은 질문 고마워! 펩시는 배당률이 평소보다 오를 때 담고, 매출이 꾸준히 오르는지 봐. 너는 FCF 쪽 봐?",
-  "threads:18142370359710459": "ㅋㅋ 공감 고마워! 반반이면 균형 좋네. 국장은 요즘 어떤 거 들고 있어?",
-  "threads:18443017669199966": "ㅋㅋ 이해돼. 나는 '물려도 미국주식에 물려야지' 주의라 미국 위주야. 반반 비율은 계속 유지할 거야?"
- },
+ "drafts": {},
  "sent": {}
 }
