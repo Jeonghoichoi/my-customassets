@@ -16,11 +16,11 @@
    "error": "Error: Media upload has failed"
   },
   "p05": {
-   "status": "pending",
+   "status": "error",
    "container": "18017417207766522",
    "slot": "12:30",
    "at": "2026-12-01T23:23:41.833Z",
-   "error": "인스타 API 사용 한도를 넘었어요. 잠시 뒤 다시 눌러 주세요."
+   "error": "Error: Media upload has failed"
   }
  },
  "reels": {
