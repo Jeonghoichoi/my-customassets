@@ -28,6 +28,12 @@
    "slot": "12:30",
    "at": "2026-12-02T23:23:28.747Z",
    "error": "Error: Media upload has failed"
+  },
+  "p07": {
+   "status": "pending",
+   "container": "18017811185766522",
+   "slot": "12:30",
+   "at": "2026-12-03T23:23:33.368Z"
   }
  },
  "reels": {
@@ -48,6 +54,12 @@
    "url": "https://www.instagram.com/reel/DgdugM4iWWx/",
    "mediaId": "18472715515141192",
    "postedAt": "2026-12-03T12:39:45.416Z"
+  },
+  "56-4": {
+   "status": "pending",
+   "container": "18017811212766522",
+   "slot": "21:30",
+   "at": "2026-12-03T23:23:35.958Z"
   }
  },
  "cross": {
