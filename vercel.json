@@ -22,6 +22,10 @@
       "schedule": "0 22 * * *"
     },
     {
+      "path": "/api/cron/youtube2",
+      "schedule": "0 1 * * *"
+    },
+    {
       "path": "/api/cron/morning",
       "schedule": "0 23 * * *"
     },

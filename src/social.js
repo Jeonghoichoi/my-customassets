@@ -135,11 +135,26 @@ function instaItem(id) {
 // → CDN에서 먼저 받아 보고(미리 불러 두기도 겸해요), 안 되면 GitHub 원본 주소로 넘겨요
 const RAW = "https://raw.githubusercontent.com/Jeonghoichoi/my-customassets/";
 const rawMedia = (p) => `${RAW}${queue().branch || "media"}/${p}`;
+// 그래서 media 브랜치의 지금 커밋 번호로 고정한 주소(@<커밋>)를 써요 — 커밋 주소는 캐시가 낡을 일이 없어요
+async function mediaSha() {
+  const token = clean(process.env.GITHUB_TOKEN);
+  try {
+    const r = await fetch(`https://api.github.com/repos/Jeonghoichoi/my-customassets/commits/${queue().branch || "media"}`, {
+      headers: { accept: "application/vnd.github.sha", "user-agent": "baedang-chef-reader", ...(token ? { authorization: `Bearer ${token}` } : {}) },
+    });
+    const t = (await r.text()).trim();
+    return r.ok && /^[0-9a-f]{40}$/.test(t) ? t : "";
+  } catch {
+    return "";
+  }
+}
 async function warm(paths) {
   const urls = {};
+  const sha = await mediaSha();
+  const pinned = (p) => (sha ? `${CDN}${sha}/${p}` : media(p));
+  const okAt = (u) => fetch(u).then(async (r) => (await r.arrayBuffer(), r.ok && /^image\/|^video\//.test(r.headers.get("content-type") || ""))).catch(() => false);
   await Promise.all(paths.map(async (p) => {
-    const ok = await fetch(media(p)).then(async (r) => (await r.arrayBuffer(), r.ok)).catch(() => false);
-    urls[p] = ok ? media(p) : rawMedia(p);
+    urls[p] = (await okAt(pinned(p))) ? pinned(p) : (await okAt(media(p))) ? media(p) : rawMedia(p);
   }));
   return urls;
 }
@@ -277,6 +292,10 @@ async function drafts() {
   return { today: kstDate(), items: items.sort((a, b) => (a.date === b.date ? a.slot.localeCompare(b.slot) : b.date.localeCompare(a.date))) };
 }
 
+// 시간대별 자동 게시 시각(KST, 크론이 그 시간 안에서 조금 늦게 돌 수 있어요)
+const TH_SLOT_HOUR = { am: 8, noon: 12, pm: 14, eve: 19 };
+const slotPassed = (slot) => kstHour() >= (TH_SLOT_HOUR[slot] ?? 12) + 1;
+
 async function decide(id, action, headers) {
   const { data, sha } = await loadStore();
   const it = (data.items || []).find((x) => x.id === id);
@@ -288,18 +307,52 @@ async function decide(id, action, headers) {
     return { status: it.status };
   }
   const text = textFrom(headers, TH_MAX);
-  if (/\{어제\}|\[[^\]]*\]/.test(text)) throw fail(400, "빈칸([ ]이나 어제 칸)을 채워야 올릴 수 있어요.");
+  if (blank(text)) throw fail(400, "빈칸([ ]이나 어제 칸)을 채워야 올릴 수 있어요.");
+  await approveOne(it, text, headers["x-sns-now"] === "1");
+  await saveStore(data, sha, `쓰레드 ${id} ${it.status === "posted" ? "게시" : "승인"}`);
+  return { status: it.status, url: it.url || "" };
+}
+// 승인 = 그 글의 시간대에 자동으로 올라가게 예약. '지금 올리기'를 눌렀거나, 오늘 그 시간대가 이미 지났으면 바로 올려요
+async function approveOne(it, text, now) {
   it.final = text;
   it.approvedAt = new Date().toISOString();
-  // 아침 글이나 '지금 올리기'는 바로, 나머지(점심 카드 등)는 12시 30분 예약 게시로 올려요
-  if (it.slot === "am" || headers["x-sns-now"] === "1") {
+  if (now || (it.date <= kstDate() && slotPassed(it.slot))) {
     const r = await postText(text, it.image, it.topic);
     Object.assign(it, { status: "posted", postedAt: new Date().toISOString(), url: r.url, postId: r.id });
+    delete it.error;
   } else {
     it.status = "approved";
   }
-  await saveStore(data, sha, `쓰레드 ${id} ${it.status === "posted" ? "게시" : "승인"}`);
-  return { status: it.status, url: it.url || "" };
+}
+// 하루 한 번 컨펌: 오늘(과 내일) 글을 한 번에 승인 → 각 시간대에 알아서 올라가요
+// x-sns-day = encodeURIComponent(JSON {id: 버전번호(0~) 또는 고친 글})
+async function approveDay(headers) {
+  let pick;
+  try {
+    pick = JSON.parse(decodeURIComponent(headers["x-sns-day"] || ""));
+  } catch {
+    throw fail(400, "승인할 글 목록을 읽지 못했어요.");
+  }
+  const { data, sha } = await loadStore();
+  const out = { approved: [], posted: [], failed: [] };
+  for (const [id, v] of Object.entries(pick || {})) {
+    const it = (data.items || []).find((x) => x.id === id);
+    if (!it || it.status === "posted" || it.status === "skipped") continue;
+    const text = typeof v === "number" ? [it.text, ...(it.alts || [])][v] : String(v || "");
+    if (!text || blank(text) || [...text].length > TH_MAX) {
+      out.failed.push(`${id}: 빈칸이 있거나 너무 길어요`);
+      continue;
+    }
+    try {
+      await approveOne(it, text, false);
+      out[it.status === "posted" ? "posted" : "approved"].push(id);
+    } catch (e) {
+      it.error = e.message;
+      out.failed.push(`${id}: ${e.message}`);
+    }
+  }
+  if (out.approved.length || out.posted.length) await saveStore(data, sha, `쓰레드 하루 승인 ${[...out.posted, ...out.approved].join(", ")}`);
+  return out;
 }
 
 // ── 자동 운영 (Vercel Cron) ──────────────────────────────────────────
@@ -355,7 +408,8 @@ async function nextReel(state) {
   }
   return queue().items
     .filter((x) => x.kind !== "long" && x.video && !x.draft && pub.has(cleanTitle(x.title)) && !state.reels[x.id])
-    .sort((a, b) => String(b.publishAt).localeCompare(String(a.publishAt)))[0] || null;
+    // 이슈 쇼츠(issue: true)가 있으면 먼저 — 시의성이 있어서 늦게 올리면 의미가 줄어요
+    .sort((a, b) => Boolean(b.issue) - Boolean(a.issue) || String(b.publishAt).localeCompare(String(a.publishAt)))[0] || null;
 }
 // 인스타 게시 시간대: 하루 여러 번 크론(12:30·18:30·21:30 KST)이 돌고, 항목마다 정해 둔 시간대가 되면 올려요.
 // 시간대는 playbook.json best_times.insta_cards / insta_reels (주간 분석이 성과·팔로워 접속 시간으로 고쳐요)를 따르고, 없으면 기본값
@@ -375,14 +429,18 @@ async function autoInstaStart() {
   st.cards = st.cards || {};
   st.reels = st.reels || {};
   const out = {};
-  const card = instaItems().find((x) => x.kind !== "reel" && !st.cards[x.id]);
+  // 실패한 카드뉴스는 다음 날 다시 시도해요(최대 3번) — 처음 올리는 것보다 밀린 것을 먼저
+  const retryable = (v) => v && v.status === "error" && (v.tries || 1) < 3 && kstDate(new Date(v.at || 0).getTime()) !== kstDate();
+  const card = instaItems().find((x) => x.kind !== "reel" && (!st.cards[x.id] || retryable(st.cards[x.id])));
   if (card) {
     try {
       const { container } = await instaStart(card.id);
-      st.cards[card.id] = { status: "pending", container, slot: await igSlot("cards"), at: new Date().toISOString() };
+      const tries = (st.cards[card.id]?.tries || (st.cards[card.id] ? 1 : 0)) + 1;
+      st.cards[card.id] = { status: "pending", container, slot: await igSlot("cards"), at: new Date().toISOString(), tries };
       out.card = card.id;
     } catch (e) {
-      st.cards[card.id] = { status: "error", error: e.message, at: new Date().toISOString() };
+      const tries = (st.cards[card.id]?.tries || (st.cards[card.id] ? 1 : 0)) + 1;
+      st.cards[card.id] = { status: "error", error: e.message, at: new Date().toISOString(), tries };
     }
   }
   const reel = await nextReel(st);
@@ -397,6 +455,23 @@ async function autoInstaStart() {
   }
   if (card || reel) await saveStore(st, sha, `인스타 자동 준비 ${[out.card, out.reel].filter(Boolean).join(", ") || "실패"}`, AUTO);
   return out;
+}
+// 이슈 쇼츠는 그날 바로 릴스로: 저녁 인스타 크론(18시대)이 오늘 공개된 이슈 쇼츠를 찾아 릴스 준비 → 21시대 크론이 게시
+async function autoIssueReel() {
+  const c = cfg().ig;
+  if (!c.token || !c.user) return { skipped: "인스타 키 없음" };
+  const { data: st, sha } = await loadStore(AUTO);
+  st.reels = st.reels || {};
+  const reel = await nextReel(st);
+  if (!reel || !reel.issue) return { skipped: "오늘 올릴 이슈 쇼츠 없음" };
+  try {
+    const { container } = await igStart(reel.id, { "x-sns-text": encodeURIComponent(reelCaption(reel)) });
+    st.reels[reel.id] = { status: "pending", container, slot: "21:30", at: new Date().toISOString() };
+  } catch (e) {
+    st.reels[reel.id] = { status: "error", error: e.message, at: new Date().toISOString() };
+  }
+  await saveStore(st, sha, `인스타 이슈 릴스 준비 ${reel.id}`, AUTO);
+  return { reel: reel.id };
 }
 async function autoInstaPublish() {
   const { data: st, sha } = await loadStore(AUTO);
@@ -626,9 +701,13 @@ async function handleCron(headers, which = "threads") {
   } else if (which === "threads-pm") {
     await safe("threads", () => autoThreads(["pm"], 1));
   } else if (which === "insta") {
+    if (kstHour() < 21) await safe("issueReel", autoIssueReel);
     await safe("insta", autoInstaPublish);
   } else if (which === "metrics") {
     await safe("metrics", autoMetrics);
+  } else if (which === "youtube2") {
+    // 아침에 만든 이슈 쇼츠를 낮 12시 공개 전에 올리는 두 번째 업로드
+    await safe("youtube", () => require("./youtube.js").autoUpload());
   } else if (which === "youtube") {
     await safe("youtube", () => require("./youtube.js").autoUpload());
     await safe("reach", async () => (await reachGet()).items.length);
@@ -671,6 +750,7 @@ async function handleSns(path, headers) {
   if (k) return instaSkip(k[1]);
   const g = path.match(/^sns\/insta\/(start|check|publish)\/([\w-]{1,40})$/);
   if (g) return { start: instaStart, check: igCheck, publish: igPublish }[g[1]](g[2], headers);
+  if (path === "sns/threads/approve-day") return approveDay(headers);
   const d = path.match(/^sns\/threads\/(approve|skip)\/([\w-]{1,40})$/);
   if (d) return decide(d[2], d[1], headers);
   const m = path.match(/^sns\/(reels|threads)\/(start|check|publish)\/([\w-]{1,30})$/);

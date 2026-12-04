@@ -66,7 +66,7 @@
       <header>
         <a class="back" href="/upload.html">‹ 콘텐츠</a>
         <h1>쓰레드 글</h1>
-        <p>매일 아침 7시 15분쯤 오늘 글이 준비돼요. 맨 위 '먼저 다가가기'에서 오늘 들를 사람에게 직접 좋아요·댓글을 남겨요. 버전을 골라 승인만 눌러요. 아침 시황 글은 바로, 점심 카드는 12시 30분(쓰레드 황금 시간대)에 올라가요.</p>
+        <p>매일 아침 7시 15분쯤 오늘 글이 준비돼요. 맨 위 '먼저 다가가기'에서 오늘 들를 사람에게 직접 좋아요·댓글을 남겨요. 버전을 고르고 '오늘 글 전부 승인하기'를 한 번만 누르면 아침 시황·점심·오후·저녁 글이 각 시간대에 알아서 올라가요. 승인을 못 해도 버전 1로 자동으로 올라가요.</p>
       </header>
       <section class="card" id="codeCard" hidden>
         <p class="muted">접근 코드를 넣어 주세요. 판독기와 같은 코드예요.</p>
@@ -81,7 +81,10 @@
       const $ = (s) => document.querySelector(s);
       const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
       const STANCE = { hold: "어제 나는 아무것도 안 했다.", buy: "어제 나는 샀다.", sell: "어제 나는 팔았다." };
-      const SLOT = { am: "아침 8~9시 · 시황과 내 스탠스", noon: "점심 12~1시 · 시황 요약 글", pm: "오후 2~3시 · 시리즈 글", eve: "저녁 7~8시 · 퇴근길 이야기 글" };
+      const SLOT = { am: "아침 8~9시 · 시황 분석", noon: "점심 12~1시 · 배당 이야기", pm: "오후 2~3시 · 배당 이야기", eve: "저녁 7~8시 · 퇴근길 이야기" };
+      const WHEN = { am: "아침 8시대", noon: "점심 12시대", pm: "오후 2시대", eve: "저녁 7시대" };
+      const ORDER = { am: 0, noon: 1, pm: 2, eve: 3 };
+      const todayKst = () => new Date(Date.now() + 9 * 3600e3).toISOString().slice(0, 10);
       const IMG = (p) => `https://cdn.jsdelivr.net/gh/Jeonghoichoi/my-customassets@media/${p}`;
       const ver = {}; // 초안별로 고른 버전 (0=버전1)
       let items = [];
@@ -109,7 +112,7 @@
         const done = it.status === "posted" || it.status === "skipped";
         const head = `<div class="top"><span class="slot">${SLOT[it.slot] || it.slot}</span>${it.trend ? `<span class="chip">트렌드 · ${esc(it.trend)}</span>` : ""}</div>${it.topic ? `<p class="muted" style="margin:-4px 0 10px">올라갈 주제 · <b>${esc(it.topic)}</b></p>` : ""}`;
         if (done || it.status === "approved") {
-          const st = it.status === "posted" ? `✓ 올렸어요${it.url ? ` · <a href="${esc(it.url)}" target="_blank" rel="noopener">보기</a>` : ""}` : it.status === "approved" ? "✓ 승인했어요 · 12시 30분에 올라가요" : "건너뛰었어요";
+          const st = it.status === "posted" ? `✓ 올렸어요${it.url ? ` · <a href="${esc(it.url)}" target="_blank" rel="noopener">보기</a>` : ""}` : it.status === "approved" ? `✓ 승인했어요 · ${WHEN[it.slot] || "정해진 시간"}에 자동으로 올라가요` : "건너뛰었어요";
           return `<article class="card">${head}${it.image ? `<img class="cardimg" src="${IMG(it.image)}" alt="카드 이미지" />` : ""}<div class="preview">${esc(it.final || it.text)}</div><p class="done">${st}</p>${it.error ? `<p class="err">${esc(it.error)}</p>` : ""}</article>`;
         }
         const needs = it.text.includes("{어제}");
@@ -127,8 +130,8 @@
             <input data-memo="${esc(it.id)}" placeholder="한 줄 메모 (예: 펩시 2주 더 담았다)" value="${esc(p.memo || "")}" aria-label="한 줄 메모" />` : ""}
           <div class="preview" data-pv="${esc(it.id)}">${esc(t)}</div>
           <p class="muted count ${n > 500 ? "over" : ""}" data-n="${esc(it.id)}">${n} / 500자${ready(t) ? "" : " · 빈칸을 채우면 올릴 수 있어요"}</p>
-          <button class="btn" data-ok="${esc(it.id)}" ${ready(t) ? "" : "disabled"}>${it.slot === "am" ? "승인하고 바로 올리기" : "승인 (12시 30분에 올라가요)"}</button>
-          ${it.slot !== "am" ? `<button class="ghost" data-now="${esc(it.id)}" ${ready(t) ? "" : "disabled"}>지금 바로 올리기</button>` : ""}
+          <button class="btn" data-ok="${esc(it.id)}" ${ready(t) ? "" : "disabled"}>이 글만 승인 (${WHEN[it.slot] || "정해진 시간"}에 올라가요)</button>
+          <button class="ghost" data-now="${esc(it.id)}" ${ready(t) ? "" : "disabled"}>지금 바로 올리기</button>
           <button class="ghost" data-skip="${esc(it.id)}">이 글은 건너뛰기</button>
           <p class="err" data-e="${esc(it.id)}" hidden></p>
         </article>`;
@@ -142,7 +145,12 @@
         const day = (it) => { const d = new Date(it.date + "T00:00:00+09:00"); return `${d.getMonth() + 1}월 ${d.getDate()}일`; };
         const build = (list) => { let h = "", last = ""; for (const it of list) { if (it.date !== last) { h += `<p class="day">${day(it)}</p>`; last = it.date; } h += card(it); } return h; };
         const now = items.filter((it) => !isHist(it)), hist = items.filter(isHist).reverse();
-        let html = now.length ? build(now) : `<div class="card"><p class="muted">지금 확인할 글이 없어요. 내일 아침 7시 15분쯤 알림이 와요.</p></div>`;
+        const sortSlot = (l) => l.slice().sort((x, y) => (x.date === y.date ? (ORDER[x.slot] ?? 9) - (ORDER[y.slot] ?? 9) : y.date.localeCompare(x.date)));
+        const todo = sortSlot(now.filter((it) => it.status !== "approved" && it.date >= todayKst()));
+        const dayCard = todo.length ? `<div class="card daybox"><p class="lab" style="margin:0 0 6px">오늘 글 ${todo.length}개 · 한 번에 승인</p>
+          <p class="muted" style="margin:0 0 10px">아래에서 고른 버전(고친 글 포함)으로 승인돼요. 그다음엔 신경 안 써도 ${todo.map((it) => WHEN[it.slot] || it.slot).join(" · ")}에 하나씩 자동으로 올라가요. 시간이 이미 지난 글은 바로 올라가요.</p>
+          <button class="btn" data-day>오늘 글 전부 승인하기</button><p class="err" id="dayErr" hidden></p></div>` : "";
+        let html = dayCard + (now.length ? build(sortSlot(now)) : `<div class="card"><p class="muted">지금 확인할 글이 없어요. 내일 아침 7시 15분쯤 알림이 와요.</p></div>`);
         if (hist.length) html += `<details class="hist" ${histOpen ? "open" : ""}><summary>지난 기록 · ${hist.length}개 (올림·건너뜀)</summary>${build(hist)}</details>`;
         $("#list").innerHTML = html;
         $("#list .hist")?.addEventListener("toggle", (e) => (histOpen = e.target.open));
@@ -163,7 +171,7 @@
         const t = finalText(it);
         const e = document.querySelector(`[data-e="${id}"]`);
         if (!ready(t)) { e.textContent = "빈칸을 채워 주세요."; e.hidden = false; return; }
-        if ((it.slot === "am" || now) && !confirm("쓰레드에 지금 바로 공개로 올려요. 올릴까요?")) return;
+        if (now && !confirm("쓰레드에 지금 바로 공개로 올려요. 올릴까요?")) return;
         document.querySelectorAll(`#c-${CSS.escape(id)} button`).forEach((b) => (b.disabled = true));
         try {
           const r = await api(`sns/threads/approve/${id}`, { "x-sns-text": encodeURIComponent(t), ...(now ? { "x-sns-now": "1" } : {}) });
@@ -173,6 +181,29 @@
           e.textContent = err.message; e.hidden = false;
           refresh(id);
           document.querySelectorAll(`#c-${CSS.escape(id)} .ghost[data-skip]`).forEach((b) => (b.disabled = false));
+        }
+      }
+
+      // 하루 한 번 컨펌: 화면에 보이는 오늘 글을 고른 버전/고친 글 그대로 한 번에 승인 → 각 시간대에 자동 게시
+      async function approveDay(btn) {
+        const todo = items.filter((it) => it.status !== "posted" && it.status !== "skipped" && it.status !== "approved" && it.date >= todayKst());
+        const bad = todo.filter((it) => !ready(finalText(it)));
+        const err = $("#dayErr");
+        err.hidden = true;
+        if (bad.length) { err.textContent = `빈칸이 남은 글이 ${bad.length}개 있어요. 채우거나 건너뛰기를 눌러 주세요.`; err.hidden = false; return; }
+        const payload = {};
+        for (const it of todo) {
+          const t = finalText(it), v = ver[it.id] || 0;
+          payload[it.id] = t === [it.text, ...(it.alts || [])][v].trim() ? v : t;
+        }
+        btn.disabled = true; btn.textContent = "승인하는 중…";
+        try {
+          const r = await api("sns/threads/approve-day", { "x-sns-day": encodeURIComponent(JSON.stringify(payload)) });
+          const j = await api("sns/threads/drafts"); items = j.items || []; render();
+          const msg = [r.approved.length ? `${r.approved.length}개 예약` : "", r.posted.length ? `${r.posted.length}개 바로 올림` : ""].filter(Boolean).join(" · ");
+          const box = $("#list"); box.insertAdjacentHTML("afterbegin", `<div class="card"><p class="done">✓ ${msg || "승인했어요"}. 이제 오늘은 신경 안 써도 돼요.</p>${r.failed.length ? `<p class="err">${esc(r.failed.join(" / "))}</p>` : ""}</div>`);
+        } catch (x) {
+          err.textContent = x.message; err.hidden = false; btn.disabled = false; btn.textContent = "오늘 글 전부 승인하기";
         }
       }
 
@@ -199,6 +230,7 @@
           document.querySelectorAll(`[data-ver="${id}"]`).forEach((b) => b.setAttribute("aria-pressed", String(b === v)));
           return refresh(id);
         }
+        if (e.target.closest("[data-day]")) return approveDay(e.target.closest("[data-day]"));
         const ok = e.target.closest("[data-ok]");
         if (ok) return send(ok.dataset.ok, false);
         const now = e.target.closest("[data-now]");
