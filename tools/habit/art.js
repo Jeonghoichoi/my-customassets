@@ -128,6 +128,18 @@ function card(arg) {
     <text x="160" y="175" font-size="${b.length > 6 ? 56 : 72}" font-weight="900" text-anchor="middle" fill="${tone === "r" ? "#3182F6" : "#C9A646"}" ${F}>${b}</text>
     <text x="160" y="245" font-size="28" font-weight="700" text-anchor="middle" fill="#777" ${F}>${c}</text></g>`;
 }
+// 뉴스 장면: "news:신문 제목|큰 숫자" — 놀란 표정으로 신문을 든 모습(큰 숫자는 하락 파랑). 이슈 쇼츠 후킹용
+function news(arg) {
+  const [h = "", n = ""] = arg.split("|"), F = `font-family="Noto Sans CJK KR"`;
+  const e = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  return `${desk}${person({ e: "wide", m: "o", arm: "desk", sweat: true })}
+    <g transform="translate(515,190) rotate(4)"><rect width="270" height="250" rx="6" fill="#FBFAF6" stroke="${INK}" stroke-width="4"/>
+    <rect x="16" y="16" width="238" height="34" fill="${INK}"/><text x="135" y="42" font-size="24" font-weight="900" text-anchor="middle" fill="#fff" ${F}>경제 속보</text>
+    <text x="135" y="100" font-size="${h.length > 8 ? 26 : 32}" font-weight="900" text-anchor="middle" fill="${INK}" ${F}>${e(h)}</text>
+    <text x="135" y="190" font-size="70" font-weight="900" text-anchor="middle" fill="#3182F6" ${F}>${e(n)}</text>
+    <path d="M26 220 h218" stroke="#CFC8BB" stroke-width="5"/></g>
+    ${bubble(60, 150, 210, "하루 만에?!")}`;
+}
 // ⑧ 칠판·분필: "chalk:첫 줄|*강조 줄|셋째 줄" (* 로 시작하면 노란 분필·크게). 손글씨 글꼴은 frames.js 가 fonts/pen.css 로 넣어요
 function chalk(arg) {
   const L = arg.split("|"), P = `font-family="Nanum Pen Script, Noto Sans CJK KR"`;
@@ -152,4 +164,4 @@ function app(arg) {
     <g clip-path="url(#scr)"><image href="data:image/png;base64,${b64}" x="${sx}" y="${sy - (top * sw) / W}" width="${sw}" height="${(H * sw) / W}"/>
     ${circ ? `<ellipse cx="${sx + cx * sw}" cy="${sy + cy * sh}" rx="${cr * sw}" ry="${cr * sw * 0.68}" fill="none" stroke="#E5332F" stroke-width="8" transform="rotate(-6 ${sx + cx * sw} ${sy + cy * sh})"/>` : ""}</g>`;
 }
-module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("chalk:") ? chalk(k.slice(6)) : k.startsWith("app:") ? app(k.slice(4)) : k.startsWith("card:") ? card(k.slice(5)) : k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
+module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("chalk:") ? chalk(k.slice(6)) : k.startsWith("app:") ? app(k.slice(4)) : k.startsWith("card:") ? card(k.slice(5)) : k.startsWith("news:") ? news(k.slice(5)) : k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
