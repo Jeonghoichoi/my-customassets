@@ -9,12 +9,12 @@
    "postedAt": "2026-11-29T03:43:38.370Z"
   },
   "p04": {
-   "status": "pending",
+   "status": "error",
    "container": "18018228683766522",
    "slot": "12:30",
    "at": "2026-12-05T23:23:43.768Z",
    "tries": 3,
-   "error": "인스타 API 사용 한도를 넘었어요. 잠시 뒤 다시 눌러 주세요."
+   "error": "Error: Media upload has failed"
   },
   "p05": {
    "status": "error",
