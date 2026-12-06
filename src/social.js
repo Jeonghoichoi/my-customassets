@@ -760,4 +760,4 @@ async function handleSns(path, headers) {
   return fns[step](arg, headers);
 }
 
-module.exports = { handleSns, handleCron };
+module.exports = { handleSns, handleCron, loadStore, saveStore };

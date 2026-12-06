@@ -10,7 +10,7 @@ const { judgeStock, streetReading } = require("./engine/judges");
 const { kimMarket, kimLens, kimUsLens } = require("./engine/kim");
 const { resolve, marketLabel, normalizeQuery, looksLikeKrEtf } = require("./sources/symbols");
 const { handleYt } = require("./youtube");
-const { handleSns, handleCron } = require("./social");
+const { handleSns, handleCron, loadStore, saveStore } = require("./social");
 
 const env = () => ({
   demo: process.env.DEMO === "1" || !process.env.FRED_API_KEY || !process.env.FMP_API_KEY,
@@ -381,6 +381,61 @@ async function aiCommentary(symbol, headers) {
   };
 }
 
+// 판독표 공유: 전체 종목 훑기에서 5명 이상 우호적인 종목을 threads 브랜치 board.json에 남겨요.
+// 쓰레드 예약 작업이 이 파일만 읽고 '판독기 종목' 글을 써요 (예약 작업은 접근 코드 없이 저장소만 읽어요)
+const BOARD_FILE = "board.json";
+function boardRecord(s) {
+  const pick = (j, g, n) => (j.checks || []).filter((c) => c.grade === g).slice(0, n).map((c) => ({ label: c.label, value: c.value }));
+  return {
+    s: s.symbol,
+    name: s.name,
+    market: s.market,
+    currency: s.currency,
+    price: s.price,
+    priceDate: s.history?.length ? s.history[s.history.length - 1][0] : null,
+    favorable: s.consensus?.favorable ?? 0,
+    total: s.consensus?.total ?? 8,
+    names: s.consensus?.names || [],
+    divYield: s.dividend?.yield ?? null,
+    payout: s.dividend?.payout ?? null,
+    pe: s.metrics?.pe ?? null,
+    pb: s.metrics?.pb ?? null,
+    marketCap: s.metrics?.marketCap ?? s.marketCap ?? null,
+    sector: s.sector || null,
+    fromHigh: s.stats?.fromHigh ?? null,
+    position: s.position?.label || null,
+    judges: (s.judges || []).map((j) => ({ key: j.key, name: j.name, score: j.score ?? null, oneLiner: j.oneLiner || null, good: pick(j, 1, 3), bad: pick(j, 0, 2) })),
+    at: s.fetchedAt || new Date().toISOString(),
+    // 판독기 화면 그대로 캡처(tools/app-shot.js)하려고 원본 판독 결과도 같이 둬요. 사흘 지나면 지워요
+    full: s,
+  };
+}
+async function saveBoardPicks(list, headers) {
+  const syms = [...new Set(list.split(",").map((x) => decodeURIComponent(x).trim()).filter(Boolean))].slice(0, 8);
+  if (!syms.length) return { saved: 0 };
+  const recs = [];
+  let i = 0;
+  const worker = async () => {
+    while (i < syms.length) {
+      const sym = syms[i++];
+      try {
+        const s = await getStock(sym, headers);
+        if ((s.consensus?.favorable ?? 0) >= 5) recs.push(boardRecord(s));
+      } catch {}
+    }
+  };
+  await Promise.all([worker(), worker(), worker()]);
+  const { data, sha } = await loadStore(BOARD_FILE);
+  const keep = Date.now() - 14 * 86400e3;
+  const fresh = Date.now() - 3 * 86400e3;
+  const items = (data.items || [])
+    .filter((x) => Date.parse(x.at) >= keep && !recs.some((r) => r.s === x.s))
+    .map((x) => (Date.parse(x.at) >= fresh ? x : { ...x, full: undefined }));
+  // 파일이 1MB를 넘지 않게 최근 20개만 남겨요
+  await saveStore({ updated: new Date().toISOString(), items: [...recs, ...items].slice(0, 20) }, sha, `판독표 공유 ${recs.map((r) => r.s).join(", ") || "없음"}`, BOARD_FILE);
+  return { saved: recs.length, symbols: recs.map((r) => r.s) };
+}
+
 // path 예: "config", "macro", "stock/VZ", "stock/VZ/commentary"
 // 반환: { status, body, maxAge(CDN 캐시 초) }
 async function handle(path, headers = {}) {
@@ -412,6 +467,11 @@ async function handle(path, headers = {}) {
       if (!code) return { status: 403, body: { error: "Vercel에 ACCESS_CODE(접근 코드)를 먼저 넣어 주세요." }, maxAge: 0 };
       const body = await handleSns(path, headers);
       if (body) return { status: 200, body, maxAge: 0 };
+    }
+    const bs = path.match(/^board\/save\/([^/]{1,400})$/);
+    if (bs) {
+      if (!code) return { status: 403, body: { error: "Vercel에 ACCESS_CODE(접근 코드)를 먼저 넣어 주세요." }, maxAge: 0 };
+      return { status: 200, body: await saveBoardPicks(bs[1], headers), maxAge: 0 };
     }
     if (path === "macro") return { status: 200, body: await getMacro(), maxAge: TTL.macro };
     // 아침 브리핑: 매일 아침 예약 작업이 data/briefing.json을 올리면 배포와 함께 바뀌어요

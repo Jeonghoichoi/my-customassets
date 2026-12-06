@@ -3841,6 +3841,7 @@
           hits = 0,
           fail = 0,
           next = 0;
+        const picks = []; // 쓰레드 글감: 8명 중 5명 이상 우호적인 종목
         const status = () => {
           const st = $("#scan-status");
           if (st) st.textContent = `${list.length}개 중 ${done}개 판독했어요. 지금까지 ${hits}개를 찾았어요`;
@@ -3852,6 +3853,7 @@
             try {
               const s = await apiRaw(`/api/stock/${encodeURIComponent(x.s)}`);
               const inBoard = stockKey(s) in board();
+              if ((s.consensus?.favorable ?? 0) >= 5) picks.push({ s: s.symbol, f: s.consensus.favorable, y: s.dividend?.yield ?? 0 });
               if ((s.consensus?.favorable ?? 0) >= FAV_MIN) {
                 hits++;
                 saveBoard(s);
@@ -3875,6 +3877,20 @@
         favOnly = true;
         renderBoard();
         renderChips();
+        sharePicks(picks);
+      }
+      // 훑기 결과 중 우호적인 종목(많은 순, 같으면 배당률 높은 순 8개)을 쓰레드 글감으로 저장소에 남겨요
+      async function sharePicks(picks) {
+        if (!picks.length) return;
+        const top = picks.sort((a, b) => b.f - a.f || b.y - a.y).slice(0, 8);
+        const st = () => $("#scan-status");
+        if (st()) st().textContent = `우호적인 종목 ${top.length}개를 쓰레드 글감으로 저장하는 중이에요`;
+        try {
+          const r = await apiRaw(`/api/board/save/${top.map((x) => encodeURIComponent(x.s)).join(",")}`);
+          if (st()) st().textContent = `쓰레드 글감으로 ${r.saved}개를 저장했어요`;
+        } catch (e) {
+          if (st()) st().textContent = `쓰레드 글감 저장은 못 했어요 (${e.message})`;
+        }
       }
       async function refreshBoard() {
         if (boardBusy || scanBusy) return;
