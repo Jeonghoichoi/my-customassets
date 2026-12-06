@@ -1,429 +1,183 @@
 {
-  "date": "2026-12-05",
-  "generatedAt": "2026-12-04T22:05:00Z",
-  "headline": "오픈AI 매출 둔화 보도에 AI주가 무너져 나스닥이 2.37% 빠졌고, 코스피는 외국인 대량 매도에 5.01% 급락해 5,241로 밀렸어요.",
+  "date": "2026-12-07",
+  "generatedAt": "2026-12-06T22:00:00Z",
+  "headline": "오픈AI 매출 부진 보도와 엔비디아 공시 지연에 AI주가 급락했어요. 코스피는 5.01%, S&P 500은 1.47% 내렸고, 이번 주는 FOMC가 관건이에요.",
   "us": {
     "date": "2026-12-04",
     "closed": false,
     "indices": [
-      {
-        "name": "S&P 500",
-        "value": 7297.07,
-        "changePct": -1.47
-      },
-      {
-        "name": "나스닥",
-        "value": 24186.78,
-        "changePct": -2.37
-      },
-      {
-        "name": "다우",
-        "value": 50760.79,
-        "changePct": -0.77
-      },
-      {
-        "name": "러셀2000",
-        "value": 2772.9,
-        "changePct": -0.21
-      }
+      { "name": "S&P 500", "value": 7297.07, "changePct": -1.47 },
+      { "name": "나스닥", "value": 24186.78, "changePct": -2.37 },
+      { "name": "다우", "value": 50760.79, "changePct": -0.77 },
+      { "name": "러셀2000", "value": 2772.91, "changePct": -0.21 }
     ],
     "macro": [
-      {
-        "name": "미 10년물",
-        "value": "5.02%",
-        "change": "-0.05%p",
-        "dir": -1
-      },
-      {
-        "name": "달러인덱스",
-        "value": null,
-        "change": null,
-        "dir": 0
-      },
-      {
-        "name": "WTI",
-        "value": "$83.15",
-        "change": "-1.43%",
-        "dir": -1
-      },
-      {
-        "name": "금",
-        "value": "$3,814.5",
-        "change": "+1.16%",
-        "dir": 1
-      },
-      {
-        "name": "비트코인",
-        "value": "$48,042",
-        "change": "-10.47%",
-        "dir": -1
-      },
-      {
-        "name": "VIX",
-        "value": "21.67",
-        "change": "+17.39%",
-        "dir": 1
-      }
+      { "name": "미 10년물", "value": "5.02%", "change": "-0.05%p", "dir": -1 },
+      { "name": "달러인덱스", "value": "104.90", "change": "-0.13%", "dir": -1 },
+      { "name": "WTI", "value": "$83.15", "change": "-1.43%", "dir": -1 },
+      { "name": "금", "value": "$3,820", "change": "+1.3%", "dir": 1 },
+      { "name": "비트코인", "value": null, "change": null, "dir": 0 },
+      { "name": "VIX", "value": "21.67", "change": "+17.4%", "dir": 1 }
     ],
     "movers": [
-      {
-        "name": "엔비디아",
-        "symbol": "NVDA",
-        "changePct": -7.86,
-        "why": "오픈AI 매출 둔화 보도에 분기 보고서(10-Q) 제출 지연 소식까지 겹쳤어요"
-      },
-      {
-        "name": "오라클",
-        "symbol": "ORCL",
-        "changePct": -9.5,
-        "why": "오픈AI와 맺은 대형 데이터센터 계약 부담이 부각됐어요"
-      },
-      {
-        "name": "코어위브",
-        "symbol": null,
-        "changePct": -12.2,
-        "why": "빚이 많은 AI 데이터센터 업체라 매도가 몰렸어요"
-      },
-      {
-        "name": "AMD",
-        "symbol": "AMD",
-        "changePct": -8.01,
-        "why": "AI 반도체 수요 둔화 우려가 번졌어요"
-      },
-      {
-        "name": "울타뷰티",
-        "symbol": null,
-        "changePct": 5.9,
-        "why": "실적이 예상을 넘고 연간 전망을 올렸어요"
-      }
+      { "name": "엔비디아", "symbol": "NVDA", "changePct": -7.81, "why": "분기보고서 제출 지연 보도와 오픈AI 매출 부진 보도가 겹쳤어요" },
+      { "name": "AMD", "symbol": "AMD", "changePct": -8.01, "why": "AI 반도체 전반에 매도가 몰렸어요" },
+      { "name": "브로드컴", "symbol": "AVGO", "changePct": -7.82, "why": "AI 투자 수익성 우려로 함께 밀렸어요" },
+      { "name": "코어위브", "symbol": null, "changePct": -12.23, "why": "오픈AI 의존도가 큰 AI 인프라주라 낙폭이 가장 컸어요" },
+      { "name": "일라이릴리", "symbol": "LLY", "changePct": 2.38, "why": "헬스케어 등 방어주로 돈이 옮겨가며 지수를 가장 많이 받쳤어요" }
     ]
   },
   "kr": {
     "date": "2026-12-04",
     "closed": false,
     "indices": [
-      {
-        "name": "코스피",
-        "value": 5241.55,
-        "changePct": -5.01
-      },
-      {
-        "name": "코스닥",
-        "value": 711.39,
-        "changePct": -5.92
-      }
+      { "name": "코스피", "value": 5241.55, "changePct": -5.01 },
+      { "name": "코스닥", "value": 711.39, "changePct": -5.92 }
     ],
-    "fx": {
-      "name": "원·달러",
-      "value": "1,322.7원",
-      "change": "+1.4원",
-      "dir": 1
-    },
+    "fx": { "name": "원·달러", "value": "1,322.7원", "change": "+1.4원", "dir": 1 },
     "movers": [
-      {
-        "name": "SK하이닉스",
-        "symbol": "000660",
-        "changePct": -6.28,
-        "why": "외국인이 7,770억 원어치를 팔았어요"
-      },
-      {
-        "name": "삼성전자",
-        "symbol": "005930",
-        "changePct": -6.07,
-        "why": "AI 메모리 수요 둔화 우려가 번졌어요"
-      },
-      {
-        "name": "삼성전기",
-        "symbol": "009150",
-        "changePct": -8.96,
-        "why": "AI 부품주로 외국인·기관 매도가 함께 나왔어요"
-      },
-      {
-        "name": "레인보우로보틱스",
-        "symbol": null,
-        "changePct": -14.09,
-        "why": "외국인·기관이 모두 팔아 로봇주가 크게 밀렸어요"
-      },
-      {
-        "name": "롯데웰푸드",
-        "symbol": null,
-        "changePct": 5.87,
-        "why": "하락장 속 음식료주로 자금이 옮겨갔어요"
-      }
+      { "name": "SK하이닉스", "symbol": "000660", "changePct": -6.28, "why": "외국인 매도가 가장 많이 몰렸어요" },
+      { "name": "삼성전자", "symbol": "005930", "changePct": -6.07, "why": "오픈AI 악재에 반도체 대형주가 함께 밀렸어요" },
+      { "name": "삼성전기", "symbol": "009150", "changePct": -8.96, "why": "AI 부품주로 낙폭이 컸어요" },
+      { "name": "레인보우로보틱스", "symbol": null, "changePct": -14.09, "why": "외국인·기관이 함께 팔며 로봇주가 급락했어요" },
+      { "name": "삼성바이오로직스", "symbol": "207940", "changePct": 0.46, "why": "시총 10위 안에서 유일하게 올랐어요" }
     ],
     "flows": {
       "foreign": {
-        "kospi": -9330,
-        "kosdaq": 1320,
+        "kospi": -9264,
+        "kosdaq": 1355,
         "buy": [
-          {
-            "name": "삼성전자우",
-            "symbol": null,
-            "amount": 857
-          },
-          {
-            "name": "셀트리온",
-            "symbol": "068270",
-            "amount": 524
-          },
-          {
-            "name": "삼성SDI",
-            "symbol": "006400",
-            "amount": 387
-          },
-          {
-            "name": "삼성E&A",
-            "symbol": null,
-            "amount": 297
-          },
-          {
-            "name": "기아",
-            "symbol": null,
-            "amount": 247
-          }
+          { "name": "삼성전자우", "symbol": "005935", "amount": 850 },
+          { "name": "셀트리온", "symbol": "068270", "amount": 523 },
+          { "name": "삼성SDI", "symbol": "006400", "amount": 387 },
+          { "name": "삼성E&A", "symbol": "028050", "amount": 296 },
+          { "name": "기아", "symbol": "000270", "amount": 246 }
         ],
         "sell": [
-          {
-            "name": "SK하이닉스",
-            "symbol": "000660",
-            "amount": -7770
-          },
-          {
-            "name": "삼성전자",
-            "symbol": "005930",
-            "amount": -2247
-          },
-          {
-            "name": "삼성전기",
-            "symbol": "009150",
-            "amount": -1085
-          }
+          { "name": "SK하이닉스", "symbol": "000660", "amount": -7770 },
+          { "name": "삼성전자", "symbol": "005930", "amount": -2247 },
+          { "name": "삼성전기", "symbol": "009150", "amount": -1085 }
         ],
         "into": "제약·화학",
-        "outOf": "전기·전자(반도체)",
-        "note": "집계 기준에 따라 외국인 코스피 순매도를 1조 3천억 원대로 전한 매체도 있어요. 종목별 금액은 다른 집계 자료예요."
+        "outOf": "전기전자(반도체)",
+        "note": "오전엔 7,100억 원 넘게 사다가 오후에 매도로 돌아섰어요. 상위 종목 금액은 장 마감 무렵 잠정 집계예요."
       },
       "institution": {
         "kospi": 4587,
-        "kosdaq": -4345,
+        "kosdaq": -4334,
         "buy": [
-          {
-            "name": "삼성전자",
-            "symbol": "005930",
-            "amount": 3707
-          },
-          {
-            "name": "KODEX 200선물인버스2X",
-            "symbol": null,
-            "amount": 765
-          },
-          {
-            "name": "SK하이닉스",
-            "symbol": "000660",
-            "amount": 749
-          },
-          {
-            "name": "SK스퀘어",
-            "symbol": null,
-            "amount": 730
-          },
-          {
-            "name": "KODEX 코스닥150",
-            "symbol": null,
-            "amount": 675
-          }
+          { "name": "삼성전자", "symbol": "005930", "amount": 3707 },
+          { "name": "SK하이닉스", "symbol": "000660", "amount": 749 },
+          { "name": "SK스퀘어", "symbol": null, "amount": 730 },
+          { "name": "SK텔레콤", "symbol": "017670", "amount": 257 },
+          { "name": "삼성생명", "symbol": "032830", "amount": 245 }
         ],
         "sell": [
-          {
-            "name": "삼성전자우",
-            "symbol": null,
-            "amount": -565
-          },
-          {
-            "name": "삼성전기",
-            "symbol": "009150",
-            "amount": -506
-          },
-          {
-            "name": "셀트리온",
-            "symbol": "068270",
-            "amount": -292
-          }
+          { "name": "삼성전자우", "symbol": "005935", "amount": -565 },
+          { "name": "삼성전기", "symbol": "009150", "amount": -506 },
+          { "name": "셀트리온", "symbol": "068270", "amount": -292 }
         ],
         "into": "금융·전기전자",
         "outOf": "운송장비·화학",
-        "note": "연기금이 2,570억 원 순매수했어요"
+        "note": "금융투자 6,883억 원, 연기금 2,571억 원 순매수했어요."
       },
       "individual": {
-        "kospi": -4326,
-        "kosdaq": 3090,
+        "kospi": -4395,
+        "kosdaq": 3045,
         "buy": [],
         "sell": [],
         "into": null,
         "outOf": null,
-        "note": "개인은 코스피에서 7거래일째 순매도했어요"
+        "note": null
       },
-      "summary": "코스피는 외국인과 개인이 함께 팔고 기관(연기금)만 받았어요. 코스닥은 반대로 기관이 팔고 개인·외국인이 샀어요."
+      "summary": "코스피는 외국인·개인이 함께 팔고 기관만 샀어요. 코스닥은 반대로 기관이 팔고 개인·외국인이 받았어요."
     }
   },
-  "usFlows": null,
+  "usFlows": "11월 미국 ETF로 2,298억 달러가 들어왔어요. 기술 섹터 ETF(XLK)엔 약 30억 달러가 들어온 반면, 다른 섹터 ETF에선 합쳐서 약 55억 달러가 빠졌어요. (FactSet 11월 월간 자료)",
   "issues": [
     {
-      "title": "오픈AI 매출 정체 보도",
-      "body": "월스트리트저널이 오픈AI의 11월 말 연환산 매출이 약 500억 달러로 두 달 전과 비슷하고, 내부 4분기 목표보다 약 20% 낮다고 보도했어요. AI 투자가 줄 수 있다는 걱정에 반도체·데이터센터주가 일제히 빠졌어요."
+      "title": "오픈AI 매출 목표 미달 보도",
+      "body": "WSJ가 오픈AI의 11월 말 연환산 매출이 약 500억 달러로 9월과 비슷하고, 4분기 내부 목표보다 20% 가까이 낮다고 보도했어요. AI 투자가 돈을 벌 수 있느냐는 의심이 커지며 엔비디아·브로드컴·AMD·코어위브가 크게 빠졌어요."
     },
     {
-      "title": "엔비디아 분기 보고서 제출 지연",
-      "body": "엔비디아가 마감일에 분기 보고서(10-Q)를 내지 않았다는 소식이 전해지며 주가가 8% 가까이 떨어졌어요. 평소 실적 발표 때 함께 내던 관행과 달라 불안이 커졌어요."
+      "title": "엔비디아 분기보고서 지연·규제 리스크",
+      "body": "엔비디아가 분기보고서(10-Q)를 기한 안에 내지 못할 수 있다는 보도가 나왔고, 9일까지 내겠다는 보도도 있어요. 젠슨 황 CEO의 상원 청문회 증언과 트럼프 대통령의 발언도 부담이 됐어요."
     },
     {
       "title": "미국 11월 고용 6천 명 감소",
-      "body": "비농업 고용이 6천 명 줄어 예상(약 9만 명 증가)을 크게 밑돌았고, 9·10월 수치도 7.8만 명 하향됐어요. 그래도 다음 주 FOMC에서 0.25%p 인상 확률은 94.3%로 오히려 높아졌어요."
+      "body": "비농업 고용이 예상(8만 6천 명 증가)과 달리 6천 명 줄었고, 실업률은 4.0%로 내려갔어요. 미 10년물 금리는 5.02%로 소폭 내렸어요."
     },
     {
-      "title": "한국 증시 매도 사이드카 동시 발동",
-      "body": "코스피·코스닥 모두 장중 매도 사이드카가 걸렸어요. 코스피는 장 초반 5,682까지 올랐다가 외국인 반도체 매도에 하루 455포인트를 오가며 7거래일 상승을 멈췄어요."
+      "title": "코스피 5% 급락·매도 사이드카",
+      "body": "오전엔 5,682까지 올랐지만 오후에 외국인이 매도로 돌아서며 5.01% 내렸어요. 6거래일 연속 상승 뒤 차익실현이 겹쳤고, 코스피·코스닥 모두 매도 사이드카가 발동됐어요."
     },
     {
-      "title": "비트코인 5만 달러 붕괴",
-      "body": "비트코인이 2024년 8월 이후 처음으로 5만 달러 밑으로 내려갔어요. 스트래티지(-9.24%), 코인베이스(-6.22%) 같은 관련주도 함께 밀렸어요."
+      "title": "이번 주 FOMC, 금리 인상 유력",
+      "body": "미국 시간 9일 FOMC에서 0.25%p 인상 확률이 95.6%(CME FedWatch)로 반영돼 있어요. 새 점도표와 10일 11월 CPI, 브로드컴 실적이 이번 주 분수령이에요."
     }
   ],
   "dividend": [
-    "급락장에서 금융주는 덜 빠졌어요. KB금융 -0.80%, 삼성생명 -3.21%였고, 기관은 금융 업종을 1,428억 원 순매수했어요.",
-    "코스피 업종 중 음식료·담배(+0.63%)만 올라 방어주로 돈이 피했어요.",
-    "기관은 KODEX 200타겟위클리커버드콜을 236억 원 순매도했어요."
+    "급락장에도 S&P 500 헬스케어(+1.57%)와 필수소비재(+1.00%)는 올라 방어주가 버텼어요.",
+    "버크셔 해서웨이(+1.30%), 존슨앤드존슨(+1.48%)이 지수 하락을 일부 막았어요.",
+    "국내 보험주는 버티지 못했어요. 삼성생명이 3.21% 내렸어요."
   ],
   "today": [
-    {
-      "time": "종일",
-      "title": "주말이라 미국·한국 증시 모두 쉬어요"
-    },
-    {
-      "time": "다음 주",
-      "title": "FOMC 회의 (12월 8~9일) — 0.25%p 인상 확률 94.3% (CME 페드워치)"
-    },
-    {
-      "time": "다음 주",
-      "title": "미국 11월 소비자물가지수(CPI) 발표 예정"
-    }
+    { "time": "7일(월) 미국", "title": "미국 소비자신용 발표" },
+    { "time": "8일(화)", "title": "중국 11월 수출" },
+    { "time": "10일(목) 새벽 4시", "title": "미국 FOMC 금리 결정 (0.25%p 인상 예상)" },
+    { "time": "10일(목) 아침", "title": "브로드컴 실적 발표" },
+    { "time": "10일(목)", "title": "국내 선물·옵션 동시만기일" },
+    { "time": "10일(목) 밤 10시 30분", "title": "미국 11월 소비자물가지수(CPI)" }
   ],
   "sources": [
-    {
-      "title": "Kiplinger — Nasdaq Drops 586 Points as Tech Stocks Sink (12/4)",
-      "url": "https://www.kiplinger.com/investing/stocks/nasdaq-drops-586-points-as-openai-sinks-tech-stocks-stock-market-today"
-    },
-    {
-      "title": "Yahoo Finance — Stocks Plummet as OpenAI and Nvidia Drag the Market (12/4)",
-      "url": "https://finance.yahoo.com/markets/stocks/articles/stocks-plummet-openai-nvidia-drag-210308008.html"
-    },
-    {
-      "title": "서울경제 — 나스닥, 엔비디아·오픈AI 악재에 2.4%↓ (12/5)",
-      "url": "https://www.sedaily.com/article/20123100"
-    },
-    {
-      "title": "Yahoo Finance — The US lost jobs last month (12/4)",
-      "url": "https://finance.yahoo.com/economy/article/the-us-lost-jobs-last-month-unemployment-ticked-down-133629425html-140949325.html"
-    },
-    {
-      "title": "세계일보(연합) — '검은 금요일' 코스피 5% 급락 (12/4)",
-      "url": "https://www.segye.com/newsView/20261204512141"
-    },
-    {
-      "title": "글로벌이코노믹 — 코스피 5% 급락에 5300선 하회 (12/4)",
-      "url": "https://www.g-enews.com/article/Securities/2026/12/202612041552253305923c501012_1"
-    },
-    {
-      "title": "뉴스핌 — [마감시황] 코스피 5% 급락, 코스닥도 6%↓ (12/4)",
-      "url": "https://www.newspim.com/news/view/20261204000949"
-    },
-    {
-      "title": "서울신문 — [마감시황] 코스피 5,241.55로 5.01% 급락 (12/4)",
-      "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500201"
-    },
-    {
-      "title": "머니레시피 — 한국 증시 마감 시황 및 수급 분석 (12/4)",
-      "url": "https://moneyrecipe.blog/korea-stock-daily-summary-20261204/"
-    }
+    { "title": "How major US stock indexes fared Friday 12/4/2026 (AP/Yahoo)", "url": "https://finance.yahoo.com/markets/stocks/articles/major-us-stock-indexes-fared-211829885.html" },
+    { "title": "Stock Market Close December 4, 2026 (Portfolio Terminal)", "url": "https://portfolio-terminal.com/markets/stock-market-close/december-4-2026" },
+    { "title": "S&P 500 drops 1.47% as chip stocks tumble (CEO Economy)", "url": "https://ceoeconomy.com/article/nyse-market-close-2026-12-04" },
+    { "title": "Markets on December 4, 2026 (Globicus)", "url": "https://globicus.com/daily-markets-2026-12-04/" },
+    { "title": "Nvidia, OpenAI revelations send tech stocks lower (SiliconANGLE)", "url": "https://siliconangle.com/2026/12/04/nvidia-openai-earnings-revelations-send-tech-stocks-lower/" },
+    { "title": "US jobs report November 2026 (StockAnalysis)", "url": "https://stockanalysis.com/news/us-jobs-report-november-2026/" },
+    { "title": "What To Expect In Markets This Week (Stocktwits)", "url": "https://stocktwits.com/news-articles/markets/equity/what-to-expect-markets-this-week-dec-6-2026/cN5fQw7R9tE" },
+    { "title": "U.S. ETF Monthly Summary November 2026 (FactSet)", "url": "https://insight.factset.com/u.s.-etf-monthly-summary-november-2026-results" },
+    { "title": "[마감시황] 코스피 5,241.55로 5.01% 급락 마감 (서울신문)", "url": "https://www.seoul.co.kr/news/economy/securities/2026/12/04/20261204500201" },
+    { "title": "오픈AI·젠슨황 쇼크에 코스피 5% 급락 (머니투데이)", "url": "https://www.mt.co.kr/article/2026120415291220236" },
+    { "title": "5% 급락 코스피, 또 내리막 타나 (머니투데이)", "url": "https://www.mt.co.kr/article/2026120416220724557" },
+    { "title": "전강후약 양 지수 -5%대 (KB Think)", "url": "https://kbthink.com/investment/today-pick/2612/261204-2.html" },
+    { "title": "한국 증시 마감 시황 및 수급 분석 2026.12.04 (머니레시피)", "url": "https://moneyrecipe.blog/korea-stock-daily-summary-20261204/" },
+    { "title": "[마켓 ING] 반등 후 숨고르기 코스피, FOMC 주목 (아시아경제)", "url": "https://view.asiae.co.kr/article/2026120615470146682" },
+    { "title": "[주간증시전망] FOMC·CPI '슈퍼 목요일' 촉각 (글로벌이코노믹)", "url": "https://www.g-enews.com/article/Securities/2026/12/202612041530535827923c501012_1" }
   ],
   "themes": [
     {
       "key": "semis",
       "name": "반도체",
       "hot": true,
-      "us": {
-        "changePct": null,
-        "proxy": "필라델피아 반도체 지수 (장중 약 -5.7%)"
-      },
-      "kr": {
-        "changePct": -6.39,
-        "proxy": "코스피 전기·전자"
-      },
-      "summary": "AI 투자 둔화 걱정에 양쪽 시장 모두 크게 빠졌어요.",
-      "detail": "오픈AI 매출 정체 보도로 GPU·메모리 수요가 줄 수 있다는 우려가 번졌어요. 한국에서는 외국인이 전기·전자 업종을 1조 2천억 원 넘게 팔았고, 기관은 삼성전자를 3,707억 원어치 사들이며 일부 받아냈어요.",
-      "flows": {
-        "foreign": -12105,
-        "institution": 775,
-        "individual": null
-      },
+      "us": { "changePct": -6.4, "proxy": "필라델피아 반도체 지수" },
+      "kr": { "changePct": null, "proxy": "코스피 전기·전자 (6%대 하락)" },
+      "summary": "오픈AI 악재에 양쪽 시장 모두 6%대 급락했어요.",
+      "detail": "오픈AI 매출이 목표에 못 미친다는 보도로 AI 칩 수요가 꺾일 수 있다는 걱정이 커졌어요. 엔비디아 공시 지연까지 겹쳤고, 한국에선 외국인이 SK하이닉스·삼성전자를 집중적으로 팔았어요. 기관은 삼성전자를 사들이며 일부 받아냈어요.",
+      "flows": null,
       "usFlow": null,
       "leaders": [
-        {
-          "name": "엔비디아",
-          "symbol": "NVDA",
-          "changePct": -7.86
-        },
-        {
-          "name": "AMD",
-          "symbol": "AMD",
-          "changePct": -8.01
-        },
-        {
-          "name": "SK하이닉스",
-          "symbol": "000660",
-          "changePct": -6.28
-        },
-        {
-          "name": "삼성전자",
-          "symbol": "005930",
-          "changePct": -6.07
-        }
+        { "name": "엔비디아", "symbol": "NVDA", "changePct": -7.81 },
+        { "name": "AMD", "symbol": "AMD", "changePct": -8.01 },
+        { "name": "SK하이닉스", "symbol": "000660", "changePct": -6.28 },
+        { "name": "삼성전자", "symbol": "005930", "changePct": -6.07 }
       ]
     },
     {
       "key": "bigtech",
       "name": "빅테크(AI·플랫폼)",
       "hot": true,
-      "us": {
-        "changePct": -2.37,
-        "proxy": "나스닥 종합"
-      },
+      "us": { "changePct": -2.37, "proxy": "나스닥 종합" },
       "kr": null,
-      "summary": "오픈AI와 엮인 클라우드·데이터센터주가 가장 크게 빠졌어요.",
-      "detail": "오라클(-9.5%), 코어위브(-12.2%), 네비우스(-11.5%) 등 오픈AI 계약 비중이 큰 회사부터 매도가 몰렸어요. 마이크로소프트·알파벳·아마존도 함께 내려 기술주가 업종 중 가장 약했어요.",
+      "summary": "AI 투자 수익성 의심에 빅테크도 밀렸어요.",
+      "detail": "오픈AI와 얽힌 마이크로소프트가 3.66% 내리는 등 AI 투자 부담이 큰 기업이 약했어요. 마이크로소프트는 2020년 이후 가장 나쁜 한 주를 보냈다는 보도가 있었어요.",
       "flows": null,
-      "usFlow": null,
+      "usFlow": "11월엔 기술 섹터 ETF(XLK)로 약 30억 달러가 들어왔어요. (FactSet 월간 자료)",
       "leaders": [
-        {
-          "name": "오라클",
-          "symbol": "ORCL",
-          "changePct": -9.5
-        },
-        {
-          "name": "마이크로소프트",
-          "symbol": "MSFT",
-          "changePct": -3.66
-        },
-        {
-          "name": "알파벳",
-          "symbol": "GOOGL",
-          "changePct": -2.17
-        },
-        {
-          "name": "아마존",
-          "symbol": "AMZN",
-          "changePct": -1.65
-        }
+        { "name": "마이크로소프트", "symbol": "MSFT", "changePct": -3.66 },
+        { "name": "알파벳", "symbol": "GOOGL", "changePct": -2.17 },
+        { "name": "브로드컴", "symbol": "AVGO", "changePct": -7.82 }
       ]
     },
     {
@@ -431,8 +185,8 @@
       "name": "정보보안",
       "us": null,
       "kr": null,
-      "summary": "금요일 보안주 등락은 확인하지 못했어요.",
-      "detail": "전날(3일)에는 AI 암호 해독 경고로 보안주가 급등했는데, 금요일 종가 자료는 찾지 못했어요. 코스닥에서는 외국인이 안랩을 82억 원 순매도했어요.",
+      "summary": "이날 정보보안 쪽 수치는 확인하지 못했어요.",
+      "detail": "확인된 정보보안 관련 등락 자료가 없어요.",
       "flows": null,
       "usFlow": null,
       "leaders": []
@@ -440,32 +194,18 @@
     {
       "key": "health",
       "name": "헬스케어·바이오",
-      "us": null,
-      "kr": null,
-      "summary": "대형 바이오는 버텼고 코스닥 바이오는 밀렸어요.",
-      "detail": "삼성바이오로직스는 오르며 버텼고, 외국인은 코스피 제약 업종을 630억 원 순매수했어요. 반면 알테오젠·HLB 등 코스닥 바이오는 시장 급락에 5% 넘게 빠졌어요. 미국 장중에는 헬스케어가 강한 업종으로 꼽혔어요.",
-      "flows": {
-        "foreign": 630,
-        "institution": null,
-        "individual": null
-      },
+      "hot": true,
+      "us": { "changePct": 1.57, "proxy": "S&P 500 헬스케어" },
+      "kr": { "changePct": null, "proxy": "코스피 제약 (약보합)" },
+      "summary": "기술주에서 빠진 돈이 헬스케어로 옮겨갔어요.",
+      "detail": "미국에선 일라이릴리·존슨앤드존슨이 오르며 지수를 받쳤어요. 한국에선 외국인이 제약 업종을 가장 많이 샀고, 삼성바이오로직스가 시총 상위 중 유일하게 올랐어요. 다만 코스닥 바이오인 알테오젠은 5% 넘게 내렸어요.",
+      "flows": null,
       "usFlow": null,
       "leaders": [
-        {
-          "name": "삼성바이오로직스",
-          "symbol": "207940",
-          "changePct": 0.46
-        },
-        {
-          "name": "알테오젠",
-          "symbol": "196170",
-          "changePct": -5.48
-        },
-        {
-          "name": "HLB",
-          "symbol": "028300",
-          "changePct": -5.13
-        }
+        { "name": "일라이릴리", "symbol": "LLY", "changePct": 2.38 },
+        { "name": "존슨앤드존슨", "symbol": "JNJ", "changePct": 1.48 },
+        { "name": "삼성바이오로직스", "symbol": "207940", "changePct": 0.46 },
+        { "name": "알테오젠", "symbol": "196170", "changePct": -5.48 }
       ]
     },
     {
@@ -473,86 +213,53 @@
       "name": "2차전지·전기차",
       "us": null,
       "kr": null,
-      "summary": "시장 급락에 2차전지도 함께 밀렸어요.",
-      "detail": "LG에너지솔루션과 에코프로 형제가 5~7% 빠졌어요. 다만 외국인은 삼성SDI를 387억 원 순매수했어요. 테슬라는 스페이스X와 합병 합의가 아직 없다는 발언 속에 3% 넘게 내렸어요.",
+      "summary": "급락장에 2차전지도 4~7% 밀렸어요.",
+      "detail": "LG에너지솔루션과 에코프로 형제가 시장과 함께 크게 내렸어요. 테슬라도 3% 넘게 빠졌어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        {
-          "name": "LG에너지솔루션",
-          "symbol": "373220",
-          "changePct": -4.9
-        },
-        {
-          "name": "에코프로",
-          "symbol": "086520",
-          "changePct": -6.67
-        },
-        {
-          "name": "에코프로비엠",
-          "symbol": "247540",
-          "changePct": -6.6
-        },
-        {
-          "name": "테슬라",
-          "symbol": "TSLA",
-          "changePct": -3.32
-        }
+        { "name": "테슬라", "symbol": "TSLA", "changePct": -3.32 },
+        { "name": "LG에너지솔루션", "symbol": "373220", "changePct": -4.9 },
+        { "name": "에코프로비엠", "symbol": "247540", "changePct": -6.6 },
+        { "name": "에코프로", "symbol": "086520", "changePct": -6.67 }
       ]
     },
     {
       "key": "finance",
       "name": "금융·보험",
-      "us": null,
-      "kr": {
-        "changePct": -5.85,
-        "proxy": "코스피 증권"
-      },
-      "summary": "증권주는 크게 빠졌지만 은행·보험은 덜 빠졌어요.",
-      "detail": "거래대금 기대로 올랐던 증권주가 급락장에 5.85% 빠졌어요. 반면 기관이 금융 업종을 1,428억 원 순매수하면서 KB금융은 0.8% 하락에 그쳤어요.",
-      "flows": {
-        "foreign": null,
-        "institution": 1428,
-        "individual": null
-      },
+      "us": { "changePct": -0.27, "proxy": "S&P 500 금융" },
+      "kr": { "changePct": null, "proxy": "코스피 금융 (3%대 하락)" },
+      "summary": "미국은 소폭 하락, 한국은 3%대 내렸어요.",
+      "detail": "미국 금융은 버크셔가 오르며 선방했지만 골드만삭스는 2.74% 내렸어요. 한국에선 기관이 금융 업종을 가장 많이 샀지만 삼성생명(-3.21%) 등 보험주도 하락을 피하지 못했어요.",
+      "flows": null,
       "usFlow": null,
       "leaders": [
-        {
-          "name": "KB금융",
-          "symbol": "105560",
-          "changePct": -0.8
-        },
-        {
-          "name": "삼성생명",
-          "symbol": "032830",
-          "changePct": -3.21
-        }
+        { "name": "버크셔 해서웨이", "symbol": "BRK-B", "changePct": 1.3 },
+        { "name": "JP모건", "symbol": "JPM", "changePct": -0.95 },
+        { "name": "골드만삭스", "symbol": "GS", "changePct": -2.74 },
+        { "name": "삼성생명", "symbol": "032830", "changePct": -3.21 }
       ]
     },
     {
       "key": "energy",
       "name": "에너지·원자재",
-      "us": {
-        "changePct": -1.43,
-        "proxy": "WTI 유가"
-      },
+      "us": { "changePct": 0.13, "proxy": "S&P 500 에너지" },
       "kr": null,
-      "summary": "유가는 내리고 금은 올랐어요.",
-      "detail": "미국 원유 재고가 늘면서 WTI가 1.43% 내린 83.15달러에 마감했어요. 위험 회피 심리에 금값은 1% 넘게 올랐어요. 한국에서는 외국인이 두산에너빌리티를 724억 원 순매도했어요.",
+      "summary": "유가는 내렸지만 미국 에너지주는 보합으로 버텼어요.",
+      "detail": "WTI가 1.4% 내렸지만 엑슨모빌은 소폭 올랐어요. 금은 안전자산 수요로 1%대 올랐어요.",
       "flows": null,
       "usFlow": null,
-      "leaders": []
+      "leaders": [
+        { "name": "엑슨모빌", "symbol": "XOM", "changePct": 0.13 }
+      ]
     },
     {
       "key": "defense",
       "name": "방산·조선",
       "us": null,
-      "kr": {
-        "changePct": -7.96,
-        "proxy": "코스피 기계·장비"
-      },
-      "summary": "기계·운송장비 업종이 크게 빠졌어요.",
-      "detail": "코스피 기계·장비 업종이 7.96% 떨어지며 업종 중 가장 약했어요. 외국인은 운송장비·부품(-1,158억 원)과 기계·장비(-1,156억 원)를 함께 팔았어요. 한화시스템은 3,350억 원 규모 방산 계약을 공시했어요.",
+      "kr": null,
+      "summary": "이날 방산·조선 업종 수치는 확인하지 못했어요.",
+      "detail": "코스피 기계·장비(7%대)와 운송장비·부품(4% 이상)이 크게 내렸다는 보도는 있지만, 방산·조선만 따로 본 수치는 확인하지 못했어요.",
       "flows": null,
       "usFlow": null,
       "leaders": []
@@ -560,64 +267,42 @@
     {
       "key": "consumer",
       "name": "소비재",
-      "us": null,
-      "kr": {
-        "changePct": 0.63,
-        "proxy": "코스피 음식료·담배"
-      },
-      "summary": "하락장에서 유일하게 오른 업종이에요.",
-      "detail": "코스피에서 음식료·담배만 올랐고 롯데웰푸드가 5.87% 뛰었어요. 미국에서는 울타뷰티가 실적 호조와 전망 상향에 5.9% 올라 1년 만에 가장 크게 상승했어요.",
+      "us": { "changePct": 1.0, "proxy": "S&P 500 필수소비재" },
+      "kr": { "changePct": null, "proxy": "코스피 음식료·담배 (강보합)" },
+      "summary": "필수소비재가 양쪽 시장에서 가장 잘 버텼어요.",
+      "detail": "한국에선 음식료·담배가 전 업종 중 유일하게 올랐고 롯데웰푸드가 5.87% 올랐어요. 미국에선 코스트코가 1% 올랐지만 경기소비재는 0.68% 내렸어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        {
-          "name": "롯데웰푸드",
-          "symbol": null,
-          "changePct": 5.87
-        },
-        {
-          "name": "울타뷰티",
-          "symbol": null,
-          "changePct": 5.9
-        }
+        { "name": "코스트코", "symbol": "COST", "changePct": 1.0 },
+        { "name": "롯데웰푸드", "symbol": null, "changePct": 5.87 },
+        { "name": "현대차", "symbol": "005380", "changePct": -3.75 }
       ]
     },
     {
       "key": "defensive",
       "name": "통신·유틸리티",
-      "us": null,
-      "kr": null,
-      "summary": "등락은 확인하지 못했지만 기관이 통신을 샀어요.",
-      "detail": "기관이 코스피 통신 업종을 367억 원 순매수했어요. 미국 통신·유틸리티 종가 등락은 찾지 못했어요.",
-      "flows": {
-        "foreign": null,
-        "institution": 367,
-        "individual": null
-      },
+      "us": { "changePct": -0.54, "proxy": "S&P 500 유틸리티" },
+      "kr": { "changePct": null, "proxy": "코스피 통신 (약보합)" },
+      "summary": "통신은 약보합으로 버텼지만 전기·가스는 4% 넘게 내렸어요.",
+      "detail": "한국 통신 업종은 기관이 사들이며 약보합에 그쳤고, 전기·가스 업종은 4% 이상 내렸어요. 미국 유틸리티는 0.54% 내렸어요.",
+      "flows": null,
       "usFlow": null,
       "leaders": []
     },
     {
       "key": "robot",
       "name": "로봇",
-      "hot": true,
+      "hot": false,
       "us": null,
       "kr": null,
-      "summary": "코스닥 로봇주가 10% 넘게 급락했어요.",
-      "detail": "기관이 로보티즈(-517억 원)와 레인보우로보틱스(-404억 원)를 집중적으로 팔았어요. 외국인도 레인보우로보틱스를 377억 원 팔아 낙폭이 커졌어요.",
+      "summary": "로봇주가 10% 넘게 급락했어요.",
+      "detail": "레인보우로보틱스와 로보티즈에 외국인·기관 매도가 몰리며 낙폭이 컸어요. 코스닥 기계·장비 업종은 8%대 내렸어요.",
       "flows": null,
       "usFlow": null,
       "leaders": [
-        {
-          "name": "레인보우로보틱스",
-          "symbol": null,
-          "changePct": -14.09
-        },
-        {
-          "name": "로보티즈",
-          "symbol": null,
-          "changePct": -11.94
-        }
+        { "name": "레인보우로보틱스", "symbol": null, "changePct": -14.09 },
+        { "name": "로보티즈", "symbol": null, "changePct": -11.94 }
       ]
     }
   ]
