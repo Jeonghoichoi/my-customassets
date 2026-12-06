@@ -17,11 +17,11 @@
    "error": "Error: Media upload has failed"
   },
   "p05": {
-   "status": "error",
-   "container": "18017417207766522",
+   "status": "pending",
+   "container": "18018445484766522",
    "slot": "12:30",
-   "at": "2026-12-01T23:23:41.833Z",
-   "error": "Error: Media upload has failed"
+   "at": "2026-12-06T23:23:41.280Z",
+   "tries": 2
   },
   "p06": {
    "status": "error",
@@ -92,6 +92,12 @@
    "url": "https://www.instagram.com/reel/DgmknB4g7RI/",
    "mediaId": "18161398213582097",
    "postedAt": "2026-12-06T12:39:53.879Z"
+  },
+  "cf1": {
+   "status": "pending",
+   "container": "18018445544766522",
+   "slot": "21:30",
+   "at": "2026-12-06T23:23:44.169Z"
   }
  },
  "cross": {
