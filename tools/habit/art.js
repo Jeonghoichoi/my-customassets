@@ -100,6 +100,16 @@ const SCENES = {
     <g transform="translate(560,160)"><rect width="170" height="180" fill="#fff" stroke="${INK}" stroke-width="4"/><path d="M0 60 l40 -40 l40 40 l40 -40 l50 40" fill="none" stroke="${INK}" stroke-width="4"/>
     <rect x="30" y="90" width="30" height="40" fill="#C9A646"/><rect x="110" y="90" width="30" height="40" fill="#C9A646"/>
     <text x="85" y="230" font-size="30" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">기업가치</text></g>`,
+  // 금리 인상 예고: 달력(이번 주 회의) + 빨간 위 화살표 '금리 ↑' 팻말, 놀라 땀 흘리는 표정 (이슈 쇼츠 is1207)
+  rate: () => `${desk}${person({ e: "wide", m: "frown", arm: "desk", sweat: true })}
+    <g transform="translate(60,140)"><rect width="230" height="230" rx="14" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <rect width="230" height="62" rx="14" fill="#E5484D"/><rect y="40" width="230" height="22" fill="#E5484D"/>
+    <circle cx="60" cy="8" r="9" fill="${INK}"/><circle cx="170" cy="8" r="9" fill="${INK}"/>
+    <text x="115" y="45" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" font-family="Noto Sans CJK KR">이번 주</text>
+    <text x="115" y="150" font-size="44" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">금리</text>
+    <text x="115" y="205" font-size="40" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">회의</text></g>
+    <g transform="translate(540,110)"><path d="M100 0 l90 110 h-50 v150 h-80 v-150 h-50 z" fill="#E5484D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <text x="100" y="320" font-size="44" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">금리 ↑?</text></g>`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
@@ -128,9 +138,9 @@ function card(arg) {
     <text x="160" y="175" font-size="${b.length > 6 ? 56 : 72}" font-weight="900" text-anchor="middle" fill="${tone === "r" ? "#3182F6" : "#C9A646"}" ${F}>${b}</text>
     <text x="160" y="245" font-size="28" font-weight="700" text-anchor="middle" fill="#777" ${F}>${c}</text></g>`;
 }
-// 뉴스 장면: "news:신문 제목|큰 숫자" — 놀란 표정으로 신문을 든 모습(큰 숫자는 하락 파랑). 이슈 쇼츠 후킹용
+// 뉴스 장면: "news:신문 제목|큰 숫자|말풍선(생략하면 '하루 만에?!')" — 놀란 표정으로 신문을 든 모습(큰 숫자는 하락 파랑). 이슈 쇼츠 후킹용
 function news(arg) {
-  const [h = "", n = ""] = arg.split("|"), F = `font-family="Noto Sans CJK KR"`;
+  const [h = "", n = "", q = "하루 만에?!"] = arg.split("|"), F = `font-family="Noto Sans CJK KR"`;
   const e = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   return `${desk}${person({ e: "wide", m: "o", arm: "desk", sweat: true })}
     <g transform="translate(515,190) rotate(4)"><rect width="270" height="250" rx="6" fill="#FBFAF6" stroke="${INK}" stroke-width="4"/>
@@ -138,7 +148,7 @@ function news(arg) {
     <text x="135" y="100" font-size="${h.length > 8 ? 26 : 32}" font-weight="900" text-anchor="middle" fill="${INK}" ${F}>${e(h)}</text>
     <text x="135" y="190" font-size="70" font-weight="900" text-anchor="middle" fill="#3182F6" ${F}>${e(n)}</text>
     <path d="M26 220 h218" stroke="#CFC8BB" stroke-width="5"/></g>
-    ${bubble(60, 150, 210, "하루 만에?!")}`;
+    ${q.length > 6 ? bubble(40, 86, q.length * 30 + 50, e(q)) : bubble(60, 150, 210, e(q))}`;
 }
 // ⑧ 칠판·분필: "chalk:첫 줄|*강조 줄|셋째 줄" (* 로 시작하면 노란 분필·크게). 손글씨 글꼴은 frames.js 가 fonts/pen.css 로 넣어요
 function chalk(arg) {
