@@ -97,10 +97,13 @@
    "postedAt": "2026-12-06T12:39:53.879Z"
   },
   "cf1": {
-   "status": "pending",
+   "status": "posted",
    "container": "18018445544766522",
    "slot": "21:30",
-   "at": "2026-12-06T23:23:44.169Z"
+   "at": "2026-12-06T23:23:44.169Z",
+   "url": "https://www.instagram.com/reel/DgoBtEDBcnG/",
+   "mediaId": "18441705697197058",
+   "postedAt": "2026-12-07T12:39:44.761Z"
   },
   "is1207": {
    "status": "posted",
