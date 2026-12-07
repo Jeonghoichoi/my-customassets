@@ -108,6 +108,27 @@ async function igCheck(cid) {
   return { state: j.status_code, detail: j.status || "" };
 }
 
+// 인스타에 이미 올라갔는지 확인: 최근 게시물의 캡션 첫 줄이 같으면 같은 게시물로 봐요
+// (게시 API가 오류를 돌려줘도 실제로는 올라간 경우가 있어서, 다시 올리기 전에 꼭 확인 → 중복 게시 방지)
+const capKey = (t) => String(t || "").split("\n").find((l) => l.trim())?.replace(/\s+/g, "").slice(0, 40) || "";
+let igRecentCache = null;
+async function igRecent() {
+  if (igRecentCache) return igRecentCache;
+  const j = await ig(`/${cfg().ig.user}/media`, { fields: "id,caption,permalink,timestamp", limit: "40" }, "GET");
+  return (igRecentCache = j.data || []);
+}
+async function igFindPosted(caption) {
+  const k = capKey(caption);
+  if (!k) return null;
+  const m = (await igRecent().catch(() => [])).find((x) => capKey(x.caption) === k);
+  return m ? { mediaId: m.id, url: m.permalink || "", postedAt: m.timestamp } : null;
+}
+const capOf = async (kind, id) => {
+  if (kind === "cards") return instaItems().find((x) => x.id === id)?.caption || "";
+  const it = queue().items.find((x) => x.id === id);
+  return it ? reelCaption(it) : "";
+};
+
 async function igPublish(cid) {
   const j = await ig(`/${cfg().ig.user}/media_publish`, { creation_id: containerId(cid) });
   const p = await ig(`/${j.id}`, { fields: "permalink" }, "GET").catch(() => ({}));
@@ -433,6 +454,7 @@ async function igSlot(kind) {
 }
 const kstHour = (ms = Date.now()) => new Date(ms + 9 * 3600e3).getUTCHours();
 async function autoInstaStart() {
+  igRecentCache = null;
   const c = cfg().ig;
   if (!c.token || !c.user) return { skipped: "인스타 키 없음" };
   const { data: st, sha } = await loadStore(AUTO);
@@ -441,7 +463,19 @@ async function autoInstaStart() {
   const out = {};
   // 실패한 카드뉴스는 다음 날 다시 시도해요(최대 3번) — 처음 올리는 것보다 밀린 것을 먼저
   const retryable = (v) => v && v.status === "error" && (v.tries || 1) < 3 && kstDate(new Date(v.at || 0).getTime()) !== kstDate();
-  const card = instaItems().find((x) => x.kind !== "reel" && (!st.cards[x.id] || retryable(st.cards[x.id])));
+  let card = null;
+  for (const x of instaItems().filter((x) => x.kind !== "reel" && (!st.cards[x.id] || retryable(st.cards[x.id])))) {
+    // 다시 시도하기 전에 인스타에 이미 올라가 있는지 확인 (실패로 기록됐지만 실제로는 올라간 경우가 있어요)
+    const already = await igFindPosted(x.caption);
+    if (already) {
+      st.cards[x.id] = { ...(st.cards[x.id] || {}), status: "posted", ...already };
+      delete st.cards[x.id].error;
+      out.fixed = [...(out.fixed || []), x.id];
+      continue;
+    }
+    card = x;
+    break;
+  }
   if (card) {
     try {
       const { container } = await instaStart(card.id);
@@ -455,7 +489,15 @@ async function autoInstaStart() {
   }
   // 오늘 낮 12시에 이슈 쇼츠가 나가는 날은 아침에 다른 릴스를 준비하지 않아요 → 저녁에 이슈 릴스가 그날의 릴스
   const issueToday = queue().items.some((x) => x.issue && kstDate(new Date(x.publishAt).getTime()) === kstDate());
-  const reel = issueToday ? null : await nextReel(st);
+  let reel = issueToday ? null : await nextReel(st);
+  if (reel) {
+    const already = await igFindPosted(reelCaption(reel));
+    if (already) {
+      st.reels[reel.id] = { status: "posted", ...already };
+      out.fixed = [...(out.fixed || []), reel.id];
+      reel = null;
+    }
+  }
   if (reel) {
     try {
       const { container } = await igStart(reel.id, { "x-sns-text": encodeURIComponent(reelCaption(reel)) });
@@ -465,7 +507,7 @@ async function autoInstaStart() {
       st.reels[reel.id] = { status: "error", error: e.message, at: new Date().toISOString() };
     }
   }
-  if (card || reel) await saveStore(st, sha, `인스타 자동 준비 ${[out.card, out.reel].filter(Boolean).join(", ") || "실패"}`, AUTO);
+  if (card || reel || out.fixed) await saveStore(st, sha, `인스타 자동 준비 ${[out.card, out.reel].filter(Boolean).join(", ") || "실패"}${out.fixed ? ` · 이미 게시됨 확인 ${out.fixed.join(", ")}` : ""}`, AUTO);
   return out;
 }
 // 이슈 쇼츠는 그날 바로 릴스로: 저녁 인스타 크론(18시대)이 오늘 공개된 이슈 쇼츠를 찾아 릴스 준비 → 21시대 크론이 게시
@@ -476,6 +518,13 @@ async function autoIssueReel() {
   st.reels = st.reels || {};
   const reel = await nextReel(st);
   if (!reel || !reel.issue) return { skipped: "오늘 올릴 이슈 쇼츠 없음" };
+  igRecentCache = null;
+  const already = await igFindPosted(reelCaption(reel));
+  if (already) {
+    st.reels[reel.id] = { status: "posted", ...already };
+    await saveStore(st, sha, `인스타 이슈 릴스 ${reel.id} 이미 게시됨 확인`, AUTO);
+    return { already: reel.id };
+  }
   try {
     const { container } = await igStart(reel.id, { "x-sns-text": encodeURIComponent(reelCaption(reel)) });
     st.reels[reel.id] = { status: "pending", container, slot: "21:30", at: new Date().toISOString() };
@@ -486,6 +535,7 @@ async function autoIssueReel() {
   return { reel: reel.id };
 }
 async function autoInstaPublish() {
+  igRecentCache = null;
   const { data: st, sha } = await loadStore(AUTO);
   const out = [];
   let changed = false;
@@ -497,15 +547,28 @@ async function autoInstaPublish() {
       const prepDay = v.at ? kstDate(new Date(v.at).getTime()) : kstDate();
       if (v.slot && prepDay === kstDate() && kstHour() < Number(v.slot.slice(0, 2))) continue;
       changed = true;
+      const cap = await capOf(kind, id);
       try {
+        // 이미 올라가 있으면(지난번에 게시는 됐는데 오류로 기록된 경우) 다시 올리지 않고 '게시됨'으로
+        const already = await igFindPosted(cap);
+        if (already) {
+          Object.assign(v, { status: "posted", ...already });
+          delete v.error;
+          continue;
+        }
         const c = await igCheck(v.container);
         if (c.state === "FINISHED") {
           const r = await igPublish(v.container);
           Object.assign(v, { status: "posted", url: r.url, mediaId: r.id, postedAt: new Date().toISOString() });
+          delete v.error;
           out.push(id);
-        } else if (c.state === "ERROR" || c.state === "EXPIRED") Object.assign(v, { status: "error", error: c.detail || c.state });
+        } else if (c.state === "PUBLISHED") Object.assign(v, { status: "posted", postedAt: new Date().toISOString() });
+        else if (c.state === "ERROR" || c.state === "EXPIRED") Object.assign(v, { status: "error", error: c.detail || c.state });
       } catch (e) {
-        v.error = e.message;
+        igRecentCache = null;
+        const already = await igFindPosted(cap).catch(() => null);
+        if (already) Object.assign(v, { status: "posted", ...already });
+        else v.error = e.message;
       }
     }
   }
