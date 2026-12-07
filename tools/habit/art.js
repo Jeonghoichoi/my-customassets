@@ -110,6 +110,17 @@ const SCENES = {
     <text x="115" y="205" font-size="40" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">회의</text></g>
     <g transform="translate(540,110)"><path d="M100 0 l90 110 h-50 v150 h-80 v-150 h-50 z" fill="#E5484D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
     <text x="100" y="320" font-size="44" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">금리 ↑?</text></g>`,
+  // 해킹으로 공장 멈춤: 공장(톱니 멈춤) + 빨간 '가동 중단' 띠 + 뽑힌 플러그, 놀란 표정 (이슈 쇼츠 is1208)
+  hack: () => `${desk}${person({ e: "wide", m: "o", arm: "desk", sweat: true })}
+    <g transform="translate(20,100) scale(.92)"><path d="M0 250 v-150 l60 -50 v50 l60 -50 v50 l60 -50 v50 l60 -50 v200 z" fill="#9AA6BC" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="190" y="0" width="34" height="80" fill="#7F8AA0" stroke="${INK}" stroke-width="4"/>
+    <circle cx="80" cy="180" r="34" fill="none" stroke="${INK}" stroke-width="10" stroke-dasharray="14 10"/><circle cx="170" cy="190" r="24" fill="none" stroke="${INK}" stroke-width="9" stroke-dasharray="10 8"/>
+    <g transform="rotate(-8 120 140)"><rect x="-6" y="112" width="252" height="56" rx="8" fill="#E5484D" stroke="${INK}" stroke-width="4"/>
+    <text x="120" y="152" font-size="36" font-weight="900" text-anchor="middle" fill="#fff" font-family="Noto Sans CJK KR">가동 중단</text></g></g>
+    <g transform="translate(560,120)"><rect x="0" y="40" width="90" height="70" rx="12" fill="#fff" stroke="${INK}" stroke-width="4"/><rect x="18" y="0" width="14" height="44" fill="${INK}"/><rect x="58" y="0" width="14" height="44" fill="${INK}"/>
+    <path d="M45 110 q0 60 60 70 q60 10 40 80" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
+    <path d="M120 0 l14 26 l-20 0 l16 30" fill="none" stroke="#F5B400" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="70" y="320" font-size="34" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">연결 차단</text></g>`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
