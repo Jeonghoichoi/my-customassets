@@ -13,7 +13,7 @@
    "container": "18018228683766522",
    "slot": "12:30",
    "at": "2026-12-05T23:23:43.768Z",
-   "tries": 3,
+   "tries": 1,
    "error": "Error: Media upload has failed"
   },
   "p05": {
