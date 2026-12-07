@@ -9,12 +9,14 @@
    "postedAt": "2026-11-29T03:43:38.370Z"
   },
   "p04": {
-   "status": "error",
+   "status": "posted",
    "container": "18018228683766522",
    "slot": "12:30",
    "at": "2026-12-05T23:23:43.768Z",
    "tries": 1,
-   "error": "Error: Media upload has failed"
+   "mediaId": "17872779801661852",
+   "url": "https://www.instagram.com/p/DgYk5NEEcZ9/",
+   "postedAt": "2026-12-01T03:14:44+0000"
   },
   "p05": {
    "status": "posted",
@@ -27,18 +29,29 @@
    "postedAt": "2026-12-02T03:14:54+0000"
   },
   "p06": {
-   "status": "error",
+   "status": "posted",
    "container": "18017610335766522",
    "slot": "12:30",
    "at": "2026-12-02T23:23:28.747Z",
-   "error": "Error: Media upload has failed"
+   "mediaId": "18095835842701767",
+   "url": "https://www.instagram.com/p/DgduesgDYWO/",
+   "postedAt": "2026-12-03T03:14:37+0000"
   },
   "p07": {
-   "status": "error",
+   "status": "posted",
    "container": "18017811185766522",
    "slot": "12:30",
    "at": "2026-12-03T23:23:33.368Z",
-   "error": "Error: Media upload has failed"
+   "mediaId": "18099102527669492",
+   "url": "https://www.instagram.com/p/DggTSK0jSbE/",
+   "postedAt": "2026-12-04T03:14:47+0000"
+  },
+  "p08": {
+   "status": "pending",
+   "container": "18018658136766522",
+   "slot": "12:30",
+   "at": "2026-12-07T23:23:45.611Z",
+   "tries": 1
   }
  },
  "reels": {
