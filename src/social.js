@@ -814,8 +814,139 @@ async function status() {
 }
 
 // path 예: "sns/status", "sns/reels/start/56-1", "sns/reels/check/1789…", "sns/threads/publish/1789…"
+// ── 오늘 (하루 요약 + 체크리스트) ──
+// 자동으로 된 것(쓰레드·유튜브·릴스·카드뉴스·틱톡)과 노아 님이 직접 할 일(쓰레드 승인·먼저 다가가기·네이버 클립·유튜브 앱 할 일)을
+// 한 화면에 모아요. 직접 한 일의 체크는 auto.json 의 manual[날짜] 에 저장해요(휴대폰·PC 어디서 봐도 같게).
+const TH_TIME = { am: "08:30", noon: "12:30", pm: "14:30", eve: "19:30" };
+const TH_NAME = { am: "아침 시황", noon: "점심", pm: "오후", eve: "퇴근길" };
+const firstLine = (t) => String(t || "").split("\n").find((l) => l.trim())?.trim() || "";
+const cleanT = (t) => String(t || "").replace(/\s*#shorts\b/gi, "").replace(/\s*\|\s*\d+월 \d+일.*$/, "").trim();
+function clipCaption(it) {
+  let set = {};
+  try {
+    set = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "../public/clip-tags.json"), "utf8"));
+  } catch {}
+  const body = String(it.description || "").split("\n").filter((l) => l.trim() && !/^출처|투자 권유|^https?:|본편|youtu/.test(l)).slice(0, 3);
+  const month = set.month === kstDate().slice(0, 7) && set.monthTag ? [set.monthTag] : [];
+  const bonus = (set.bonus?.tags || []).slice(0, 2).map((x) => x.tag);
+  const own = ["배당셰프", ...(it.tags || []).filter((t) => !/^(shorts|쇼츠|배당셰프)$/i.test(t))].slice(0, 5);
+  const tags = [...month, ...bonus, ...own].map((t) => "#" + String(t).replace(/^#/, "").replace(/\s+/g, "")).filter((x, i, a) => a.indexOf(x) === i);
+  return [cleanT(it.title), "", ...body, "", "※ 투자 권유가 아니에요.", "", tags.join(" ")].join("\n");
+}
+async function today() {
+  const d = kstDate(), now = Date.now();
+  const [th, au, re] = await Promise.all([
+    loadStore().catch(() => ({ data: { items: [] } })),
+    loadStore(AUTO).catch(() => ({ data: {} })),
+    loadStore(REACH).catch(() => ({ data: {} })),
+  ]);
+  const st = au.data, man = (st.manual || {})[d] || {};
+  let yt = null;
+  try {
+    yt = await require("./youtube.js").status();
+  } catch {}
+  const items = (yt?.items || queue().items).filter((x) => !x.draft);
+  const dayOf = (t) => (t ? kstDate(new Date(t).getTime()) : "");
+  const rows = [];
+  const add = (time, pf, name, state, note = "", url = "") => rows.push({ time, pf, name, state, note, url });
+
+  // 유튜브 + 릴스 (오늘 공개)
+  for (const it of items.filter((x) => dayOf(x.publishAt) === d).sort((a, b) => String(a.publishAt).localeCompare(String(b.publishAt)))) {
+    const t = kstHM(it.publishAt), past = new Date(it.publishAt).getTime() <= now, v = it.done;
+    const name = (it.kind === "long" ? `${it.ep}편 본편 · ` : it.issue ? "이슈 · " : "") + cleanT(it.title);
+    if (!yt?.connected) add(t, "유튜브", name, "wait", "연결 확인 필요");
+    else if (v?.privacy === "public") add(t, "유튜브", name, "done", "공개됨", `https://youtu.be/${v.id}`);
+    else if (v) add(t, "유튜브", name, "wait", "예약됨");
+    else add(t, "유튜브", name, past ? "fail" : "wait", past ? "업로드 안 됨" : "업로드 대기");
+    if (it.kind !== "long" && it.video) {
+      const r = (st.reels || {})[it.id];
+      if (r?.status === "posted") add(r.postedAt ? kstHM(r.postedAt) : t, "릴스", cleanT(it.title), "done", dayOf(r.postedAt) && dayOf(r.postedAt) !== d ? `${dayOf(r.postedAt).slice(5)} 이미 게시` : "게시됨", r.url || "");
+      else if (r?.status === "pending") add(t, "릴스", cleanT(it.title), "wait", "준비됨");
+      else if (r?.status === "error") add(t, "릴스", cleanT(it.title), "fail", r.error || "실패");
+      else if (r?.status === "skipped") add(t, "릴스", cleanT(it.title), "skip", "건너뜀");
+      else add(t, "릴스", cleanT(it.title), "wait", past ? "곧 게시" : "예약");
+    }
+  }
+  // 카드뉴스 (오늘 준비했거나 오늘 올린 것)
+  const insta = instaItems();
+  for (const [id, v] of Object.entries(st.cards || {})) {
+    if (dayOf(v.at) !== d && dayOf(v.postedAt) !== d) continue;
+    const title = insta.find((x) => x.id === id)?.title || id;
+    const t = v.postedAt ? kstHM(v.postedAt) : v.slot || "12:30";
+    if (v.status === "posted") add(t, "카드뉴스", title, "done", "게시됨", v.url || "");
+    else if (v.status === "pending") add(t, "카드뉴스", title, "wait", "준비됨");
+    else if (v.status === "error") add(t, "카드뉴스", title, "fail", v.error || "실패");
+  }
+  // 쓰레드
+  for (const it of (th.data.items || []).filter((x) => x.date === d)) {
+    const t = it.postedAt ? kstHM(it.postedAt) : TH_TIME[it.slot] || "12:30";
+    const name = `${TH_NAME[it.slot] || it.slot} · ${firstLine(it.final || it.text)}`;
+    if (it.status === "posted") add(t, "쓰레드", name, "done", "게시됨", it.url || "");
+    else if (it.status === "skipped") add(t, "쓰레드", name, "skip", "건너뜀");
+    else if (it.error) add(t, "쓰레드", name, "fail", it.error);
+    else add(t, "쓰레드", name, "wait", it.status === "approved" ? "승인·예약" : "자동 예정");
+  }
+  // 틱톡 (예약 작업 기록)
+  for (const [id, v] of Object.entries(st.cross?.tiktok || {})) {
+    if (dayOf(v.at) !== d) continue;
+    const it = items.find((x) => x.id === id);
+    add(kstHM(v.at), "틱톡", cleanT(it?.title || id), v.status === "posted" ? "done" : "fail", v.status === "posted" ? "게시됨" : v.error || "실패", v.url || "");
+  }
+  rows.sort((a, b) => a.time.localeCompare(b.time));
+
+  // 내가 할 일
+  const todo = [];
+  const thToday = (th.data.items || []).filter((x) => x.date === d);
+  const thLeft = thToday.filter((x) => x.status === "draft").length;
+  todo.push({ key: "threads", title: "쓰레드 오늘 글 승인", sub: thToday.length ? (thLeft ? `${thLeft}개 남음 · 안 눌러도 버전 1로 자동` : "모두 승인·게시됨") : "오늘 글이 아직 없어요", done: thToday.length > 0 && thLeft === 0, auto: true, link: "/threads.html" });
+  const rk = (re.data.date === d ? re.data.items || [] : []).map((x) => `${x.pl}:${x.id}`);
+  const rSent = rk.filter((k) => (re.data.sent || {})[k]).length;
+  todo.push({ key: "reach-comment", title: "먼저 다가가기 · 댓글", sub: rk.length ? `${rSent} / ${rk.length}개 보냄` : "오늘 목록 없음", done: rk.length > 0 && rSent === rk.length, auto: true, link: "/threads.html#reach" });
+  todo.push({ key: "reach-like", title: "먼저 다가가기 · 좋아요", sub: rk.length ? `${rk.length}명 · 다 눌렀으면 체크` : "오늘 목록 없음", done: Boolean(man["reach-like"]), check: true, link: "/threads.html#reach" });
+  // 유튜브 앱에서 할 일: 오늘 공개된 영상 고정 댓글
+  for (const it of items.filter((x) => dayOf(x.publishAt) === d && x.pinned)) {
+    const key = `pin:${it.id}`;
+    todo.push({ key, title: `고정 댓글 · ${cleanT(it.title).slice(0, 24)}`, sub: "유튜브 앱에서 댓글 달고 고정", copy: it.pinned, done: Boolean(man[key]), check: true, url: it.done?.id ? `https://youtu.be/${it.done.id}` : "" });
+  }
+  // 네이버 클립: 최근 3일 공개된 쇼츠 중 아직 안 올린 것
+  const clipped = st.cross?.clip || {};
+  for (const it of items.filter((x) => x.kind !== "long" && x.video && x.publishAt && new Date(x.publishAt).getTime() <= now && now - new Date(x.publishAt).getTime() < 3 * 86400e3)) {
+    const c = clipped[it.id];
+    if (c?.status === "skipped") continue;
+    todo.push({ key: `clip:${it.id}`, title: `네이버 클립 · ${cleanT(it.title).slice(0, 24)}`, sub: c?.status === "posted" ? (c.url ? "올림 · 링크 확인됨" : "올림") : "영상 받기 → 클립 앱에 올리고 체크", done: c?.status === "posted", check: true, clip: true, video: media(it.video), copy: clipCaption(it), url: c?.url || "" });
+  }
+  const tally = { done: rows.filter((r) => r.state === "done").length, wait: rows.filter((r) => r.state === "wait").length, fail: rows.filter((r) => r.state === "fail").length };
+  return { date: d, ytConnected: Boolean(yt?.connected), rows, todo, tally, todoLeft: todo.filter((x) => !x.done).length };
+}
+// 내가 한 일 체크: key = reach-like | pin:<id> | clip:<id>. x-sns-url(선택)에 올린 링크, x-sns-undo=1 이면 체크 해제
+async function todayCheck(key, headers) {
+  const { data: st, sha } = await loadStore(AUTO);
+  const d = kstDate(), undo = headers["x-sns-undo"] === "1";
+  const url = decodeURIComponent(headers["x-sns-url"] || "").trim();
+  if (url && !/^https:\/\/([\w-]+\.)*(naver\.com|naver\.me|youtube\.com|youtu\.be|instagram\.com|threads\.(net|com)|tiktok\.com)\//.test(url)) throw fail(400, "올린 곳의 링크(네이버 클립·유튜브 등)만 붙여 넣을 수 있어요.");
+  if (key.startsWith("clip:")) {
+    const id = key.slice(5);
+    st.cross = st.cross || {};
+    st.cross.clip = st.cross.clip || {};
+    if (undo) delete st.cross.clip[id];
+    else st.cross.clip[id] = { status: "posted", url, at: new Date().toISOString(), by: "me" };
+  } else {
+    st.manual = st.manual || {};
+    st.manual[d] = st.manual[d] || {};
+    if (undo) delete st.manual[d][key];
+    else st.manual[d][key] = { at: new Date().toISOString(), ...(url ? { url } : {}) };
+    // 14일 지난 체크 기록은 정리
+    for (const k of Object.keys(st.manual)) if (k < kstDate(Date.now() - 14 * 86400e3)) delete st.manual[k];
+  }
+  await saveStore(st, sha, `오늘 체크 ${undo ? "해제" : ""} ${key}`, AUTO);
+  return { ok: true };
+}
+
 async function handleSns(path, headers) {
   if (path === "sns/status") return status();
+  if (path === "sns/today") return today();
+  const tc = path.match(/^sns\/today\/check\/((?:reach-like|pin:[\w-]{1,40}|clip:[\w-]{1,40}))$/);
+  if (tc) return todayCheck(tc[1], headers);
   if (path === "sns/threads/drafts") return drafts();
   if (path === "sns/reach") return reachGet(false);
   if (path === "sns/reach/refresh") return reachGet(true);
