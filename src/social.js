@@ -841,10 +841,12 @@ async function today() {
     loadStore(REACH).catch(() => ({ data: {} })),
   ]);
   const st = au.data, man = (st.manual || {})[d] || {};
-  let yt = null;
+  let yt = null, ytErr = "";
   try {
     yt = await require("./youtube.js").status();
-  } catch {}
+  } catch (e) {
+    ytErr = e.message || "유튜브 상태를 읽지 못했어요";
+  }
   const items = (yt?.items || queue().items).filter((x) => !x.draft);
   const dayOf = (t) => (t ? kstDate(new Date(t).getTime()) : "");
   const rows = [];
@@ -921,7 +923,10 @@ async function today() {
     todo.push({ key: `clip:${pick.id}`, title: `네이버 클립 · ${cleanT(pick.title).slice(0, 28)}`, sub: c?.status === "posted" ? (c.url ? "오늘 올림 · 링크 확인됨" : "오늘 올림") : "영상 받기 → 캡션 복사 → 클립 앱에 올리고 체크 (하루 1개)", done: c?.status === "posted", check: true, clip: true, video: media(pick.video), copy: clipCaption(pick), url: c?.url || "" });
   }
   const tally = { done: rows.filter((r) => r.state === "done").length, wait: rows.filter((r) => r.state === "wait").length, fail: rows.filter((r) => r.state === "fail").length };
-  return { date: d, ytConnected: Boolean(yt?.connected), rows, todo, tally, todoLeft: todo.filter((x) => !x.done).length };
+  // 유튜브: connected | expired(연결 키 만료 — 다시 연결 필요) | error(일시 오류) | none(키 없음)
+  const ytState = yt?.connected ? "connected" : yt?.expired ? "expired" : ytErr ? "error" : "none";
+  if (ytState === "expired") todo.unshift({ key: "yt-reconnect", title: "유튜브 다시 연결", sub: "연결 키가 만료돼서 예약 업로드가 멈췄어요", done: false, auto: true, link: "/upload.html#connectCard" });
+  return { date: d, ytConnected: Boolean(yt?.connected), ytState, ytErr, rows, todo, tally, todoLeft: todo.filter((x) => !x.done).length };
 }
 // 내가 한 일 체크: key = reach-like | pin:<id> | clip:<id>. x-sns-url(선택)에 올린 링크, x-sns-undo=1 이면 체크 해제
 async function todayCheck(key, headers) {
