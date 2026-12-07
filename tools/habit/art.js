@@ -153,7 +153,8 @@ function news(arg) {
 // ⑧ 칠판·분필: "chalk:첫 줄|*강조 줄|셋째 줄" (* 로 시작하면 노란 분필·크게). 손글씨 글꼴은 frames.js 가 fonts/pen.css 로 넣어요
 function chalk(arg) {
   const L = arg.split("|"), P = `font-family="Nanum Pen Script, Noto Sans CJK KR"`;
-  const rows = L.map((t, i) => { const hl = t.startsWith("*"), s = hl ? t.slice(1) : t; return `<text x="70" y="${170 + i * 150}" font-size="${hl ? 118 : 78}" fill="${hl ? "#FFE38A" : "#F3F1E8"}" ${P}>${s.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`; }).join("");
+  const em = (s) => [...s].reduce((a, c) => a + (/[가-힣]/.test(c) ? 0.92 : /[ ]/.test(c) ? 0.3 : 0.55), 0); // 글자 폭 어림(손글씨)
+  const rows = L.map((t, i) => { const hl = t.startsWith("*"), s = hl ? t.slice(1) : t; const fz = Math.min(hl ? 118 : 78, Math.floor(650 / Math.max(1, em(s)))); return `<text x="70" y="${170 + i * 150}" font-size="${fz}" fill="${hl ? "#FFE38A" : "#F3F1E8"}" ${P}>${s.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`; }).join("");
   return `<defs><filter id="chk"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .10 0"/></filter>
     <filter id="dust"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2"/><feComposite in2="SourceGraphic" operator="in"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter></defs>
     <rect x="10" y="20" width="780" height="740" rx="18" fill="#7a4e26"/><rect x="40" y="50" width="720" height="680" rx="8" fill="#2c4537"/>
