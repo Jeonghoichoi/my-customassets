@@ -487,52 +487,49 @@ async function autoInstaStart() {
       st.cards[card.id] = { status: "error", error: e.message, at: new Date().toISOString(), tries };
     }
   }
-  // 오늘 낮 12시에 이슈 쇼츠가 나가는 날은 아침에 다른 릴스를 준비하지 않아요 → 저녁에 이슈 릴스가 그날의 릴스
-  const issueToday = queue().items.some((x) => x.issue && kstDate(new Date(x.publishAt).getTime()) === kstDate());
-  let reel = issueToday ? null : await nextReel(st);
-  if (reel) {
-    const already = await igFindPosted(reelCaption(reel));
-    if (already) {
-      st.reels[reel.id] = { status: "posted", ...already };
-      out.fixed = [...(out.fixed || []), reel.id];
-      reel = null;
-    }
-  }
-  if (reel) {
-    try {
-      const { container } = await igStart(reel.id, { "x-sns-text": encodeURIComponent(reelCaption(reel)) });
-      st.reels[reel.id] = { status: "pending", container, slot: await igSlot("reels"), at: new Date().toISOString() };
-      out.reel = reel.id;
-    } catch (e) {
-      st.reels[reel.id] = { status: "error", error: e.message, at: new Date().toISOString() };
-    }
-  }
+  const reel = null; // 릴스는 autoReels()가 쇼츠 공개 시각에 맞춰 따로 준비해요
   if (card || reel || out.fixed) await saveStore(st, sha, `인스타 자동 준비 ${[out.card, out.reel].filter(Boolean).join(", ") || "실패"}${out.fixed ? ` · 이미 게시됨 확인 ${out.fixed.join(", ")}` : ""}`, AUTO);
   return out;
 }
-// 이슈 쇼츠는 그날 바로 릴스로: 저녁 인스타 크론(18시대)이 오늘 공개된 이슈 쇼츠를 찾아 릴스 준비 → 21시대 크론이 게시
-async function autoIssueReel() {
+// 릴스 = 유튜브 쇼츠와 같은 순서·같은 시각 (노아 님 결정 2026-12-07)
+// 공개 4시간 전부터 그 쇼츠의 릴스를 준비해 두고, 공개 시각(시 단위)이 되면 autoInstaPublish 가 게시해요.
+// 공개 시각이 이미 지난 것(24시간 안)은 다음 실행 때 바로 올려요. 그보다 오래된 쇼츠는 릴스로 안 올려요.
+const kstHM = (t) => new Date(new Date(t).getTime() + 9 * 3600e3).toISOString().slice(11, 16);
+async function autoReels() {
   const c = cfg().ig;
   if (!c.token || !c.user) return { skipped: "인스타 키 없음" };
+  igRecentCache = null;
   const { data: st, sha } = await loadStore(AUTO);
   st.reels = st.reels || {};
-  const reel = await nextReel(st);
-  if (!reel || !reel.issue) return { skipped: "오늘 올릴 이슈 쇼츠 없음" };
-  igRecentCache = null;
-  const already = await igFindPosted(reelCaption(reel));
-  if (already) {
-    st.reels[reel.id] = { status: "posted", ...already };
-    await saveStore(st, sha, `인스타 이슈 릴스 ${reel.id} 이미 게시됨 확인`, AUTO);
-    return { already: reel.id };
+  const now = Date.now();
+  const due = queue().items
+    .filter((x) => x.kind !== "long" && x.video && !x.draft && x.publishAt && !st.reels[x.id])
+    .filter((x) => {
+      const t = new Date(x.publishAt).getTime();
+      return t - now < 4 * 3600e3 && now - t < 24 * 3600e3;
+    })
+    .sort((a, b) => String(a.publishAt).localeCompare(String(b.publishAt)));
+  const out = [];
+  for (const it of due.slice(0, 2)) {
+    const cap = reelCaption(it);
+    const already = await igFindPosted(cap);
+    if (already) {
+      st.reels[it.id] = { status: "posted", ...already };
+      out.push(`${it.id}(이미 게시)`);
+      continue;
+    }
+    try {
+      const { container } = await igStart(it.id, { "x-sns-text": encodeURIComponent(cap) });
+      const past = new Date(it.publishAt).getTime() <= now;
+      st.reels[it.id] = { status: "pending", container, slot: past ? null : kstHM(it.publishAt), publishAt: it.publishAt, at: new Date().toISOString() };
+      out.push(it.id);
+    } catch (e) {
+      st.reels[it.id] = { status: "error", error: e.message, at: new Date().toISOString() };
+      out.push(`${it.id}(실패)`);
+    }
   }
-  try {
-    const { container } = await igStart(reel.id, { "x-sns-text": encodeURIComponent(reelCaption(reel)) });
-    st.reels[reel.id] = { status: "pending", container, slot: "21:30", at: new Date().toISOString() };
-  } catch (e) {
-    st.reels[reel.id] = { status: "error", error: e.message, at: new Date().toISOString() };
-  }
-  await saveStore(st, sha, `인스타 이슈 릴스 준비 ${reel.id}`, AUTO);
-  return { reel: reel.id };
+  if (out.length) await saveStore(st, sha, `인스타 릴스 준비 ${out.join(", ")}`, AUTO);
+  return { reels: out };
 }
 async function autoInstaPublish() {
   igRecentCache = null;
@@ -771,23 +768,27 @@ async function handleCron(headers, which = "threads") {
   if (which === "morning") {
     await safe("threads", () => autoThreads(["am"], 1));
     await safe("insta", autoInstaStart);
+    await safe("reels", autoReels);
   } else if (which === "threads-eve") {
     await safe("threads", () => autoThreads(["eve"], 1));
   } else if (which === "threads-pm") {
     await safe("threads", () => autoThreads(["pm"], 1));
+    await safe("reels", autoReels);
   } else if (which === "insta") {
-    if (kstHour() < 21) await safe("issueReel", autoIssueReel);
+    await safe("reels", autoReels);
     await safe("insta", autoInstaPublish);
   } else if (which === "metrics") {
     await safe("metrics", autoMetrics);
   } else if (which === "youtube2") {
-    // 아침에 만든 이슈 쇼츠를 낮 12시 공개 전에 올리는 두 번째 업로드
+    // 아침에 만든 이슈 쇼츠를 낮 12시 공개 전에 올리는 두 번째 업로드 + 낮 12시 릴스 준비
     await safe("youtube", () => require("./youtube.js").autoUpload());
+    await safe("reels", autoReels);
   } else if (which === "youtube") {
     await safe("youtube", () => require("./youtube.js").autoUpload());
     await safe("reach", async () => (await reachGet()).items.length);
   } else {
     await safe("threads", () => autoThreads(["noon"], 2));
+    await safe("reels", autoReels);
     await safe("insta", autoInstaPublish);
   }
   return out;
