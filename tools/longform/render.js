@@ -40,7 +40,8 @@ const V = {
   title: (d) => `<div class="title"><div class="k">${d.k || ""}</div><div class="t">${d.t}</div>${d.s ? `<div class="s">${d.s}</div>` : ""}</div>`,
 };
 // 긴 문장은 문장 단위로 나눠 자막 2줄 안쪽으로
-const chunks = (t) => { const p = t.match(/(?:\d\.\d|[^.?!])+[.?!]?\s*/g) || [t]; // 3.8% 같은 소수점에서는 자르지 않기 const out = []; let cur = ""; for (const s of p) { if ((cur + s).replace(/\s/g, "").length > 52 && cur) { out.push(cur.trim()); cur = s; } else cur += s; } if (cur.trim()) out.push(cur.trim()); return out; };
+// 자막을 문장 단위로 나눠요(3.8% 같은 소수점에서는 자르지 않기)
+const chunks = (t) => { const p = t.match(/(?:\d\.\d|[^.?!])+[.?!]?\s*/g) || [t]; const out = []; let cur = ""; for (const s of p) { if ((cur + s).replace(/\s/g, "").length > 52 && cur) { out.push(cur.trim()); cur = s; } else cur += s; } if (cur.trim()) out.push(cur.trim()); return out; };
 (async () => {
   const [specP, timP, voiceDir, outP] = process.argv.slice(2);
   const spec = JSON.parse(fs.readFileSync(specP, "utf8")), tim = JSON.parse(fs.readFileSync(timP, "utf8"));
