@@ -127,14 +127,14 @@
         // 내가 할 일
         const left = todo.filter((t) => !t.done), ok = todo.filter((t) => t.done);
         // 고정 댓글·네이버 클립처럼 여러 개인 일은 한 줄로 묶고, 눌러서 펼쳐요
-        const solo = todo.filter((t) => !t.key.startsWith("pin:") && !t.key.startsWith("clip:"));
+        const solo = todo.filter((t) => !t.key.startsWith("pin:"));
         const group = (pre, name, hint) => {
           const g = todo.filter((t) => t.key.startsWith(pre));
           if (!g.length) return "";
           const n = g.filter((t) => !t.done).length;
           return `<details class="grp" ${openG[pre] ? "open" : ""} data-g="${pre}"><summary class="todo ${n ? "" : "ok"}"><span class="box ${n ? "" : "on"}">${n ? "" : "✓"}</span><span class="t"><b>${name}</b><span class="s">${n ? `${n}개 남음 · ${hint}` : "모두 했어요"}</span></span><span class="cnt">${g.length - n}/${g.length}</span></summary>${[...g.filter((t) => !t.done), ...g.filter((t) => t.done)].map(todoHtml).join("")}</details>`;
         };
-        h += `<section class="card"><p class="lab"><span>내가 할 일 ${D.todoLeft ? D.todoLeft + "개" : "· 다 했어요 🎉"}</span></p>${[...solo.filter((t) => !t.done), ...solo.filter((t) => t.done)].map(todoHtml).join("")}${group("pin:", "유튜브 고정 댓글", "오늘 공개된 영상")}${group("clip:", "네이버 클립 올리기", "최근 3일 쇼츠")}</section>`;
+        h += `<section class="card"><p class="lab"><span>내가 할 일 ${D.todoLeft ? D.todoLeft + "개" : "· 다 했어요 🎉"}</span></p>${[...solo.filter((t) => !t.done), ...solo.filter((t) => t.done)].map(todoHtml).join("")}${group("pin:", "유튜브 고정 댓글", "오늘 공개된 영상")}</section>`;
 
         // 타임라인
         const shown = rows.filter((r) => filter === "all" || (filter === "fail" ? r.state === "fail" : r.state === filter));
@@ -151,7 +151,7 @@
         if (t.copy && !t.done) acts.push(`<button data-copy="${esc(t.copy)}">${t.clip ? "캡션 복사" : "댓글 복사"}</button>`);
         if (t.url) acts.push(`<a href="${esc(t.url)}" target="_blank" rel="noopener">${t.clip ? "올린 클립 보기" : "영상 열기"}</a>`);
         const urlIn = t.clip && !t.done ? `<div class="urlin"><input data-url="${esc(t.key)}" inputmode="url" placeholder="올린 클립 링크 (선택)" /><button data-chk="${esc(t.key)}" data-on="0">올렸어요</button></div>` : "";
-        return `<div class="todo ${t.done ? "ok" : ""}">${box}<div class="t"><b>${esc(t.title.replace(/^(고정 댓글|네이버 클립) · /, ""))}${t.auto ? `<span class="auto">자동 체크</span>` : ""}</b><span class="s">${esc(t.sub)}</span>${acts.length ? `<div class="acts">${acts.join("")}</div>` : ""}${urlIn}</div></div>`;
+        return `<div class="todo ${t.done ? "ok" : ""}">${box}<div class="t"><b>${esc(t.key.startsWith("pin:") ? t.title.replace(/^고정 댓글 · /, "") : t.title)}${t.auto ? `<span class="auto">자동 체크</span>` : ""}</b><span class="s">${esc(t.sub)}</span>${acts.length ? `<div class="acts">${acts.join("")}</div>` : ""}${urlIn}</div></div>`;
       }
 
       document.addEventListener("click", async (e) => {
@@ -182,7 +182,7 @@
           try {
             await api("sns/today/check/" + key, { ...(on ? { "x-sns-undo": "1" } : {}), ...(url ? { "x-sns-url": encodeURIComponent(url) } : {}) });
             const t = D.todo.find((x) => x.key === key);
-            if (t) { t.done = !on; if (url) t.url = url; if (t.clip) t.sub = on ? "영상 받기 → 클립 앱에 올리고 체크" : url ? "올림 · 링크 확인됨" : "올림"; }
+            if (t) { t.done = !on; if (url) t.url = url; if (t.clip) t.sub = on ? "영상 받기 → 캡션 복사 → 클립 앱에 올리고 체크 (하루 1개)" : url ? "오늘 올림 · 링크 확인됨" : "오늘 올림"; }
             D.todoLeft = D.todo.filter((x) => !x.done).length;
             render(); toast(on ? "체크를 풀었어요" : "체크했어요");
           } catch (x) { c.disabled = false; toast(x.message); }

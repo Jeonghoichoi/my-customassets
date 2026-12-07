@@ -908,12 +908,17 @@ async function today() {
     const key = `pin:${it.id}`;
     todo.push({ key, title: `고정 댓글 · ${cleanT(it.title).slice(0, 24)}`, sub: "유튜브 앱에서 댓글 달고 고정", copy: it.pinned, done: Boolean(man[key]), check: true, url: it.done?.id ? `https://youtu.be/${it.done.id}` : "" });
   }
-  // 네이버 클립: 최근 3일 공개된 쇼츠 중 아직 안 올린 것
+  // 네이버 클립: 하루 1개만 (노아 님 결정 2026-12-07 — 자동 업로드 불가라 직접 올림)
+  // 오늘 이미 올렸으면 그걸 '완료'로, 아니면 최근 3일 공개된 쇼츠 중 아직 안 올린 가장 최신 1개
   const clipped = st.cross?.clip || {};
-  for (const it of items.filter((x) => x.kind !== "long" && x.video && x.publishAt && new Date(x.publishAt).getTime() <= now && now - new Date(x.publishAt).getTime() < 3 * 86400e3)) {
-    const c = clipped[it.id];
-    if (c?.status === "skipped") continue;
-    todo.push({ key: `clip:${it.id}`, title: `네이버 클립 · ${cleanT(it.title).slice(0, 24)}`, sub: c?.status === "posted" ? (c.url ? "올림 · 링크 확인됨" : "올림") : "영상 받기 → 클립 앱에 올리고 체크", done: c?.status === "posted", check: true, clip: true, video: media(it.video), copy: clipCaption(it), url: c?.url || "" });
+  const recent = items
+    .filter((x) => x.kind !== "long" && x.video && x.publishAt && new Date(x.publishAt).getTime() <= now && now - new Date(x.publishAt).getTime() < 3 * 86400e3)
+    .sort((a, b) => String(b.publishAt).localeCompare(String(a.publishAt)));
+  const doneToday = items.find((x) => clipped[x.id]?.status === "posted" && dayOf(clipped[x.id].at) === d);
+  const pick = doneToday || recent.find((x) => !clipped[x.id]);
+  if (pick) {
+    const c = clipped[pick.id];
+    todo.push({ key: `clip:${pick.id}`, title: `네이버 클립 · ${cleanT(pick.title).slice(0, 28)}`, sub: c?.status === "posted" ? (c.url ? "오늘 올림 · 링크 확인됨" : "오늘 올림") : "영상 받기 → 캡션 복사 → 클립 앱에 올리고 체크 (하루 1개)", done: c?.status === "posted", check: true, clip: true, video: media(pick.video), copy: clipCaption(pick), url: c?.url || "" });
   }
   const tally = { done: rows.filter((r) => r.state === "done").length, wait: rows.filter((r) => r.state === "wait").length, fail: rows.filter((r) => r.state === "fail").length };
   return { date: d, ytConnected: Boolean(yt?.connected), rows, todo, tally, todoLeft: todo.filter((x) => !x.done).length };
