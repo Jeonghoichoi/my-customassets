@@ -17,12 +17,14 @@
    "error": "Error: Media upload has failed"
   },
   "p05": {
-   "status": "pending",
+   "status": "posted",
    "container": "18018445484766522",
    "slot": "12:30",
    "at": "2026-12-06T23:23:41.280Z",
    "tries": 2,
-   "error": "인스타 API 사용 한도를 넘었어요. 잠시 뒤 다시 눌러 주세요."
+   "mediaId": "18096296876278316",
+   "url": "https://www.instagram.com/p/DgbJtYSDcGk/",
+   "postedAt": "2026-12-02T03:14:54+0000"
   },
   "p06": {
    "status": "error",
