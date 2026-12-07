@@ -192,6 +192,14 @@ async function instaStart(id, headers = {}) {
   const url = await warm(imgs);
   const kids = [];
   for (const p of imgs) kids.push(await retry(() => ig(`/${user}/media`, { image_url: url[p], is_carousel_item: "true" }).then((j) => j.id)));
+  // 장마다 인스타가 이미지를 다 받았는지(FINISHED) 확인한 뒤에 묶어요 — 덜 받은 채로 묶으면 "Media upload has failed"
+  for (let round = 0; round < 8; round++) {
+    const st = await Promise.all(kids.map((k) => igCheck(k).catch((e) => ({ state: "ERROR", detail: e.message }))));
+    const bad = st.findIndex((x) => x.state === "ERROR" || x.state === "EXPIRED");
+    if (bad >= 0) throw fail(502, `${bad + 1}장째 이미지를 인스타가 못 받았어요: ${st[bad].detail || st[bad].state} (${url[imgs[bad]]})`);
+    if (st.every((x) => x.state === "FINISHED")) break;
+    await new Promise((r) => setTimeout(r, 2500));
+  }
   const j = await ig(`/${user}/media`, { media_type: "CAROUSEL", children: kids.join(","), caption: it.caption });
   return { container: j.id };
 }
@@ -406,8 +414,10 @@ async function nextReel(state) {
   } catch {
     return null;
   }
+  // 릴스는 최신 것만: 공개된 지 2일 안 된 쇼츠만 (밀린 옛날 쇼츠는 릴스로 안 올려요 — 노아 님 결정: 릴스도 시의성)
+  const fresh = (x) => Date.now() - new Date(x.publishAt).getTime() < 2 * 86400e3;
   return queue().items
-    .filter((x) => x.kind !== "long" && x.video && !x.draft && pub.has(cleanTitle(x.title)) && !state.reels[x.id])
+    .filter((x) => x.kind !== "long" && x.video && !x.draft && fresh(x) && pub.has(cleanTitle(x.title)) && !state.reels[x.id])
     // 이슈 쇼츠(issue: true)가 있으면 먼저 — 시의성이 있어서 늦게 올리면 의미가 줄어요
     .sort((a, b) => Boolean(b.issue) - Boolean(a.issue) || String(b.publishAt).localeCompare(String(a.publishAt)))[0] || null;
 }
@@ -443,7 +453,9 @@ async function autoInstaStart() {
       st.cards[card.id] = { status: "error", error: e.message, at: new Date().toISOString(), tries };
     }
   }
-  const reel = await nextReel(st);
+  // 오늘 낮 12시에 이슈 쇼츠가 나가는 날은 아침에 다른 릴스를 준비하지 않아요 → 저녁에 이슈 릴스가 그날의 릴스
+  const issueToday = queue().items.some((x) => x.issue && kstDate(new Date(x.publishAt).getTime()) === kstDate());
+  const reel = issueToday ? null : await nextReel(st);
   if (reel) {
     try {
       const { container } = await igStart(reel.id, { "x-sns-text": encodeURIComponent(reelCaption(reel)) });
