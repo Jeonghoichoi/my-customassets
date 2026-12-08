@@ -203,6 +203,12 @@
     "status": "error",
     "error": "clip.naver.com이 크롬 확장 안전 제한으로 열리지 않음(7회째)",
     "at": "2026-12-06T12:25:00Z"
+   },
+   "is1208": {
+    "status": "posted",
+    "url": "https://naver.me/GYDs3GkM",
+    "at": "2026-12-08T07:55:58.810Z",
+    "by": "me"
    }
   }
  },
