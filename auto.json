@@ -47,11 +47,14 @@
    "postedAt": "2026-12-04T03:14:47+0000"
   },
   "p08": {
-   "status": "pending",
+   "status": "posted",
    "container": "18018658136766522",
    "slot": "12:30",
    "at": "2026-12-07T23:23:45.611Z",
-   "tries": 1
+   "tries": 1,
+   "url": "https://www.instagram.com/p/DgqmfMbjOLS/",
+   "mediaId": "18001468407046536",
+   "postedAt": "2026-12-08T03:14:55.207Z"
   }
  },
  "reels": {
@@ -131,11 +134,14 @@
    "postedAt": "2026-12-03T01:05:11+0000"
   },
   "is1208": {
-   "status": "pending",
+   "status": "posted",
    "container": "18018658139766522",
    "slot": "12:00",
    "publishAt": "2026-12-08T12:00:00+09:00",
-   "at": "2026-12-07T23:23:50.072Z"
+   "at": "2026-12-07T23:23:50.072Z",
+   "url": "https://www.instagram.com/reel/DgqmgdUB6f2/",
+   "mediaId": "18121287872037914",
+   "postedAt": "2026-12-08T03:15:05.140Z"
   }
  },
  "cross": {
