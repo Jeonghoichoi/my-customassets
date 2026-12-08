@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <title>서비스 약관</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #f2f4f6; --card: #ffffff; --ink: #191f28; --ink-2: #4e5968; --ink-3: #8b95a1;
+        --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root { color-scheme: dark; --bg: #17171c; --card: #202027; --ink: #ececef; --ink-2: #b0b8c1; --ink-3: #7e8590; }
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; }
+      body { background: var(--bg); color: var(--ink); font: 15px/1.6 var(--sans); word-break: keep-all; overflow-wrap: anywhere; padding: 0 16px calc(32px + env(safe-area-inset-bottom)); }
+      .wrap { max-width: 640px; margin: 0 auto; }
+      h1 { font-size: 24px; font-weight: 800; margin: 0; padding: calc(28px + env(safe-area-inset-top)) 4px 4px; }
+      .date { color: var(--ink-3); font-size: 13px; padding: 0 4px 16px; }
+      .card { background: var(--card); border-radius: 20px; padding: 20px; margin-bottom: 12px; }
+      h2 { font-size: 17px; font-weight: 700; margin: 0 0 8px; }
+      p, li { color: var(--ink-2); margin: 0; }
+      ul { margin: 0; padding-left: 18px; }
+      li + li { margin-top: 4px; }
+      a { color: #3182f6; }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <h1>서비스 약관</h1>
+      <div class="date">배당셰프 판독기 · 시행일 2026년 12월 8일</div>
+
+      <section class="card">
+        <h2>서비스 소개</h2>
+        <p>배당셰프 판독기는 운영자가 개인적으로 쓰는 주식 분석 웹앱이에요. 일반 사용자 가입이나 유료 서비스는 없어요.</p>
+      </section>
+
+      <section class="card">
+        <h2>투자 판단</h2>
+        <ul>
+          <li>판독 결과와 시장 정보는 참고용이에요. 특정 종목을 사거나 팔라는 권유가 아니에요.</li>
+          <li>투자 결정과 그 결과의 책임은 투자한 사람에게 있어요.</li>
+          <li>공개 자료를 바탕으로 계산해서 숫자가 늦거나 틀릴 수 있어요.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>유튜브 연동</h2>
+        <ul>
+          <li>운영자 본인의 유튜브 채널에 영상을 예약 업로드하는 데만 유튜브 API를 써요.</li>
+          <li>유튜브 기능을 쓰는 동안 YouTube 서비스 약관과 Google 개인정보처리방침이 함께 적용돼요.</li>
+          <li>개인정보를 어떻게 다루는지는 <a href="/privacy.html">개인정보처리방침</a>에 적어 두었어요.</li>
+        </ul>
+      </section>
+
+      <section class="card">
+        <h2>서비스 변경</h2>
+        <p>개인용 앱이라 기능이나 이 약관은 예고 없이 바뀌거나 중단될 수 있어요. 바뀌면 이 페이지의 시행일을 고쳐요.</p>
+      </section>
+    </main>
+  </body>
+</html>
