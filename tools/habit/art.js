@@ -121,6 +121,18 @@ const SCENES = {
     <path d="M45 110 q0 60 60 70 q60 10 40 80" fill="none" stroke="${INK}" stroke-width="8" stroke-linecap="round"/>
     <path d="M120 0 l14 26 l-20 0 l16 30" fill="none" stroke="#F5B400" stroke-width="7" stroke-linejoin="round" stroke-linecap="round"/>
     <text x="70" y="320" font-size="34" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">연결 차단</text></g>`,
+  // 합병 협상 결렬: 왼쪽 위 반으로 찢어진 '합병 계약서' + 빨간 '결렬' 도장, 오른쪽 위 빌딩 두 채 사이 끊긴 다리, 시무룩한 표정 (이슈 쇼츠 is1209)
+  deal: () => `${desk}${person({ e: "tired", m: "frown", arm: "desk" })}
+    <g transform="translate(20,110)"><text x="130" y="0" font-size="32" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">합병 계약서</text>
+    <path d="M0 24 h120 l-12 26 l16 26 l-14 26 l12 26 l-10 26 l8 26 l-10 26 h-110 z" fill="#FBFAF6" stroke="${INK}" stroke-width="4" transform="rotate(-7 60 120)"/>
+    <path d="M148 24 h112 v208 h-104 l-8 -26 l12 -26 l-14 -26 l12 -26 l-16 -26 l14 -26 z" fill="#FBFAF6" stroke="${INK}" stroke-width="4" transform="rotate(7 200 120)"/>
+    ${[0, 1, 2].map(i => `<path d="M20 ${70 + i * 34} h70 M170 ${70 + i * 34} h70" stroke="#CFC8BB" stroke-width="6"/>`).join("")}
+    <g transform="rotate(-14 130 160)"><rect x="55" y="128" width="150" height="72" rx="10" fill="#FBFAF6" stroke="#E5484D" stroke-width="7"/>
+    <text x="130" y="181" font-size="46" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">결렬</text></g></g>
+    <g transform="translate(540,110)"><rect x="0" y="40" width="80" height="190" fill="#9AA6BC" stroke="${INK}" stroke-width="4"/><rect x="160" y="20" width="80" height="210" fill="#C9B79A" stroke="${INK}" stroke-width="4"/>
+    ${[0, 1, 2, 3].map(i => `<rect x="14" y="${60 + i * 42}" width="20" height="22" fill="#fff"/><rect x="46" y="${60 + i * 42}" width="20" height="22" fill="#fff"/><rect x="174" y="${40 + i * 46}" width="20" height="24" fill="#fff"/><rect x="206" y="${40 + i * 46}" width="20" height="24" fill="#fff"/>`).join("")}
+    <path d="M80 120 h30 l8 -10 M160 120 h-30 l-8 12" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <text x="40" y="270" font-size="30" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">A사</text><text x="200" y="270" font-size="30" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">B사</text></g>`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
