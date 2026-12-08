@@ -186,6 +186,48 @@
     }
    ],
    "series": "내가 했던/버린 습관"
+  },
+  {
+   "id": "p10",
+   "kind": "carousel",
+   "series": "dividend-calc",
+   "title": "펩시 1,000만 원어치 고점엔 44주, 지금은 54주 (배당 계산 기록)",
+   "images": [
+    "insta/p10/P10_01.jpg",
+    "insta/p10/P10_02.jpg",
+    "insta/p10/P10_03.jpg",
+    "insta/p10/P10_04.jpg",
+    "insta/p10/P10_05.jpg",
+    "insta/p10/P10_06.jpg",
+    "insta/p10/P10_07.jpg"
+   ],
+   "caption": "펩시 1,000만 원어치, 1년 고점엔 44주였는데 지금은 54주예요.\n\n1. 제가 20주 들고 계속 모으는 펩시로 직접 계산해 봤어요.\n2. 54년 연속 배당을 올린 회사인데, 12/4 종가 138.17달러 기준 배당률은 4.28%예요. 5년 평균 3.10%의 1.38배예요.\n3. 지금 1,000만 원이면(환율 1,320.2원) 54주, 연 배당 319.68달러, 세전 약 42.2만 원이에요.\n4. 1년 고점 171.48달러에 넣었다면 44주, 세전 약 34.4만 원. 지금 배당(연 5.92달러)으로 똑같이 계산했어요.\n5. 같은 회사, 같은 배당인데 10주 차이, 들고 있는 동안 매년 세전 약 7.8만 원 차이예요.\n6. 내 기준 4개(30년+ 배당 인상, 배당률 1.3배 이상, 10년 매출, 매출 가이던스)는 통과. 다만 10월 실적 때 core EPS 전망을 낮춰서 '주의'를 달아 뒀어요.\n7. 제 펩시 20주는 계산상 연 118.40달러, 세전 약 15.6만 원이에요.\n\n출처: stockanalysis(12/4 종가·52주 범위), Simply Safe Dividends(5년 평균, 11/25 기준), 아시아경제(환율, 12/8), 펩시코 3분기 실적 발표(10/8)\n계산: 세전, 소수점 주 버림, 천 원 단위 반올림\n\n귀족주는 배당률이 평소보다 크게 오를 때만 조금씩, 요즘은 관망하며 현금을 모아요.\n\n여러분은 배당주 살 때 가격을 봐요, 배당률을 봐요? 댓글로 알려 주세요 👇\n\n※ 사라는 얘기가 아니라 제 계산 기록이에요\n※ 투자 권유가 아니라 제 기록이에요\n\n#배당투자 #펩시 #배당왕족주 #미국주식 #배당셰프",
+   "sources": [
+    {
+     "name": "stockanalysis: PepsiCo 주가·52주 범위 123.47~171.48·연 배당 5.92달러 (2026-12-04 종가)",
+     "url": "https://stockanalysis.com/stocks/pep/"
+    },
+    {
+     "name": "stockanalysis: PEP 일별 시세 (2026-12-04 종가 138.17)",
+     "url": "https://stockanalysis.com/stocks/pep/history"
+    },
+    {
+     "name": "아시아경제: 원·달러 환율 1,320.2원 (2026-12-08 오후 3시 30분)",
+     "url": "https://www.asiae.co.kr/article/2026120815411557797"
+    },
+    {
+     "name": "PepsiCo 3분기 실적 발표 8-K (2026-10-08, 2026 가이던스)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000077476/000007747626000050/q320268-kxexhibit991.htm"
+    },
+    {
+     "name": "The Motley Fool: 54년 연속 배당 인상 (2026-12-08)",
+     "url": "https://www.fool.com/investing/2026/12/08/pepsico-is-down-30-from-its-high-but-it-has-raised-its-dividend-54-straight-years-heres-why-id-buy-in-december/"
+    },
+    {
+     "name": "Simply Safe Dividends: 5년 평균 배당률 3.1% (2026-11-25 종가 기준, monitor/dividend-watch.json)",
+     "url": "https://www.simplysafedividends.com/world-of-dividends/posts/41-2026-dividend-kings-list-all-59-ranked-analyzed"
+    }
+   ]
   }
  ]
 }
