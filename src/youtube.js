@@ -334,9 +334,19 @@ async function autoUpload() {
   if (!(c.id && c.secret && c.refresh)) return { skipped: "유튜브가 연결되지 않았어요" };
   const t0 = Date.now();
   const have = new Set((await uploads()).videos.map((v) => norm(v.title)));
+  // 순서: ① 24시간 안에 공개될 것(가까운 순) ② 밀린 본편 ③ 밀린 쇼츠 ④ 나머지 예약
+  // 이슈 쇼츠는 공개 시각이 30시간 넘게 지났으면 올리지 않아요(시의성 — 연결이 끊겼던 동안 밀린 뉴스는 버림)
+  const now = Date.now();
+  const rank = (it) => {
+    const t = new Date(it.publishAt).getTime() || now;
+    if (t >= now && t - now < 24 * 3600e3) return 0;
+    if (t < now) return it.kind === "long" ? 1 : 2;
+    return 3;
+  };
   const todo = queue().items
     .filter((it) => !it.draft && it.video && !have.has(norm(it.title)))
-    .sort((a, b) => String(a.publishAt).localeCompare(String(b.publishAt)));
+    .filter((it) => !(it.issue && now - new Date(it.publishAt).getTime() > 30 * 3600e3))
+    .sort((a, b) => rank(a) - rank(b) || String(a.publishAt).localeCompare(String(b.publishAt)));
   const done = [], notes = [];
   for (const it of todo) {
     if (done.length >= 2 || Date.now() - t0 > 25e3) break;
