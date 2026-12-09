@@ -133,6 +133,16 @@ const SCENES = {
     ${[0, 1, 2, 3].map(i => `<rect x="14" y="${60 + i * 42}" width="20" height="22" fill="#fff"/><rect x="46" y="${60 + i * 42}" width="20" height="22" fill="#fff"/><rect x="174" y="${40 + i * 46}" width="20" height="24" fill="#fff"/><rect x="206" y="${40 + i * 46}" width="20" height="24" fill="#fff"/>`).join("")}
     <path d="M80 120 h30 l8 -10 M160 120 h-30 l-8 12" stroke="${INK}" stroke-width="6" fill="none" stroke-linecap="round"/>
     <text x="40" y="270" font-size="30" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">A사</text><text x="200" y="270" font-size="30" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">B사</text></g>`,
+  // 큰 일정이 하루에 몰림: 달력 한 장 '목' + 일정 3줄(쪽지), 눈치 보는 표정 + 물음표 (이슈 쇼츠 is1210)
+  super: () => `${desk}${person({ e: "side", m: "flat", arm: "desk", sweat: true })}
+    <g transform="translate(40,90)"><rect width="200" height="230" rx="14" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <rect width="200" height="58" rx="14" fill="#E5484D"/><rect y="38" width="200" height="20" fill="#E5484D"/>
+    <circle cx="50" cy="6" r="9" fill="${INK}"/><circle cx="150" cy="6" r="9" fill="${INK}"/>
+    <text x="100" y="44" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" font-family="Noto Sans CJK KR">목요일</text>
+    <text x="100" y="180" font-size="110" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">!</text></g>
+    ${["금리 결정", "물가 발표", "동시만기"].map((t, i) => `<g transform="translate(${500 + (i % 2) * 24},${90 + i * 92}) rotate(${[-4, 3, -2][i]})"><rect width="250" height="70" rx="10" fill="${["#FFE9A8", "#FFD6D0", "#D7E6FF"][i]}" stroke="${INK}" stroke-width="4"/>
+    <text x="125" y="48" font-size="36" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">${t}</text></g>`).join("")}
+    ${bubble(285, 90, 150, "?!")}`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
