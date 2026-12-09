@@ -1,27 +1,7 @@
 {
- "date": "2026-12-09",
- "at": "2026-12-08T22:45:12.068Z",
+ "date": "2026-12-10",
+ "at": "2026-12-09T22:45:07.439Z",
  "items": [
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18395380066228945",
-   "user": "right__handed",
-   "text": "사람들이 가장 많이 선택한 상품 삽니다 = SCHD",
-   "url": "https://www.threads.com/@right__handed/post/DgpMsCmhpYD",
-   "at": "2026-12-07T10:19:02+0000",
-   "on": "2026-12-07-pm"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18121183456821202",
-   "user": "pinpick.lab",
-   "text": "나는 배당 성장률부터 봐 배당률만 높은 건 함정인 적 많더라",
-   "url": "https://www.threads.com/@pinpick.lab/post/DgoyPeMkzb5",
-   "at": "2026-12-07T06:27:57+0000",
-   "on": "2026-12-07-pm"
-  },
   {
    "kind": "comment",
    "pl": "insta",
@@ -87,10 +67,6 @@
    "url": "https://www.instagram.com/explore/tags/%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B6%80%EC%97%85/"
   }
  ],
- "drafts": {
-  "threads:18395380066228945": "ㅋㅋ 맞아, 나도 SCHD를 제일 많이 들고 있어. 답글 고마워! 넌 SCHD 말고 같이 모으는 거 있어?",
-  "threads:18121183456821202": "고마워, 완전 공감! 그래서 난 30~50년 배당 이어 온 회사만 봐. 성장률은 몇 년 치로 봐?",
-  "insta:18113816225243353": "꼼꼼히 봐 주셔서 고마워요! 저는 월 현금흐름으로 보니까 공과금 낼 때 체감이 확 오더라고요."
- },
+ "drafts": {},
  "sent": {}
 }
