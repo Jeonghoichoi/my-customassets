@@ -1,17 +1,7 @@
 {
- "date": "2026-12-10",
- "at": "2026-12-09T22:45:07.439Z",
- "items": [
-  {
-   "kind": "comment",
-   "pl": "insta",
-   "id": "18113816225243353",
-   "user": "oh_it_economy",
-   "text": "배당을 연간 합계와 월 현금흐름 두 기준으로 볼 수 있게 정리하셨네요~ 선팔해요, 맞팔해요",
-   "url": "https://www.instagram.com/reel/DgoBtEDBcnG/",
-   "at": "2026-12-08T01:05:20+0000"
-  }
- ],
+ "date": "2026-12-11",
+ "at": "2026-12-10T22:45:07.171Z",
+ "items": [],
  "errors": [
   "쓰레드 검색(배당주): 쓰레드 게시 권한이 없어요. 앱 권한(콘텐츠 게시)을 확인해 주세요. (Application does not have permission for this action)"
  ],
@@ -67,8 +57,6 @@
    "url": "https://www.instagram.com/explore/tags/%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B6%80%EC%97%85/"
   }
  ],
- "drafts": {
-  "insta:18113816225243353": "알아봐 주셔서 감사해요! 저는 공과금 낼 때 체감이 돼서 월 현금흐름 쪽을 더 자주 보게 되더라고요. 두 기준 중에 어느 쪽을 더 챙겨 보세요?"
- },
+ "drafts": {},
  "sent": {}
 }
