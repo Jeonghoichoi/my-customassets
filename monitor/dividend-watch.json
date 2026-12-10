@@ -1,7 +1,7 @@
 {
-  "updatedAt": "2026-12-10",
+  "updatedAt": "2026-12-11",
   "lastFullScan": "2026-12-07",
-  "notes": "첫 실행: 2026-11-25 기준선(11/3 Simply Safe Dividends 수익률)으로 시작. 11/26 실행에서 11/25 종가를 확인할 수 있는 날짜 맞는 시세 페이지를 찾지 못해 수익률·배수는 기준선 값 유지(미확인). 11/26은 미국 추수감사절 휴장. 11/27 실행: 11/25 종가 기준 재계산(PEP는 공식 4PM 시세, MKC·MZTI는 장 마감 뒤 표시값으로 '공식 종가 표기 없음' 주석). 11/30 실행(월요일 전체 스캔): 11/27(반일장) 종가로 재계산, 5년 평균은 Simply Safe Dividends 11/25 종가 기준 값으로 갱신. 전체 스캔에서 BRO 새로 '관찰' 진입. 12/1 실행(화요일): 11/30 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(stockanalysis·Fox·Google Finance 모두 11/27 이전 캐시) → 수익률·배수는 11/27 값 유지(미확인). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨. 12/2 실행(수요일): 12/1 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(Fox·financialcontent·massive 접근 실패, Yahoo는 날짜 없는 표시값·장중값, stockanalysis는 11/13 캐시). PEP만 fool.com 'Last close 2026-11-30' 142.19로 갱신, MKC·MZTI·BRO는 11/27 값 유지(미확인). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨. 12/3 실행(목요일): 12/2 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(Yahoo는 날짜 없는 표시값·장중값·6/23 캐시, Google Finance 10월 캐시, fool·Fox MKC·Yahoo history 접근 실패). BRO만 Fox 'Last Updated Nov 30 3:59 PM' 78.35 확인(배수 1.39 변동 없음). 나머지 수익률·배수는 이전 값 유지(미확인). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨. 변화 없음 → 알림 없음. 12/4 실행(금요일): 12/3 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(Fox·financialcontent·fool·massive 접근 실패, Yahoo MKC 'At close 46.33'은 날짜 없음·히스토리상 11/18 종가와 같아 캐시로 판단, Yahoo BRO는 날짜 없는 장중값, stockanalysis PEP 11/13·MZTI 8월 캐시, investing PEP 10/23 캐시). 수익률·배수는 이전 값 유지(미확인). 24/7 Wall St 12/1 MKC 기사에서 새 실적·가이던스·배당 변경 없음 확인(EPS 가이던스 $3.05~3.13은 10/1 3분기 발표 값). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨. 변화 없음 → 알림 없음. 12/7 실행(월요일, 전체 스캔 차례): 웹 페이지 읽기가 권한 승인 대기 시간 초과로 전부 막힘(Simply Safe Dividends 목록, Fox·financialcontent·fool·massive·Yahoo·stockanalysis). 12/4 종가 미확인 → 수익률·배수 이전 값 유지(미확인). 전체 스캔 못 함 → lastFullScan 11/30 유지. 웹 검색 결과 제목 기준으로 12/4 이후 통과·관찰 종목의 새 실적·가이던스·배당 변경 발표 확인 안 됨. 12/7 재실행(사용자 요청, 승인 받아 페이지 읽기 가능): Fox Business에서 12/4 종가 확인해 MKC·PEP·MZTI·BRO 재계산. 전체 스캔: Simply Safe Dividends Kings·Aristocrats 목록 다시 읽음(여전히 11/25 종가 기준, 11/26 게시). 1.3배 이상은 기존 기록 종목(MKC·MZTI·BF.B·ALB·UVV·FUL·HRL·ROP·BRO·CLX·PEP·SCL)뿐, 새 진입 없음. 제외 종목 배수는 11/25 값 유지. 상태 변화·배수 0.2 이상 변동 없음 → 알림 없음. 12/8 실행(화요일): 웹 페이지 읽기가 권한 승인 대기 시간 초과로 막힘(Fox Business MKC·PEP·MZTI·BRO). 12/7 종가 미확인 → 수익률·배수는 12/4 값 유지(미확인). 웹 검색 결과 제목 기준으로 12/4 이후 통과·관찰 종목의 새 실적·가이던스·배당 변경 발표 확인 안 됨. 상태 변화 없음. 12/8 보완(사용자 요청): 원인은 두 가지. ① 예약 실행이라 승인할 사람이 없음 ② 더 직접적으로, 상태 파일에 적힌 주소를 바로 읽으면 PROVENANCE_REQUIRED(이번 대화의 검색 결과나 사용자가 준 주소가 아님)로 승인 요청이 떠서 막힘. 검색으로 주소를 먼저 받은 뒤 읽으니 승인 없이 읽힘. 다만 사본이 오래돼 12/7 날짜 종가는 MZTI(Yahoo 히스토리 116.65)만 확인 → 수익률 3.6%, 배수 1.74. MKC·PEP·BRO는 12/4 값 유지(미확인). 셸에서 시세 API(Yahoo·stooq) 직접 접근은 허용 목록에 막힘. 상태 변화·배수 0.2 이상 변동 없음. 12/9 실행(수요일): 12/8 종가는 MKC만 Yahoo(sg) 히스토리 '8 Dec 2026' 행 48.74로 확인 → 수익률 4.19%, 배수 1.84. PEP(stockanalysis·fool 12/4 사본, Fool 기사 12/8 오전 9:45 장중가만 있음), MZTI(greeksoup 12/7 종가 116.65 재확인), BRO(financialcontent·stocknear 오래된 사본)는 12/8 종가 미확인 → 이전 값 유지. 12/4 이후 통과·관찰 종목의 새 실적·가이던스·배당 변경 발표 확인 안 됨(PEP는 12/7 RBC 보유 의견·목표가 150달러 유지 기사만, 회사 발표 아님). 상태 변화·배수 0.2 이상 변동 없음 → 알림 없음. 12/10 실행(목요일): 12/9 종가는 MZTI만 stockalarm 히스토리에서 114.52 확인 → 수익률 3.67%, 배수 1.77. BRO는 Quiver에서 12/7 종가 75.65 확인(12/8·12/9 미확인) → 0.95%, 1.44. MKC(12/8 값)·PEP(12/4 값)는 12/9 종가 미확인으로 유지. PEP 12/9 언론 보도: 미국 리더십 교체·공급망 통합 중단(가이던스·배당 언급 없음). 상태 변화·배수 0.2 이상 변동 없음 → 알림 없음. 12/10 추가 검수(사용자 요청 '리스트 더 많이 검수'): SSD Kings(11/26 게시)·Aristocrats(11/25 종가 기준) 목록 30년 이상 종목 전체 배수 재계산. 1.3 이상은 기존 기록 종목뿐(새 진입 없음). 배수 1.2~1.3 근접 종목(KMB·MSEX·GPC·ABT·CWT·AOS)과 기준선 제외 종목(CLX·BF.B·HRL·FUL·BDX)의 10년 매출·가이던스를 숫자로 확인. GPC는 매출·가이던스 충족, 배수만 1.22로 미달 → 4개 중 3개라 규칙상 '관찰'로 등록(조정 EPS 상단 하향 주의). ABT는 매출 가이던스 하향으로 제외. RLI(1.20)는 미검수.",
+  "notes": "첫 실행: 2026-11-25 기준선(11/3 Simply Safe Dividends 수익률)으로 시작. 11/26 실행에서 11/25 종가를 확인할 수 있는 날짜 맞는 시세 페이지를 찾지 못해 수익률·배수는 기준선 값 유지(미확인). 11/26은 미국 추수감사절 휴장. 11/27 실행: 11/25 종가 기준 재계산(PEP는 공식 4PM 시세, MKC·MZTI는 장 마감 뒤 표시값으로 '공식 종가 표기 없음' 주석). 11/30 실행(월요일 전체 스캔): 11/27(반일장) 종가로 재계산, 5년 평균은 Simply Safe Dividends 11/25 종가 기준 값으로 갱신. 전체 스캔에서 BRO 새로 '관찰' 진입. 12/1 실행(화요일): 11/30 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(stockanalysis·Fox·Google Finance 모두 11/27 이전 캐시) → 수익률·배수는 11/27 값 유지(미확인). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨. 12/2 실행(수요일): 12/1 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(Fox·financialcontent·massive 접근 실패, Yahoo는 날짜 없는 표시값·장중값, stockanalysis는 11/13 캐시). PEP만 fool.com 'Last close 2026-11-30' 142.19로 갱신, MKC·MZTI·BRO는 11/27 값 유지(미확인). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨. 12/3 실행(목요일): 12/2 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(Yahoo는 날짜 없는 표시값·장중값·6/23 캐시, Google Finance 10월 캐시, fool·Fox MKC·Yahoo history 접근 실패). BRO만 Fox 'Last Updated Nov 30 3:59 PM' 78.35 확인(배수 1.39 변동 없음). 나머지 수익률·배수는 이전 값 유지(미확인). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨. 변화 없음 → 알림 없음. 12/4 실행(금요일): 12/3 종가를 날짜 맞는 시세 페이지에서 확인하지 못함(Fox·financialcontent·fool·massive 접근 실패, Yahoo MKC 'At close 46.33'은 날짜 없음·히스토리상 11/18 종가와 같아 캐시로 판단, Yahoo BRO는 날짜 없는 장중값, stockanalysis PEP 11/13·MZTI 8월 캐시, investing PEP 10/23 캐시). 수익률·배수는 이전 값 유지(미확인). 24/7 Wall St 12/1 MKC 기사에서 새 실적·가이던스·배당 변경 없음 확인(EPS 가이던스 $3.05~3.13은 10/1 3분기 발표 값). 11/27 이후 통과·관찰 종목의 실적·가이던스·배당 변경 발표 확인 안 됨. 변화 없음 → 알림 없음. 12/7 실행(월요일, 전체 스캔 차례): 웹 페이지 읽기가 권한 승인 대기 시간 초과로 전부 막힘(Simply Safe Dividends 목록, Fox·financialcontent·fool·massive·Yahoo·stockanalysis). 12/4 종가 미확인 → 수익률·배수 이전 값 유지(미확인). 전체 스캔 못 함 → lastFullScan 11/30 유지. 웹 검색 결과 제목 기준으로 12/4 이후 통과·관찰 종목의 새 실적·가이던스·배당 변경 발표 확인 안 됨. 12/7 재실행(사용자 요청, 승인 받아 페이지 읽기 가능): Fox Business에서 12/4 종가 확인해 MKC·PEP·MZTI·BRO 재계산. 전체 스캔: Simply Safe Dividends Kings·Aristocrats 목록 다시 읽음(여전히 11/25 종가 기준, 11/26 게시). 1.3배 이상은 기존 기록 종목(MKC·MZTI·BF.B·ALB·UVV·FUL·HRL·ROP·BRO·CLX·PEP·SCL)뿐, 새 진입 없음. 제외 종목 배수는 11/25 값 유지. 상태 변화·배수 0.2 이상 변동 없음 → 알림 없음. 12/8 실행(화요일): 웹 페이지 읽기가 권한 승인 대기 시간 초과로 막힘(Fox Business MKC·PEP·MZTI·BRO). 12/7 종가 미확인 → 수익률·배수는 12/4 값 유지(미확인). 웹 검색 결과 제목 기준으로 12/4 이후 통과·관찰 종목의 새 실적·가이던스·배당 변경 발표 확인 안 됨. 상태 변화 없음. 12/8 보완(사용자 요청): 원인은 두 가지. ① 예약 실행이라 승인할 사람이 없음 ② 더 직접적으로, 상태 파일에 적힌 주소를 바로 읽으면 PROVENANCE_REQUIRED(이번 대화의 검색 결과나 사용자가 준 주소가 아님)로 승인 요청이 떠서 막힘. 검색으로 주소를 먼저 받은 뒤 읽으니 승인 없이 읽힘. 다만 사본이 오래돼 12/7 날짜 종가는 MZTI(Yahoo 히스토리 116.65)만 확인 → 수익률 3.6%, 배수 1.74. MKC·PEP·BRO는 12/4 값 유지(미확인). 셸에서 시세 API(Yahoo·stooq) 직접 접근은 허용 목록에 막힘. 상태 변화·배수 0.2 이상 변동 없음. 12/9 실행(수요일): 12/8 종가는 MKC만 Yahoo(sg) 히스토리 '8 Dec 2026' 행 48.74로 확인 → 수익률 4.19%, 배수 1.84. PEP(stockanalysis·fool 12/4 사본, Fool 기사 12/8 오전 9:45 장중가만 있음), MZTI(greeksoup 12/7 종가 116.65 재확인), BRO(financialcontent·stocknear 오래된 사본)는 12/8 종가 미확인 → 이전 값 유지. 12/4 이후 통과·관찰 종목의 새 실적·가이던스·배당 변경 발표 확인 안 됨(PEP는 12/7 RBC 보유 의견·목표가 150달러 유지 기사만, 회사 발표 아님). 상태 변화·배수 0.2 이상 변동 없음 → 알림 없음. 12/10 실행(목요일): 12/9 종가는 MZTI만 stockalarm 히스토리에서 114.52 확인 → 수익률 3.67%, 배수 1.77. BRO는 Quiver에서 12/7 종가 75.65 확인(12/8·12/9 미확인) → 0.95%, 1.44. MKC(12/8 값)·PEP(12/4 값)는 12/9 종가 미확인으로 유지. PEP 12/9 언론 보도: 미국 리더십 교체·공급망 통합 중단(가이던스·배당 언급 없음). 상태 변화·배수 0.2 이상 변동 없음 → 알림 없음. 12/10 추가 검수(사용자 요청 '리스트 더 많이 검수'): SSD Kings(11/26 게시)·Aristocrats(11/25 종가 기준) 목록 30년 이상 종목 전체 배수 재계산. 1.3 이상은 기존 기록 종목뿐(새 진입 없음). 배수 1.2~1.3 근접 종목(KMB·MSEX·GPC·ABT·CWT·AOS)과 기준선 제외 종목(CLX·BF.B·HRL·FUL·BDX)의 10년 매출·가이던스를 숫자로 확인. GPC는 매출·가이던스 충족, 배수만 1.22로 미달 → 4개 중 3개라 규칙상 '관찰'로 등록(조정 EPS 상단 하향 주의). ABT는 매출 가이던스 하향으로 제외. RLI(1.20)는 미검수. 12/11 실행(금요일): 12/10 종가는 MZTI만 stockalarm에서 112.83 확인(배수 1.80). PEP는 Yahoo(au) 12/7 종가 137.65로 갱신(1.39), GPC는 Quiver 12/4 종가 125.25로 갱신(1.20, 관찰 유지). MKC(12/8)·BRO(12/7)는 이전 값 유지(미확인). 배수 1.2 이상 제외 종목은 날짜 맞는 종가 미확인으로 값 유지. 12/7 PEP 실적 일정 발표(2027-02-10) 외 통과·관찰 종목의 새 실적·가이던스·배당 변경 확인 안 됨. 상태 변화·배수 0.2 이상 변동 없음 → 알림 없음.",
   "lastAlert": {
     "date": "2026-11-30",
     "ratios": {
@@ -31,7 +31,7 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "통과",
-      "check": "2026-12-07(재실행): 12/4 종가로 재계산 → 수익률 4.15%, 배수 1.82. 새 실적·가이던스·배당 변경 발표 확인 안 됨. / 2026-12-08: 페이지 읽기 막힘, 12/7 종가 미확인 → 12/4 값 유지. 검색상 새 발표 확인 안 됨. / 2026-12-08(보완): 페이지는 읽혔으나 12/7 날짜 종가 없음(Fox·financialcontent·Google·fool·Yahoo·investing·stockanalysis 모두 12/4 이전 사본 또는 날짜 없는 값) → 12/4 값 유지(미확인). / 2026-12-09: 12/8 종가 48.74로 재계산 → 수익률 4.19%, 배수 1.84. 새 발표 확인 안 됨. / 2026-12-10: 12/9 종가 미확인(sg Yahoo 사본은 12/8까지, financialcontent·investing·au Yahoo 오래된 사본) → 12/8 값 유지. 새 발표 확인 안 됨.",
+      "check": "2026-12-07(재실행): 12/4 종가로 재계산 → 수익률 4.15%, 배수 1.82. 새 실적·가이던스·배당 변경 발표 확인 안 됨. / 2026-12-08: 페이지 읽기 막힘, 12/7 종가 미확인 → 12/4 값 유지. 검색상 새 발표 확인 안 됨. / 2026-12-08(보완): 페이지는 읽혔으나 12/7 날짜 종가 없음(Fox·financialcontent·Google·fool·Yahoo·investing·stockanalysis 모두 12/4 이전 사본 또는 날짜 없는 값) → 12/4 값 유지(미확인). / 2026-12-09: 12/8 종가 48.74로 재계산 → 수익률 4.19%, 배수 1.84. 새 발표 확인 안 됨. / 2026-12-10: 12/9 종가 미확인(sg Yahoo 사본은 12/8까지, financialcontent·investing·au Yahoo 오래된 사본) → 12/8 값 유지. 새 발표 확인 안 됨. / 2026-12-11: 12/10 종가 미확인(Quiver 사본 12/8까지, financialcontent 9월·stockalarm 2월·Yahoo au/uk 날짜 없는/10월 사본) → 12/8 값 유지(미확인). 새 발표 확인 안 됨.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 2.25%, 기준선)",
         "https://finviz.com/news/424367/mccormick-announces-increase-in-quarterly-dividend",
@@ -55,10 +55,10 @@
     "PEP": {
       "name": "펩시코",
       "streak": 54,
-      "yield": 4.28,
+      "yield": 4.3,
       "avgYield": 3.1,
-      "ratio": 1.38,
-      "priceDate": "2026-12-04 (138.17, Fox Business 'Closed Market' Last Updated Dec 4 4:00 PM 표시값; 연 배당 5.92)",
+      "ratio": 1.39,
+      "priceDate": "2026-12-07 (137.65, Yahoo Finance(au) 'At close: 7 December at 4:00:00 pm GMT-5'; 연 배당 5.92) — 12/8~12/10 종가 미확인",
       "revenueDownYears10": 1,
       "revenueCagr5": null,
       "revenueAsOf": "기준선 (감소 2016)",
@@ -79,7 +79,7 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "통과(주의)",
-      "check": "2026-12-07(재실행): 12/4 종가로 재계산 → 수익률 4.28%, 배수 1.38. 새 실적·가이던스·배당 변경 발표 확인 안 됨. / 2026-12-08: 페이지 읽기 막힘, 12/7 종가 미확인 → 12/4 값 유지. 검색상 새 발표 확인 안 됨. / 2026-12-08(보완): 페이지는 읽혔으나 12/7 날짜 종가 없음(Fox·financialcontent·Google·fool·Yahoo·investing·stockanalysis 모두 12/4 이전 사본 또는 날짜 없는 값) → 12/4 값 유지(미확인). / 2026-12-09: 12/8 종가 미확인(stockanalysis·fool은 12/4 사본, Fool 12/8 기사는 장중가) → 12/4 값 유지. 새 발표 확인 안 됨(12/7 RBC 보유·목표가 150 유지 기사뿐). / 2026-12-10: 12/9 종가 미확인(stockanalysis 12/4, tipranks 12/3 사본, Yahoo 접근 실패) → 12/4 값 유지. 12/9 언론 보도(CNBC가 본 내부 서한, RTTNews 12/9 2:55PM ET): 미국 식품·음료 사업 리더십 교체, 식품·음료 배송·머천다이징 통합(One North America) 중단. 회사 보도자료·8-K 아님, 매출·EPS 가이던스·배당 변경 언급 없음 → 조건 변화 없음.",
+      "check": "2026-12-07(재실행): 12/4 종가로 재계산 → 수익률 4.28%, 배수 1.38. 새 실적·가이던스·배당 변경 발표 확인 안 됨. / 2026-12-08: 페이지 읽기 막힘, 12/7 종가 미확인 → 12/4 값 유지. 검색상 새 발표 확인 안 됨. / 2026-12-08(보완): 페이지는 읽혔으나 12/7 날짜 종가 없음(Fox·financialcontent·Google·fool·Yahoo·investing·stockanalysis 모두 12/4 이전 사본 또는 날짜 없는 값) → 12/4 값 유지(미확인). / 2026-12-09: 12/8 종가 미확인(stockanalysis·fool은 12/4 사본, Fool 12/8 기사는 장중가) → 12/4 값 유지. 새 발표 확인 안 됨(12/7 RBC 보유·목표가 150 유지 기사뿐). / 2026-12-10: 12/9 종가 미확인(stockanalysis 12/4, tipranks 12/3 사본, Yahoo 접근 실패) → 12/4 값 유지. 12/9 언론 보도(CNBC가 본 내부 서한, RTTNews 12/9 2:55PM ET): 미국 식품·음료 사업 리더십 교체, 식품·음료 배송·머천다이징 통합(One North America) 중단. 회사 보도자료·8-K 아님, 매출·EPS 가이던스·배당 변경 언급 없음 → 조건 변화 없음. / 2026-12-11: 12/10 종가 미확인, 날짜 맞는 최신값인 12/7 종가 137.65로 재계산 → 수익률 4.3%, 배수 1.39. 12/7 회사 발표는 4분기·연간 실적 발표 일정(2027-02-10)뿐, 가이던스·배당 변경 없음.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 3.08%, 기준선)",
         "https://markets.financialcontent.com/wss/quote?Symbol=NQ%3APEP",
@@ -90,16 +90,19 @@
         "https://www.fool.com/quote/nasdaq/pep/ (Last close 2026-11-30 142.19)",
         "https://www.fool.com/investing/2026/12/08/pepsico-is-down-30-from-its-high-but-it-has-raised-its-dividend-54-straight-years-heres-why-id-buy-in-december/ (12/8, 새 발표 없음)",
         "https://www.ad-hoc-news.de/boerse/news/corporate-news/pepsico-stock-rbc-capital-keeps-hold-rating-usd-150-target/70657832 (12/8, RBC 의견 유지)",
-        "https://www.rttnews.com/3721897/pepsico-shakes-up-u-s-leadership-scraps-supply-chain-integration-plans.aspx (12/9, 리더십 교체·통합 중단, 가이던스 언급 없음)"
-      ]
+        "https://www.rttnews.com/3721897/pepsico-shakes-up-u-s-leadership-scraps-supply-chain-integration-plans.aspx (12/9, 리더십 교체·통합 중단, 가이던스 언급 없음)",
+        "https://au.finance.yahoo.com/quote/PEP (At close 7 Dec 137.65)",
+        "https://finviz.com/news/430582/pepsico-announces-timing-and-availability-of-fourth-quarter-and-full-year-2026-financial-results (12/7, 실적 발표일 2027-02-10, 가이던스 언급 없음)"
+      ],
+      "nextEarnings": "2027-02-10"
     },
     "MZTI": {
       "name": "마르체티",
       "streak": 64,
-      "yield": 3.67,
+      "yield": 3.72,
       "avgYield": 2.07,
-      "ratio": 1.77,
-      "priceDate": "2026-12-09 (114.52, stockalarm 히스토리 'Wed 2026-12-09' 행 종가, 헤더 'Dec 9, 4:00 PM ET'; 연 배당 4.2)",
+      "ratio": 1.8,
+      "priceDate": "2026-12-10 (112.83, stockalarm 히스토리 'Thu 2026-12-10' 행 종가, 'Latest close Dec 10, 2026'; 연 배당 4.2)",
       "revenueDownYears10": 0,
       "revenueCagr5": null,
       "revenueAsOf": "기준선",
@@ -119,7 +122,7 @@
       },
       "lastEarnings": "기준선 미기재",
       "status": "관찰",
-      "check": "2026-12-07(재실행): 12/4 종가로 재계산 → 수익률 3.56%, 배수 1.72. 새 실적·가이던스·배당 변경 발표 확인 안 됨. / 2026-12-08: 페이지 읽기 막힘, 12/7 종가 미확인 → 12/4 값 유지. 검색상 새 발표 확인 안 됨. / 2026-12-08(보완): Yahoo 히스토리 12/7 종가 116.65로 재계산 → 수익률 3.6%, 배수 1.74. / 2026-12-09: 12/8 종가 미확인, greeksoup에서 12/7 종가 116.65 재확인 → 값 유지. 새 발표 확인 안 됨. / 2026-12-10: 12/9 종가 114.52로 재계산 → 수익률 3.67%, 배수 1.77. 새 발표 확인 안 됨.",
+      "check": "2026-12-07(재실행): 12/4 종가로 재계산 → 수익률 3.56%, 배수 1.72. 새 실적·가이던스·배당 변경 발표 확인 안 됨. / 2026-12-08: 페이지 읽기 막힘, 12/7 종가 미확인 → 12/4 값 유지. 검색상 새 발표 확인 안 됨. / 2026-12-08(보완): Yahoo 히스토리 12/7 종가 116.65로 재계산 → 수익률 3.6%, 배수 1.74. / 2026-12-09: 12/8 종가 미확인, greeksoup에서 12/7 종가 116.65 재확인 → 값 유지. 새 발표 확인 안 됨. / 2026-12-10: 12/9 종가 114.52로 재계산 → 수익률 3.67%, 배수 1.77. 새 발표 확인 안 됨. / 2026-12-11: 12/10 종가 112.83으로 재계산 → 수익률 3.72%, 배수 1.8. 새 발표 확인 안 됨.",
       "sources": [
         "Simply Safe Dividends (2026-11-03 5년 평균 2.06%, 기준선)",
         "https://massive.com/quote/mzti.md",
@@ -244,7 +247,7 @@
       },
       "lastEarnings": "2026-10-26 3분기",
       "status": "관찰",
-      "check": "2026-12-07(재실행): 12/4 종가로 재계산 → 수익률 0.96%, 배수 1.45. 새 실적·가이던스·배당 변경 발표 확인 안 됨. / 2026-12-08: 페이지 읽기 막힘, 12/7 종가 미확인 → 12/4 값 유지. 검색상 새 발표 확인 안 됨. / 2026-12-08(보완): 페이지는 읽혔으나 12/7 날짜 종가 없음(Fox·financialcontent·Google·fool·Yahoo·investing·stockanalysis 모두 12/4 이전 사본 또는 날짜 없는 값) → 12/4 값 유지(미확인). / 2026-12-09: 12/8 종가 미확인(financialcontent·stocknear 오래된 사본) → 12/4 값 유지. 새 발표 확인 안 됨. / 2026-12-10: 12/9 종가 미확인(Yahoo·financialcontent·stocknear·tipranks·investing 오래된 사본). Quiver에서 12/7 종가 75.65 확인 → 수익률 0.95%, 배수 1.44. 새 발표 확인 안 됨.",
+      "check": "2026-12-07(재실행): 12/4 종가로 재계산 → 수익률 0.96%, 배수 1.45. 새 실적·가이던스·배당 변경 발표 확인 안 됨. / 2026-12-08: 페이지 읽기 막힘, 12/7 종가 미확인 → 12/4 값 유지. 검색상 새 발표 확인 안 됨. / 2026-12-08(보완): 페이지는 읽혔으나 12/7 날짜 종가 없음(Fox·financialcontent·Google·fool·Yahoo·investing·stockanalysis 모두 12/4 이전 사본 또는 날짜 없는 값) → 12/4 값 유지(미확인). / 2026-12-09: 12/8 종가 미확인(financialcontent·stocknear 오래된 사본) → 12/4 값 유지. 새 발표 확인 안 됨. / 2026-12-10: 12/9 종가 미확인(Yahoo·financialcontent·stocknear·tipranks·investing 오래된 사본). Quiver에서 12/7 종가 75.65 확인 → 수익률 0.95%, 배수 1.44. 새 발표 확인 안 됨. / 2026-12-11: 12/10 종가 미확인(Quiver 12/7까지, financialcontent 2월 사본) → 12/7 값 유지(미확인). 새 발표 확인 안 됨.",
       "sources": [
         "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed",
         "https://stockanalysis.com/stocks/bro/revenue/",
@@ -358,10 +361,10 @@
     "GPC": {
       "name": "제뉴인파츠",
       "streak": 69,
-      "yield": 3.43,
+      "yield": 3.39,
       "avgYield": 2.82,
-      "ratio": 1.22,
-      "priceDate": "2026-11-25 종가 (SSD 목록 값) — 현재 종가 미확인",
+      "ratio": 1.2,
+      "priceDate": "2026-12-04 (125.25, Quiver 히스토리 'Dec 4, 2026' 행 종가; 같은 행 배당 1.062×4) — 12/10 종가 미확인",
       "revenueDownYears10": 1,
       "revenueCagr5": 8.0,
       "revenueAsOf": "FY2025, stockanalysis (감소 2020 한 번; 2020 16.54B→2025 24.30B)",
@@ -375,11 +378,12 @@
       "lastEarnings": "2026-10-20",
       "status": "관찰",
       "reason": "배수만 미달(1.22, 1.3 기준). 매출·가이던스 충족, 조정 EPS 상단 하향(주의)",
-      "check": "2026-12-10(추가 검수, 사용자 요청): 배수 1.2 이상 근접 종목 매출·가이던스 확인",
+      "check": "2026-12-10(추가 검수, 사용자 요청): 배수 1.2 이상 근접 종목 매출·가이던스 확인 / 2026-12-11: 12/4 종가 125.25로 재계산 → 수익률 3.39%, 배수 1.2 (1.3 미달 유지, 관찰 유지).",
       "sources": [
         "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed",
         "https://stockanalysis.com/stocks/gpc/revenue/",
-        "https://www.sec.gov/Archives/edgar/data/0000040987/000004098726000037/gpc-earnq32026.htm"
+        "https://www.sec.gov/Archives/edgar/data/0000040987/000004098726000037/gpc-earnq32026.htm",
+        "https://www.quiverquant.com/stock/GPC/historical-prices/ (Dec 4, 2026 종가 125.25)"
       ]
     },
     "ABT": {
