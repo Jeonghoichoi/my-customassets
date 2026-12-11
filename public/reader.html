@@ -2241,6 +2241,31 @@
     </style>
   </head>
   <body>
+    <script>
+      // 흰 화면 방지: 화면을 그리다 오류가 나면 빈 화면 대신 오류 내용과 '새로 고침' 버튼을 보여줘요
+      (function () {
+        var shown = false;
+        function fail(msg) {
+          if (shown) return;
+          setTimeout(function () {
+            if (shown || (document.body && document.body.innerText.replace(/\s/g, "").length > 40)) return;
+            shown = true;
+            var d = document.createElement("div");
+            d.style.cssText = "position:fixed;inset:0;background:#f2f4f6;padding:24px;font-family:-apple-system,sans-serif;z-index:99999";
+            d.innerHTML = '<div style="background:#fff;border-radius:20px;padding:20px;max-width:520px;margin:40px auto"><b style="font-size:18px">화면을 그리다 문제가 생겼어요</b><p style="color:#6b7684;font-size:14px;line-height:1.6">아래 오류 내용을 캡처해서 보내 주시면 바로 고칠게요.</p><pre style="white-space:pre-wrap;font-size:12px;background:#f2f4f6;border-radius:12px;padding:12px;color:#e42939"></pre><button style="width:100%;height:48px;border:0;border-radius:12px;background:#3182f6;color:#fff;font-size:16px;font-weight:700">저장된 화면 지우고 새로 고침</button></div>';
+            d.querySelector("pre").textContent = String(msg).slice(0, 600) + "\n" + location.pathname + location.hash + " · " + navigator.userAgent.slice(0, 80);
+            d.querySelector("button").onclick = function () {
+              Promise.resolve(window.caches ? caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }) : 0)
+                .then(function () { return navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }) : 0; })
+                .finally(function () { location.reload(); });
+            };
+            document.body.appendChild(d);
+          }, 1500);
+        }
+        window.addEventListener("error", function (e) { fail((e.error && e.error.stack) || e.message); });
+        window.addEventListener("unhandledrejection", function (e) { fail((e.reason && (e.reason.stack || e.reason.message)) || e.reason); });
+      })();
+    </script>
     <header class="top">
       <div class="brand">
         <h1 class="logo"><a href="/" class="home-link" aria-label="홈으로 가기"><span class="home-back" aria-hidden="true">‹</span><svg width="26" height="26" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="logo-g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C97FF"/><stop offset="1" stop-color="#2272EB"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#logo-g)"/><g transform="translate(32 33) scale(0.84) translate(-32 -33)"><g>
