@@ -1,7 +1,48 @@
 {
- "date": "2026-12-11",
- "at": "2026-12-10T22:45:07.171Z",
- "items": [],
+ "date": "2026-12-12",
+ "at": "2026-12-11T22:35:47.365Z",
+ "items": [
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18091630520320321",
+   "user": "ohit_economy",
+   "text": "배당 들어온 돈도 다음 매수 전까지 단기채에 두는구나",
+   "url": "https://www.threads.com/@ohit_economy/post/DgyWBWKEtlb",
+   "at": "2026-12-10T23:33:45+0000",
+   "on": "2026-12-11-am"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18121262978035721",
+   "user": "kollectips",
+   "text": "싼 것만 고르면 함정도 같이 오더라고요.",
+   "url": "https://www.threads.com/@kollectips/post/DgzETfSlert",
+   "at": "2026-12-11T06:18:11+0000",
+   "on": "2026-12-11-pm"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18137205035495070",
+   "user": "seoul.walks",
+   "text": "결혼 20년차...투자는 25년차...도파민에 절여 졌는지 단타가 일상 중 하나가 되었습니다;;;;",
+   "url": "https://www.threads.com/@seoul.walks/post/Dgz_bx7kcAY",
+   "at": "2026-12-11T14:54:52+0000",
+   "on": "2026-12-11-eve"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18587766910078062",
+   "user": "2030terminator",
+   "text": "맞팔해요",
+   "url": "https://www.threads.com/@2030terminator/post/DgzrNdXk7Sx",
+   "at": "2026-12-11T11:58:09+0000",
+   "on": "2026-12-11-eve"
+  }
+ ],
  "errors": [
   "쓰레드 검색(배당주): 쓰레드 게시 권한이 없어요. 앱 권한(콘텐츠 게시)을 확인해 주세요. (Application does not have permission for this action)"
  ],
