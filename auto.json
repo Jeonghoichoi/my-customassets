@@ -242,6 +242,13 @@
    "mediaId": "18082813472737783",
    "url": "https://www.instagram.com/reel/Dgd56wZTwX0/",
    "postedAt": "2026-12-03T01:03:49+0000"
+  },
+  "is1213": {
+   "status": "pending",
+   "container": "18019846505766522",
+   "slot": "12:00",
+   "publishAt": "2026-12-13T12:00:00+09:00",
+   "at": "2026-12-12T23:23:12.286Z"
   }
  },
  "cross": {
