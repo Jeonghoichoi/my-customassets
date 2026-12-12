@@ -5,7 +5,11 @@
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
 const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-const O = "#F5A33C", R = "#FF6B57", W = "#f4f4f4", G = "#8a8a8a", G2 = "#555";
+// 톤: 기본 "toss"(2026-12-12 디자인 가이드 — 짙은 남흑 바탕·카드·파랑 강조). 지난 키노트 톤은 LF_THEME=keynote
+const TOSS = (process.env.LF_THEME || "toss") === "toss";
+const O = TOSS ? "#4C9AFF" : "#F5A33C", R = TOSS ? "#FF6B6B" : "#FF6B57", W = TOSS ? "#E8EAED" : "#f4f4f4", G = TOSS ? "#9EA6B1" : "#8a8a8a", G2 = "#555";
+const RING = TOSS ? O : R; // 앱 화면 동그라미
+const theme = (h) => !TOSS ? h : h.replace(/#000\b|#000000/g, "#101013").replace(/#(141414|0f0f0f|1c1c1c|1a1a1a|111\b)/gi, "#1E1E24").replace(/#(1d1d1d|222|1f1f1f)\b/gi, "#2C2C35").replace(/box-shadow:[^;"}]+;?/g, "");
 const CSS = `*{margin:0;padding:0;box-sizing:border-box}body{background:#000;font-family:'Noto Sans CJK KR',sans-serif;color:${W};word-break:keep-all}
 .c{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
 .hd{position:absolute;left:46px;top:40px;font-size:24px;color:#bbb;font-weight:700}.hd b{color:${O};margin-right:12px}
@@ -32,11 +36,19 @@ const V = {
   big: (d) => `<div class="big">${d.t}${d.s ? `<span class="s">${d.s}</span>` : ""}</div>`,
   table: (d) => `<div class="tbl">${d.h ? `<div class="h">${d.h}</div>` : ""}${d.rows.map((r, i) => `<div class="tr ${d.on == null || [].concat(d.on).includes(i) ? "on" : ""}"><span>${r[0]}${r[2] ? `<small>${r[2]}</small>` : ""}</span><span style="color:${r[3] === "r" ? R : O}">${r[1]}</span></div>`).join("")}</div>`,
   checks: (d) => `<div>${d.items.map((it, i) => `<div class="ck ${i < d.upto ? "on" : ""} ${i < d.ok ? "ok" : ""}"><div class="b">${i < d.ok ? "✓" : ""}</div><div>${it.t}${it.s ? `<small>${it.s}</small>` : ""}</div></div>`).join("")}</div>`,
-  memo: (d) => `<div class="memo"><div class="m">${d.m || "배당셰프 노아의 메모"}</div><div class="t">${d.t}</div></div>`,
+  memo: (d) => `<div class="memo"><div class="m">${d.m || "배당셰프의 메모"}</div><div class="t">${d.t}</div></div>`,
   quote: (d) => `<div class="quote"><div class="q">${d.q}</div>${d.w ? `<div class="w">${d.w}</div>` : ""}</div>`,
   lanes: (d) => `<div class="lanes">${d.lanes.map((l) => `<div class="lane"><h4>${l.h}</h4><p>${l.p}</p></div>`).join("")}</div>`,
   calc: (d) => `<div class="calc">${d.rows.map((r) => `<div class="row ${r[2] ? "hl" : ""}"><span>${r[0]}</span><span>${r[1]}</span></div>`).join("")}</div>`,
   bars: (d) => `<div class="bars">${d.rows.map((r) => `<div class="bar"><div class="nm">${r[0]}</div><div class="tr2"><div class="fl" style="width:${r[1]}%;background:${r[3] ? O : "#555"}"></div></div><div class="vv" style="color:${r[3] ? O : W}">${r[2]}</div></div>`).join("")}</div>`,
+  // 앱 화면: 제가 만든 배당분석앱 캡처(png)를 휴대폰 틀에 넣고 빨간 동그라미로 짚기 + 오른쪽 설명
+  // {type:"app", img, y0, y1, cx, cy, r, k, t, s}  (cx·cy·r 은 잘라낸 그림 기준 0~1)
+  app: (d) => {
+    const buf = fs.readFileSync(d.img), W = buf.readUInt32BE(16), H = buf.readUInt32BE(20);
+    const y0 = d.y0 || 0, y1 = Math.min(d.y1 || H, H), ph = 590, pw = Math.round((ph * W) / (y1 - y0));
+    const circ = d.cx != null ? `<div style="position:absolute;left:${d.cx * pw - d.r * pw}px;top:${d.cy * ph - d.r * pw * 0.62}px;width:${2 * d.r * pw}px;height:${2 * d.r * pw * 0.62}px;border:7px solid ${RING};border-radius:50%;transform:rotate(-5deg)"></div>` : "";
+    return `<div style="display:flex;align-items:center;gap:90px"><div style="padding:14px;background:#1c1c1c;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.7)"><div style="position:relative;width:${pw}px;height:${ph}px;overflow:hidden;border-radius:30px;background:#fff"><img src="data:image/png;base64,${buf.toString("base64")}" style="position:absolute;left:0;top:${(-y0 * pw) / W}px;width:${pw}px">${circ}</div></div>${d.t ? `<div style="max-width:760px">${d.k ? `<div style="font-size:30px;color:${O};font-weight:800;margin-bottom:18px">${d.k}</div>` : ""}<div style="font-size:72px;font-weight:900;line-height:1.25;letter-spacing:-2px">${d.t}</div>${d.s ? `<div style="font-size:34px;color:#aaa;font-weight:700;margin-top:22px;line-height:1.5">${d.s}</div>` : ""}</div>` : ""}</div>`;
+  },
   title: (d) => `<div class="title"><div class="k">${d.k || ""}</div><div class="t">${d.t}</div>${d.s ? `<div class="s">${d.s}</div>` : ""}</div>`,
 };
 // 긴 문장은 문장 단위로 나눠 자막 2줄 안쪽으로
@@ -62,7 +74,7 @@ const chunks = (t) => { const p = t.match(/(?:\d\.\d|[^.?!])+[.?!]?\s*/g) || [t]
       });
     }
     const fl = [];
-    for (const it of list) { const f = path.join(work, `f${String(k++).padStart(4, "0")}.png`); await pg.setContent(`<html><head><style>${CSS}</style></head><body>${it.html}</body></html>`); await pg.screenshot({ path: f }); fl.push(`file '${f}'\nduration ${Math.max(it.d, 0.3).toFixed(3)}`); }
+    for (const it of list) { const f = path.join(work, `f${String(k++).padStart(4, "0")}.png`); await pg.setContent(theme(`<html><head><style>${CSS}</style></head><body>${it.html}</body></html>`)); await pg.screenshot({ path: f }); fl.push(`file '${f}'\nduration ${Math.max(it.d, 0.3).toFixed(3)}`); }
     fs.writeFileSync(path.join(work, `s${si}.txt`), fl.join("\n") + `\nfile '${path.join(work, `f${String(k - 1).padStart(4, "0")}.png`)}'\n`);
     const seg = path.join(work, `seg${si}.mp4`);
     execFileSync("ffmpeg", ["-loglevel", "error", "-y", "-f", "concat", "-safe", "0", "-i", path.join(work, `s${si}.txt`), "-i", wav, "-filter_complex", "[1:a]aresample=48000,apad[a]", "-map", "0:v", "-map", "[a]", "-vf", "fps=30,format=yuv420p", "-c:v", "libx264", "-crf", "20", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-t", String(dur + 0.6), seg]);
