@@ -155,6 +155,18 @@ const SCENES = {
     <path d="M206 44 l24 2 l-6 24" fill="none" stroke="#E5484D" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
     <text x="125" y="280" font-size="40" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">주가도 ↑</text></g>
     ${bubble(300, 40, 170, "어라?")}`,
+  // 국제유가 급락: 왼쪽 위 기름통(드럼) + 파란 아래 화살표 '유가 ↓', 오른쪽 위 주유기, 놀란 표정 (이슈 쇼츠 is1213)
+  oil: () => `${desk}${person({ e: "wide", m: "o", arm: "desk" })}
+    <g transform="translate(40,110)"><rect x="0" y="20" width="140" height="200" rx="14" fill="#3D3A36" stroke="${INK}" stroke-width="4"/>
+    <ellipse cx="70" cy="22" rx="70" ry="16" fill="#5A5650" stroke="${INK}" stroke-width="4"/><path d="M0 85 h140 M0 155 h140" stroke="#6E6A63" stroke-width="8"/>
+    <path d="M70 96 q-18 28 0 42 q18 -14 0 -42z" fill="#F5B400"/>
+    <g transform="translate(160,20)"><path d="M30 0 h46 v110 h36 l-59 76 l-59 -76 h36 z" fill="#3182F6" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>
+    <text x="130" y="275" font-size="42" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">유가 ↓</text></g>
+    <g transform="translate(580,110)"><rect x="0" y="0" width="130" height="250" rx="16" fill="#E5484D" stroke="${INK}" stroke-width="4"/>
+    <rect x="18" y="22" width="94" height="64" rx="8" fill="#fff" stroke="${INK}" stroke-width="3"/>
+    <text x="65" y="66" font-size="30" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">↓↓</text>
+    <path d="M130 120 q40 0 40 50 v60" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="156" y="226" width="30" height="44" rx="6" fill="${INK}"/>
+    <text x="65" y="150" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" font-family="Noto Sans CJK KR">주유</text></g>`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
