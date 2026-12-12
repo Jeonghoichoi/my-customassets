@@ -228,11 +228,14 @@
    "postedAt": "2026-12-02T00:34:31+0000"
   },
   "is1212": {
-   "status": "pending",
+   "status": "posted",
    "container": "18019605473766522",
    "slot": "12:00",
    "publishAt": "2026-12-12T12:00:00+09:00",
-   "at": "2026-12-11T23:23:13.754Z"
+   "at": "2026-12-11T23:23:13.754Z",
+   "url": "https://www.instagram.com/reel/Dg05nl6h7ON/",
+   "mediaId": "18129622642910263",
+   "postedAt": "2026-12-12T03:14:54.504Z"
   }
  },
  "cross": {
