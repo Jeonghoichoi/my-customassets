@@ -167,6 +167,21 @@ const SCENES = {
     <text x="65" y="66" font-size="30" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">↓↓</text>
     <path d="M130 120 q40 0 40 50 v60" stroke="${INK}" stroke-width="8" fill="none" stroke-linecap="round"/><rect x="156" y="226" width="30" height="44" rx="6" fill="${INK}"/>
     <text x="65" y="150" font-size="30" font-weight="900" text-anchor="middle" fill="#fff" font-family="Noto Sans CJK KR">주유</text></g>`,
+  // 정부 셧다운 피함: 왼쪽 위 기둥 있는 관청 건물 + 문에 걸린 'OPEN' 팻말, 오른쪽 위 달력 '3월 19일까지', 안도하며 땀 닦는 표정 (이슈 쇼츠 is1214)
+  shutdown: () => `${desk}${person({ e: "happy", m: "smile", arm: "desk", sweat: true })}
+    <g transform="translate(30,100)"><path d="M10 90 l130 -70 l130 70 z" fill="#E9E2D3" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="20" y="90" width="240" height="18" fill="#D8CFBC" stroke="${INK}" stroke-width="4"/>
+    ${[0, 1, 2, 3].map(i => `<rect x="${36 + i * 60}" y="110" width="26" height="130" fill="#F4EFE4" stroke="${INK}" stroke-width="3"/>`).join("")}
+    <rect x="0" y="240" width="280" height="22" fill="#D8CFBC" stroke="${INK}" stroke-width="4"/>
+    <g transform="rotate(-5 140 175)"><path d="M100 128 l40 -22 l40 22" fill="none" stroke="${INK}" stroke-width="3"/><rect x="76" y="128" width="128" height="56" rx="8" fill="#2FA36B" stroke="${INK}" stroke-width="4"/>
+    <text x="140" y="168" font-size="34" font-weight="900" text-anchor="middle" fill="#fff" font-family="Noto Sans CJK KR">OPEN</text></g></g>
+    <g transform="translate(540,100)"><rect width="220" height="240" rx="14" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <rect width="220" height="62" rx="14" fill="#E5484D"/><rect y="40" width="220" height="22" fill="#E5484D"/>
+    <circle cx="55" cy="8" r="9" fill="${INK}"/><circle cx="165" cy="8" r="9" fill="${INK}"/>
+    <text x="110" y="46" font-size="32" font-weight="900" text-anchor="middle" fill="#fff" font-family="Noto Sans CJK KR">3월</text>
+    <text x="110" y="168" font-size="92" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">19</text>
+    <text x="110" y="220" font-size="30" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">까지</text></g>
+    ${bubble(300, 30, 180, "휴...")}`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
