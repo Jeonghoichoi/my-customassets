@@ -278,6 +278,11 @@
    "mediaId": "18116735545885728",
    "url": "https://www.instagram.com/reel/Dg59TV_yca9/",
    "postedAt": "2026-12-13T22:32:08+0000"
+  },
+  "59-2": {
+   "status": "error",
+   "error": "인스타 오류예요 (An unknown error has occurred.).",
+   "at": "2026-12-14T05:50:04.608Z"
   }
  },
  "cross": {
