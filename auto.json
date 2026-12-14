@@ -283,6 +283,12 @@
    "status": "error",
    "error": "인스타 오류예요 (An unknown error has occurred.).",
    "at": "2026-12-14T05:50:04.608Z"
+  },
+  "is1215": {
+   "status": "posted",
+   "mediaId": "17961420321293834",
+   "url": "https://www.instagram.com/reel/Dg8kofZhk2f/",
+   "postedAt": "2026-12-14T22:54:17+0000"
   }
  },
  "cross": {
