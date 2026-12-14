@@ -182,6 +182,15 @@ const SCENES = {
     <text x="110" y="168" font-size="92" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">19</text>
     <text x="110" y="220" font-size="30" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">까지</text></g>
     ${bubble(300, 30, 180, "휴...")}`,
+  // 일본 금리 인상 예상 + 엔화 약세: 왼쪽 위 '¥' 동전 + 파란 아래 화살표 '엔화 ↓', 오른쪽 위 빨간 위 화살표 팻말 '금리 1.5%?', 놀라 땀 흘리는 표정 (이슈 쇼츠 is1215)
+  yen: () => `${desk}${person({ e: "wide", m: "o", arm: "desk", sweat: true })}
+    <g transform="translate(40,110)"><circle cx="80" cy="90" r="80" fill="#E8C766" stroke="${INK}" stroke-width="5"/><circle cx="80" cy="90" r="62" fill="none" stroke="#B8862B" stroke-width="4"/>
+    <text x="80" y="122" font-size="92" font-weight="900" text-anchor="middle" fill="#7A5A12" font-family="Noto Sans CJK KR">¥</text>
+    <g transform="translate(170,40)"><path d="M24 0 h40 v100 h30 l-50 66 l-50 -66 h30 z" fill="#3182F6" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>
+    <text x="130" y="250" font-size="42" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">엔화 ↓</text></g>
+    <g transform="translate(560,90)"><path d="M110 0 l90 100 h-50 v90 h-80 v-90 h-50 z" fill="#E5484D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="-10" y="210" width="240" height="74" rx="12" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <text x="110" y="260" font-size="36" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">금리 1.5%?</text></g>`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
