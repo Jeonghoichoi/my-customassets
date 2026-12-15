@@ -313,6 +313,48 @@
      "url": "https://www.thenationalnews.com/business/energy/2026/12/11/oil-prices-slid-4-after-netanyahu-departs-as-israeli-pm/"
     }
    ]
+  },
+  {
+   "id": "p13",
+   "kind": "carousel",
+   "series": "dividend-calc",
+   "title": "같은 회사 배당, 고점엔 2.4% 지금은 3.7% (배당 계산 기록)",
+   "images": [
+    "insta/p13/P13_01.jpg",
+    "insta/p13/P13_02.jpg",
+    "insta/p13/P13_03.jpg",
+    "insta/p13/P13_04.jpg",
+    "insta/p13/P13_05.jpg",
+    "insta/p13/P13_06.jpg",
+    "insta/p13/P13_07.jpg"
+   ],
+   "caption": "같은 회사 배당인데, 고점에 샀으면 2.4%, 지금 사면 3.7%예요.\n\n1. 64년 연속 배당을 올린 드레싱·소스 회사 마르체티(MZTI)로 계산해 봤어요.\n2. 11/11에 분기 배당을 1.05달러로 올렸어요. 연 4.20달러예요.\n3. 그런데 주가는 12/14 종가 112.99달러로, 52주 최고가 176.26달러보다 35.9% 낮아요.\n4. 그래서 지금 배당률은 3.72%, 5년 평균 2.07%의 1.8배예요.\n5. 1,000만 원이면(환율 1,322.3원) 지금은 66주, 연 277.20달러, 세전 약 36.7만 원이에요.\n6. 52주 최고가에 넣었다면 42주, 세전 약 23.3만 원이에요.\n7. 내 기준 4개 중 3개는 통과했지만, 매출 가이던스가 분명하지 않아서 저는 '관찰'에만 둬요.\n\n출처: 회사 발표(Business Wire, 11/11), The Motley Fool(12/14 종가·52주 범위), Simply Safe Dividends(5년 평균, 11/25 종가 기준), 뉴스1·서울파이낸스(환율, 12/14)\n계산: 세전, 소수점 주 버림, 천 원 단위 반올림\n\n요즘은 관망하며 현금을 모아요. 단기채권 약 1,000만 원을 굴리면서, 숫자가 다 맞을 때까지 기다려요.\n\n여러분은 배당주 볼 때 '지금 배당률'이랑 '평소 배당률' 중 뭘 먼저 봐요? 댓글로 알려 주세요 👇\n\n※ 사라는 얘기가 아니라 제 계산 기록이에요\n※ 투자 권유가 아니라 제 기록이에요\n\n#배당투자 #배당왕족주 #미국주식 #배당계산 #배당셰프",
+   "sources": [
+    {
+     "name": "The Marzetti Company 배당 인상 발표(Business Wire via Finviz, 2026-11-11): 분기 1.05달러, 64년 연속",
+     "url": "https://finviz.com/news/421176/the-marzetti-company-increases-regular-cash-dividend-elects-three-incumbent-directors"
+    },
+    {
+     "name": "SEC 8-K: 마르체티 2026 연례 주총·배당 발표 (2026-11-11)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000057515/000005751526000032/a2026annualmeetingvoting.htm"
+    },
+    {
+     "name": "The Motley Fool: MZTI 12/14 종가 112.99·52주 범위 97.00~176.26·시총 30.8억 달러",
+     "url": "https://www.fool.com/quote/NASDAQ/MZTI"
+    },
+    {
+     "name": "Simply Safe Dividends: 5년 평균 배당률 2.07% (2026-11-25 종가 기준, monitor/dividend-watch.json)",
+     "url": "https://www.simplysafedividends.com/world-of-dividends/posts/41-2026-dividend-kings-list-all-59-ranked-analyzed"
+    },
+    {
+     "name": "뉴스1: 달러·원 환율 1,322.3원 (2026-12-14 종가)",
+     "url": "https://www.news1.kr/finance/market-exr/6386304"
+    },
+    {
+     "name": "서울파이낸스: 원·달러 환율 1,322.3원 마감 (2026-12-14)",
+     "url": "https://www.seoulfn.com/news/articleView.html?idxno=645755"
+    }
+   ]
   }
  ]
 }
