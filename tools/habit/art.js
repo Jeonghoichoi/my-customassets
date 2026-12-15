@@ -191,6 +191,20 @@ const SCENES = {
     <g transform="translate(560,90)"><path d="M110 0 l90 100 h-50 v90 h-80 v-90 h-50 z" fill="#E5484D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
     <rect x="-10" y="210" width="240" height="74" rx="12" fill="#fff" stroke="${INK}" stroke-width="4"/>
     <text x="110" y="260" font-size="36" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">금리 1.5%?</text></g>`,
+  // 금리는 올랐는데 은행주는 급락: 왼쪽 위 기둥 있는 '은행' 건물 + 파란 아래 화살표 '은행주 ↓', 오른쪽 위 좁아지는 두 선(장단기 금리차) 그래프, 갸웃하는 표정 (이슈 쇼츠 is1216)
+  bank: () => `${desk}${person({ e: "side", m: "frown", arm: "desk", sweat: true })}
+    <g transform="translate(30,100)"><path d="M10 80 l110 -60 l110 60 z" fill="#E9E2D3" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <text x="120" y="70" font-size="30" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">은행</text>
+    <rect x="20" y="80" width="200" height="16" fill="#D8CFBC" stroke="${INK}" stroke-width="4"/>
+    ${[0, 1, 2].map(i => `<rect x="${40 + i * 66}" y="98" width="28" height="120" fill="#F4EFE4" stroke="${INK}" stroke-width="3"/>`).join("")}
+    <rect x="6" y="218" width="228" height="20" fill="#D8CFBC" stroke="${INK}" stroke-width="4"/>
+    <text x="120" y="295" font-size="46" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">은행주 ↓</text></g>
+    <g transform="translate(520,90)"><rect width="250" height="240" rx="14" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <path d="M24 60 Q130 70 226 112" fill="none" stroke="#E5484D" stroke-width="7" stroke-linecap="round"/>
+    <path d="M24 200 Q130 170 226 132" fill="none" stroke="#9AA6BC" stroke-width="7" stroke-linecap="round"/>
+    <path d="M206 116 v12 M196 120 l10 -6 l10 6 M196 126 l10 6 l10 -6" stroke="${INK}" stroke-width="3" fill="none"/>
+    <text x="125" y="290" font-size="34" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">금리차 ↓</text></g>
+    ${bubble(290, 30, 190, "왜 은행이?")}`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
@@ -227,7 +241,7 @@ function news(arg) {
     <g transform="translate(515,190) rotate(4)"><rect width="270" height="250" rx="6" fill="#FBFAF6" stroke="${INK}" stroke-width="4"/>
     <rect x="16" y="16" width="238" height="34" fill="${INK}"/><text x="135" y="42" font-size="24" font-weight="900" text-anchor="middle" fill="#fff" ${F}>경제 속보</text>
     <text x="135" y="100" font-size="${h.length > 8 ? 26 : 32}" font-weight="900" text-anchor="middle" fill="${INK}" ${F}>${e(h)}</text>
-    <text x="135" y="190" font-size="70" font-weight="900" text-anchor="middle" fill="#3182F6" ${F}>${e(n)}</text>
+    <text x="135" y="190" font-size="${n.length > 5 ? 56 : 70}" font-weight="900" text-anchor="middle" fill="#3182F6" ${F}>${e(n)}</text>
     <path d="M26 220 h218" stroke="#CFC8BB" stroke-width="5"/></g>
     ${q.length > 6 ? bubble(40, 86, q.length * 30 + 50, e(q)) : bubble(60, 150, 210, e(q))}`;
 }
