@@ -205,6 +205,16 @@ const SCENES = {
     <path d="M206 116 v12 M196 120 l10 -6 l10 6 M196 126 l10 6 l10 -6" stroke="${INK}" stroke-width="3" fill="none"/>
     <text x="125" y="290" font-size="34" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">금리차 ↓</text></g>
     ${bubble(290, 30, 190, "왜 은행이?")}`,
+  // 환율 급등(원화 약세): 왼쪽 위 금색 '$' 동전 + 빨간 위 화살표 '달러 ↑', 오른쪽 위 은색 '₩' 동전 + 파란 '원화 ↓', 놀란 표정 + '1,350원?!' 말풍선 (이슈 쇼츠 is1217)
+  won: () => `${desk}${person({ e: "wide", m: "o", arm: "desk", sweat: true })}
+    <g transform="translate(30,120)"><circle cx="80" cy="90" r="80" fill="#E8C766" stroke="${INK}" stroke-width="5"/><circle cx="80" cy="90" r="62" fill="none" stroke="#B8862B" stroke-width="4"/>
+    <text x="80" y="124" font-size="96" font-weight="900" text-anchor="middle" fill="#7A5A12" font-family="Noto Sans CJK KR">$</text>
+    <g transform="translate(166,10)"><path d="M44 0 l50 66 h-30 v100 h-40 v-100 h-30 z" fill="#E5484D" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/></g>
+    <text x="130" y="250" font-size="42" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">달러 ↑</text></g>
+    <g transform="translate(560,120)"><circle cx="80" cy="90" r="80" fill="#DCDFE5" stroke="${INK}" stroke-width="5"/><circle cx="80" cy="90" r="62" fill="none" stroke="#9AA6BC" stroke-width="4"/>
+    <text x="80" y="124" font-size="92" font-weight="900" text-anchor="middle" fill="#4A5568" font-family="Noto Sans CJK KR">₩</text>
+    <text x="80" y="250" font-size="42" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">원화 ↓</text></g>
+    ${bubble(290, 20, 220, "1,350원?!")}`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
