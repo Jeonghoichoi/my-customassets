@@ -94,7 +94,7 @@ async function uploads() {
     await yt(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&maxResults=50&playlistId=${c.contentDetails.relatedPlaylists.uploads}`)
   ).json();
   const ids = (list.items || []).map((x) => x.contentDetails.videoId).join(",");
-  const vids = ids ? await (await yt(`https://www.googleapis.com/youtube/v3/videos?part=snippet,status&id=${ids}`)).json() : { items: [] };
+  const vids = ids ? await (await yt(`https://www.googleapis.com/youtube/v3/videos?part=snippet,status,contentDetails&id=${ids}`)).json() : { items: [] };
   return {
     channel: c.snippet.title,
     videos: (vids.items || []).map((v) => ({
@@ -103,6 +103,8 @@ async function uploads() {
       privacy: v.status.privacyStatus,
       publishAt: v.status.publishAt || null,
       upload: v.status.uploadStatus,
+      uploadedAt: v.snippet.publishedAt || null, // 예약 영상은 올린 시각, 공개 뒤엔 공개 시각
+      duration: v.contentDetails?.duration || null, // ISO 8601 (예: PT39S)
     })),
   };
 }
