@@ -205,7 +205,7 @@ const SCENES = {
     <path d="M206 116 v12 M196 120 l10 -6 l10 6 M196 126 l10 6 l10 -6" stroke="${INK}" stroke-width="3" fill="none"/>
     <text x="125" y="290" font-size="34" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">금리차 ↓</text></g>
     ${bubble(290, 30, 190, "왜 은행이?")}`,
-  // 환율 급등(원화 약세): 왼쪽 위 금색 '$' 동전 + 빨간 위 화살표 '달러 ↑', 오른쪽 위 은색 '₩' 동전 + 파란 '원화 ↓', 놀란 표정 + '1,350원?!' 말풍선 (이슈 쇼츠 is1217)
+  // 환율 급등(원화 약세): 왼쪽 위 금색 '$' 동전 + 빨간 위 화살표 '달러 ↑', 오른쪽 위 은색 '₩' 동전 + 파란 '원화 ↓', 놀란 표정 + "환율이?!" 말풍선(숫자 없이) (이슈 쇼츠 is1217)
   won: () => `${desk}${person({ e: "wide", m: "o", arm: "desk", sweat: true })}
     <g transform="translate(30,120)"><circle cx="80" cy="90" r="80" fill="#E8C766" stroke="${INK}" stroke-width="5"/><circle cx="80" cy="90" r="62" fill="none" stroke="#B8862B" stroke-width="4"/>
     <text x="80" y="124" font-size="96" font-weight="900" text-anchor="middle" fill="#7A5A12" font-family="Noto Sans CJK KR">$</text>
@@ -214,7 +214,7 @@ const SCENES = {
     <g transform="translate(560,120)"><circle cx="80" cy="90" r="80" fill="#DCDFE5" stroke="${INK}" stroke-width="5"/><circle cx="80" cy="90" r="62" fill="none" stroke="#9AA6BC" stroke-width="4"/>
     <text x="80" y="124" font-size="92" font-weight="900" text-anchor="middle" fill="#4A5568" font-family="Noto Sans CJK KR">₩</text>
     <text x="80" y="250" font-size="42" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">원화 ↓</text></g>
-    ${bubble(290, 20, 220, "1,350원?!")}`,
+    ${bubble(300, 20, 190, "환율이?!")}`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
@@ -255,6 +255,48 @@ function news(arg) {
     <path d="M26 220 h218" stroke="#CFC8BB" stroke-width="5"/></g>
     ${q.length > 6 ? bubble(40, 86, q.length * 30 + 50, e(q)) : bubble(60, 150, 210, e(q))}`;
 }
+// ⑨ 캐릭터 + 숫자 UI (노아 님 결정 2026-12-16: 캐릭터와 토스식 숫자 UI를 섞기)
+// 숫자가 나오는 장면엔 캐릭터를 넣지 않아요(노아 님 2026-12-16). 캐릭터는 숫자 없는 장면(intro·outro·won 등)에서만.
+// "ui:라벨|큰 숫자|변화|u 또는 d|아래 한 줄" — 흰 카드에 큰 숫자 + 변화 알약(상승 빨강 u / 하락 파랑 d) + 막대
+// "uil:카드 제목|항목=값|항목=값*|…" — 토스식 목록 카드(값 끝에 * 면 강조)
+const UP = "#E5484D", DN = "#3182F6";
+function ui(arg) {
+  const [k = "", n = "", ch = "", dir = "u", sub = ""] = arg.split("|"), F = `font-family="Noto Sans CJK KR"`;
+  const e = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const col = dir === "d" ? DN : UP, arrow = dir === "d" ? "▼" : "▲";
+  const fz = n.length > 8 ? 120 : n.length > 6 ? 140 : 170;
+  const bars = [60, 80, 70, 96, 88, 120, 150].map((h, i) => `<rect x="${110 + i * 86}" y="${700 - (dir === "d" ? 210 - h : h)}" width="58" height="${dir === "d" ? 210 - h : h}" rx="10" fill="${i === 6 ? col : "#E5E8EB"}"/>`).join("");
+  const pw = Math.max(220, ch.length * 38 + 90);
+  return `<rect x="30" y="30" width="740" height="${sub ? 700 : 740}" rx="40" fill="#fff" filter="drop-shadow(0 10px 24px rgba(0,27,55,.10))"/>
+    <text x="100" y="128" font-size="44" font-weight="700" fill="#6B7684" ${F}>${e(k)}</text>
+    <text x="92" y="${140 + fz}" font-size="${fz}" font-weight="900" fill="#191F28" letter-spacing="-4" ${F}>${e(n)}</text>
+    ${ch ? `<rect x="100" y="${190 + fz}" width="${pw}" height="76" rx="38" fill="${col}" opacity=".12"/><text x="${100 + pw / 2}" y="${241 + fz}" font-size="42" font-weight="900" text-anchor="middle" fill="${col}" ${F}>${arrow} ${e(ch)}</text>` : ""}
+    ${bars}
+    ${sub ? `<rect x="30" y="750" width="740" height="64" rx="32" fill="#191F28"/><text x="400" y="793" font-size="34" font-weight="800" text-anchor="middle" fill="#fff" ${F}>${e(sub)}</text>` : ""}`;
+}
+function uil(arg) {
+  const [h = "", ...rows] = arg.split("|"), F = `font-family="Noto Sans CJK KR"`;
+  const e = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const R = rows.slice(0, 5).map((r, i) => {
+    const [a, b0 = ""] = r.split("="), hl = b0.endsWith("*"), b = hl ? b0.slice(0, -1) : b0, y = 190 + i * 120;
+    return `${hl ? `<rect x="60" y="${y - 70}" width="680" height="104" rx="20" fill="#F2F8FF"/>` : ""}<text x="92" y="${y}" font-size="42" font-weight="700" fill="#4E5968" ${F}>${e(a)}</text>
+      <text x="708" y="${y}" font-size="${hl ? 52 : 44}" font-weight="900" text-anchor="end" fill="${hl ? DN : "#191F28"}" ${F}>${e(b)}</text>`;
+  }).join("");
+  const hh = 130 + Math.min(rows.length, 5) * 120;
+  return `<rect x="40" y="10" width="720" height="${hh}" rx="36" fill="#fff" filter="drop-shadow(0 10px 24px rgba(0,27,55,.10))"/>
+    <text x="92" y="96" font-size="46" font-weight="900" fill="#191F28" ${F}>${e(h)}</text>${R}`;
+}
+// ⑩ 캐릭터 + 말풍선(숫자 없이): "say:말풍선 글|표정(wide·side·happy·tired)" — 숫자가 없는 후킹·감정 줄에
+function say(arg) {
+  const [t = "", f = "wide"] = arg.split("|"), F = `font-family="Noto Sans CJK KR"`;
+  const e = (x) => x.replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const face = { wide: { e: "wide", m: "o", sweat: true }, side: { e: "side", m: "frown", sweat: true }, happy: { e: "happy", m: "smile", arm: "thumb" }, tired: { e: "tired", m: "flat" } }[f] || {};
+  const w = Math.min(700, Math.max(260, [...t].length * 52 + 90));
+  return `${desk}${person({ arm: "desk", ...face })}
+    <g transform="translate(${400 - w / 2},40)"><rect width="${w}" height="110" rx="55" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <path d="M${w / 2 - 22} 108 l22 36 l22 -36" fill="#fff" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><rect x="${w / 2 - 20}" y="100" width="40" height="12" fill="#fff"/>
+    <text x="${w / 2}" y="72" font-size="48" font-weight="900" text-anchor="middle" fill="${INK}" ${F}>${e(t)}</text></g>`;
+}
 // ⑧ 칠판·분필: "chalk:첫 줄|*강조 줄|셋째 줄" (* 로 시작하면 노란 분필·크게). 손글씨 글꼴은 frames.js 가 fonts/pen.css 로 넣어요
 function chalk(arg) {
   const L = arg.split("|"), P = `font-family="Nanum Pen Script, Noto Sans CJK KR"`;
@@ -262,7 +304,7 @@ function chalk(arg) {
   const rows = L.map((t, i) => { const hl = t.startsWith("*"), s = hl ? t.slice(1) : t; const fz = Math.min(hl ? 118 : 78, Math.floor(620 / Math.max(1, em(s)))); return `<text x="70" y="${170 + i * 150}" font-size="${fz}" fill="${hl ? "#FFE38A" : "#F3F1E8"}" ${P}>${s.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</text>`; }).join("");
   return `<defs><filter id="chk"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="3" seed="7"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .10 0"/></filter>
     <filter id="dust"><feTurbulence type="fractalNoise" baseFrequency="2.2" numOctaves="2"/><feComposite in2="SourceGraphic" operator="in"/><feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .55 0"/></filter></defs>
-    <rect x="10" y="20" width="780" height="740" rx="18" fill="#7a4e26"/><rect x="40" y="50" width="720" height="680" rx="8" fill="#2c4537"/>
+    <rect x="10" y="20" width="780" height="740" rx="18" fill="#2B4A78"/><rect x="40" y="50" width="720" height="680" rx="8" fill="#14243F"/>
     <rect x="40" y="50" width="720" height="680" rx="8" filter="url(#chk)"/>
     <g>${rows}</g><g filter="url(#dust)">${rows}</g>
     <rect x="300" y="736" width="200" height="20" rx="6" fill="#d9d3c4"/>`;
@@ -280,4 +322,7 @@ function app(arg) {
     <g clip-path="url(#scr)"><image href="data:image/png;base64,${b64}" x="${sx}" y="${sy - (top * sw) / W}" width="${sw}" height="${(H * sw) / W}"/>
     ${circ ? `<ellipse cx="${sx + cx * sw}" cy="${sy + cy * sh}" rx="${cr * sw}" ry="${cr * sw * 0.68}" fill="none" stroke="#E5332F" stroke-width="8" transform="rotate(-6 ${sx + cx * sw} ${sy + cy * sh})"/>` : ""}</g>`;
 }
-module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("chalk:") ? chalk(k.slice(6)) : k.startsWith("app:") ? app(k.slice(4)) : k.startsWith("card:") ? card(k.slice(5)) : k.startsWith("news:") ? news(k.slice(5)) : k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
+module.exports = (k) => `<svg viewBox="0 0 800 820" width="100%" height="100%">${k.startsWith("say:") ? say(k.slice(4)) : k.startsWith("uil:") ? uil(k.slice(4)) : k.startsWith("ui:") ? ui(k.slice(3)) : k.startsWith("chalk:") ? chalk(k.slice(6)) : k.startsWith("app:") ? app(k.slice(4)) : k.startsWith("card:") ? card(k.slice(5)) : k.startsWith("news:") ? news(k.slice(5)) : k.startsWith("port") ? port((k.split(":")[1] || "").split(",").filter(Boolean).map(Number)) : SCENES[k]()}</svg>`;
+
+module.exports.person = person;
+module.exports.desk = desk;

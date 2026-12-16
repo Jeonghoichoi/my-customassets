@@ -5,11 +5,11 @@
 const fs = require("fs"), path = require("path"), { execFileSync } = require("child_process");
 const { chromium } = require("playwright");
 const esc = (s) => String(s ?? "").replace(/[&<>]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;" }[c]));
-// 톤: 기본 "toss"(2026-12-12 디자인 가이드 — 짙은 남흑 바탕·카드·파랑 강조). 지난 키노트 톤은 LF_THEME=keynote
+// 톤: 기본 "toss" — 다크 블루 바탕·카드·파랑 강조(노아 님 2026-12-16, 이전: 짙은 남흑). 지난 키노트 톤은 LF_THEME=keynote
 const TOSS = (process.env.LF_THEME || "toss") === "toss";
 const O = TOSS ? "#4C9AFF" : "#F5A33C", R = TOSS ? "#FF6B6B" : "#FF6B57", W = TOSS ? "#E8EAED" : "#f4f4f4", G = TOSS ? "#9EA6B1" : "#8a8a8a", G2 = "#555";
 const RING = TOSS ? O : R; // 앱 화면 동그라미
-const theme = (h) => !TOSS ? h : h.replace(/#000\b|#000000/g, "#101013").replace(/#(141414|0f0f0f|1c1c1c|1a1a1a|111\b)/gi, "#1E1E24").replace(/#(1d1d1d|222|1f1f1f)\b/gi, "#2C2C35").replace(/box-shadow:[^;"}]+;?/g, "");
+const theme = (h) => !TOSS ? h : h.replace(/#000\b|#000000/g, "#0A1628").replace(/#(141414|0f0f0f|1c1c1c|1a1a1a|111\b)/gi, "#13233D").replace(/#(1d1d1d|222|1f1f1f)\b/gi, "#1C3152").replace(/box-shadow:[^;"}]+;?/g, "");
 const CSS = `*{margin:0;padding:0;box-sizing:border-box}body{background:#000;font-family:'Noto Sans CJK KR',sans-serif;color:${W};word-break:keep-all}
 .c{position:relative;width:1920px;height:1080px;overflow:hidden;background:#000}
 .hd{position:absolute;left:46px;top:40px;font-size:24px;color:#bbb;font-weight:700}.hd b{color:${O};margin-right:12px}
@@ -48,6 +48,23 @@ const V = {
     const y0 = d.y0 || 0, y1 = Math.min(d.y1 || H, H), ph = 590, pw = Math.round((ph * W) / (y1 - y0));
     const circ = d.cx != null ? `<div style="position:absolute;left:${d.cx * pw - d.r * pw}px;top:${d.cy * ph - d.r * pw * 0.62}px;width:${2 * d.r * pw}px;height:${2 * d.r * pw * 0.62}px;border:7px solid ${RING};border-radius:50%;transform:rotate(-5deg)"></div>` : "";
     return `<div style="display:flex;align-items:center;gap:90px"><div style="padding:14px;background:#1c1c1c;border-radius:44px;box-shadow:0 30px 80px rgba(0,0,0,.7)"><div style="position:relative;width:${pw}px;height:${ph}px;overflow:hidden;border-radius:30px;background:#fff"><img src="data:image/png;base64,${buf.toString("base64")}" style="position:absolute;left:0;top:${(-y0 * pw) / W}px;width:${pw}px">${circ}</div></div>${d.t ? `<div style="max-width:760px">${d.k ? `<div style="font-size:30px;color:${O};font-weight:800;margin-bottom:18px">${d.k}</div>` : ""}<div style="font-size:72px;font-weight:900;line-height:1.25;letter-spacing:-2px">${d.t}</div>${d.s ? `<div style="font-size:34px;color:#aaa;font-weight:700;margin-top:22px;line-height:1.5">${d.s}</div>` : ""}</div>` : ""}</div>`;
+  },
+  // 캐릭터와 숫자 UI를 장면마다 섞어요(노아 님 2026-12-16) — 숫자가 나오는 화면엔 캐릭터를 넣지 않아요
+  // 숫자 UI: {type:"num", k:"라벨", t:"큰 숫자", c:"변화", dir:"u|d", s:"아래 한 줄"} — 토스식 큰 숫자 카드(상승 빨강·하락 파랑)
+  num: (d) => {
+    const up = d.dir !== "d", col = up ? "#FF6B6B" : "#4C9AFF";
+    return `<div style="width:1240px;background:#13233D;border-radius:40px;padding:60px 80px">
+      <div style="font-size:42px;color:${G};font-weight:700">${d.k || ""}</div>
+      <div style="font-size:${String(d.t || "").length > 8 ? 150 : 190}px;font-weight:900;letter-spacing:-5px;line-height:1.1;margin-top:10px">${d.t || ""}</div>
+      ${d.c ? `<div style="display:inline-block;margin-top:26px;font-size:44px;font-weight:900;color:${col};background:${col}22;border-radius:44px;padding:12px 34px">${up ? "▲" : "▼"} ${d.c}</div>` : ""}
+      ${d.s ? `<div style="margin-top:32px;font-size:40px;font-weight:700;color:${W};opacity:.85">${d.s}</div>` : ""}</div>`;
+  },
+  // 캐릭터: {type:"char", e:"wide|happy|side|tired|normal", say:"말풍선 한마디(숫자 없이)"} — 쇼츠와 같은 캐릭터(art.js), 숫자 없는 장면(감정·내 행동·원칙)에만
+  char: (d) => {
+    const A = require("../habit/art.js");
+    const face = { wide: { e: "wide", m: "o", sweat: true }, happy: { e: "happy", m: "smile", arm: "thumb" }, side: { e: "side", m: "frown", sweat: true }, tired: { e: "tired", m: "flat" }, normal: { e: "normal", m: "smile" } }[d.e || "normal"] || {};
+    const svg = `<svg viewBox="0 0 800 820" width="600" height="615">${A.desk}${A.person({ arm: "desk", ...face })}</svg>`;
+    return `<div style="display:flex;align-items:center;gap:60px">${svg}${d.say ? `<div style="max-width:760px;background:#13233D;border-radius:44px;padding:44px 60px;font-size:60px;font-weight:900;line-height:1.35;letter-spacing:-1.5px">${d.say}</div>` : ""}</div>`;
   },
   title: (d) => `<div class="title"><div class="k">${d.k || ""}</div><div class="t">${d.t}</div>${d.s ? `<div class="s">${d.s}</div>` : ""}</div>`,
 };
