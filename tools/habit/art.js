@@ -215,6 +215,19 @@ const SCENES = {
     <text x="80" y="124" font-size="92" font-weight="900" text-anchor="middle" fill="#4A5568" font-family="Noto Sans CJK KR">₩</text>
     <text x="80" y="250" font-size="42" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">원화 ↓</text></g>
     ${bubble(300, 20, 190, "환율이?!")}`,
+  // 항공사 통합·마지막 비행: 오른쪽 위로 떠나는 무늬 없는 흰 여객기(로고·글자 없음), 왼쪽 위 탑승권, 아쉬운 표정 + "잘 가요" 말풍선(숫자 없이) (이슈 쇼츠 is1217b)
+  plane: () => `${desk}${person({ e: "tired", m: "smile", arm: "desk" })}
+    <g transform="translate(600,150) rotate(-22)"><path d="M-110 0 q0 -22 30 -24 h150 q40 0 60 24 q-20 24 -60 24 h-150 q-30 -2 -30 -24z" fill="#fff" stroke="${INK}" stroke-width="5"/>
+    <path d="M-20 -6 l-60 -80 h34 l80 80 z" fill="#E9EEF5" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-20 6 l-60 80 h34 l80 -80 z" fill="#E9EEF5" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    <path d="M-100 -4 l-22 -46 h22 l34 46 z" fill="#E9EEF5" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/>
+    ${[0, 1, 2, 3, 4].map(i => `<circle cx="${-40 + i * 26}" cy="-6" r="6" fill="#8EC5E8"/>`).join("")}<path d="M76 -12 q14 2 18 12 h-20 z" fill="#8EC5E8"/></g>
+    <g transform="translate(40,130) rotate(-6)"><rect width="230" height="120" rx="14" fill="#fff" stroke="${INK}" stroke-width="4"/>
+    <path d="M160 8 v104" stroke="${INK}" stroke-width="3" stroke-dasharray="8 8"/>
+    <text x="80" y="54" font-size="30" font-weight="900" text-anchor="middle" fill="${INK}" font-family="Noto Sans CJK KR">탑승권</text>
+    <rect x="22" y="72" width="116" height="10" rx="5" fill="#C9D3E0"/><rect x="22" y="90" width="80" height="10" rx="5" fill="#C9D3E0"/>
+    <path d="M186 40 l14 14 l-14 14 l-14 -14 z" fill="#3182F6"/></g>
+    ${bubble(300, 20, 190, "잘 가요")}`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
