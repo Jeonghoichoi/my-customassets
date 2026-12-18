@@ -228,6 +228,14 @@ const SCENES = {
     <rect x="22" y="72" width="116" height="10" rx="5" fill="#C9D3E0"/><rect x="22" y="90" width="80" height="10" rx="5" fill="#C9D3E0"/>
     <path d="M186 40 l14 14 l-14 14 l-14 -14 z" fill="#3182F6"/></g>
     ${bubble(300, 20, 190, "잘 가요")}`,
+  // 금값 급락: 왼쪽 위 쌓인 금괴 세 개 + 파란 '금값 ↓', 오른쪽 위 금색 '$' 동전 + 빨간 위 화살표 '달러 ↑', 놀란 표정 + "금이?!" 말풍선(숫자 없이) (이슈 쇼츠 is1219)
+  gold: () => `${desk}${person({ e: "wide", m: "o", arm: "desk", sweat: true })}
+    <g transform="translate(20,150)">${[[0, 70], [110, 70], [55, 0]].map(([x, y]) => `<g transform="translate(${x},${y})"><path d="M18 0 h84 l18 60 h-120 z" fill="#E8C766" stroke="${INK}" stroke-width="4" stroke-linejoin="round"/><path d="M28 10 h64 l8 30 h-80 z" fill="#F5DD8A"/></g>`).join("")}
+    <text x="115" y="215" font-size="50" font-weight="900" text-anchor="middle" fill="#3182F6" font-family="Noto Sans CJK KR">금값 ↓</text></g>
+    <g transform="translate(560,120)"><circle cx="80" cy="90" r="80" fill="#DCDFE5" stroke="${INK}" stroke-width="5"/><circle cx="80" cy="90" r="62" fill="none" stroke="#9AA6BC" stroke-width="4"/>
+    <text x="80" y="124" font-size="96" font-weight="900" text-anchor="middle" fill="#4A5568" font-family="Noto Sans CJK KR">$</text>
+    <text x="80" y="250" font-size="42" font-weight="900" text-anchor="middle" fill="#E5484D" font-family="Noto Sans CJK KR">달러 ↑</text></g>
+    ${bubble(305, 20, 190, "금이?!")}`,
   outro: () => `${desk}${person({ e: "happy", m: "smile", arm: "thumb" })}
     <g transform="translate(90,170)">${[0, 1, 2, 3, 4].map(i => `<rect x="${i * 46}" y="${200 - i * 40}" width="36" height="${i * 40 + 40}" fill="${i === 4 ? "#C9A646" : "#9AA6BC"}"/>`).join("")}</g>
     ${bubble(80, 110, 260, "반복이 이긴다", "#fff")}`,
