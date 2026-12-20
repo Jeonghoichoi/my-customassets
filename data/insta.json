@@ -386,6 +386,52 @@
      "url": "https://news.bizwatch.co.kr/article/market/2025/03/14/0025"
     }
    ]
+  },
+  {
+   "id": "p15",
+   "kind": "carousel",
+   "series": "weekly-issue",
+   "title": "금리 오른 한 주, 은행·금·집값이 같이 빠졌어요 (지난주 이슈 정리)",
+   "images": [
+    "insta/p15/P15_01.jpg",
+    "insta/p15/P15_02.jpg",
+    "insta/p15/P15_03.jpg",
+    "insta/p15/P15_04.jpg",
+    "insta/p15/P15_05.jpg",
+    "insta/p15/P15_06.jpg",
+    "insta/p15/P15_07.jpg"
+   ],
+   "caption": "금리가 오른 한 주, 은행주·금값·서울 집값이 같이 빠졌어요.\n\n1. 12월 15일 은행주가 크게 내렸어요. 하나금융 −7.77%, 신한지주 −7.40%, KB금융 −7.14%. 코스피는 −2.36%(5,010.04), 외국인은 하루 2조 8,034억 원을 팔았어요.\n2. 17일(미국) 마이크론 분기 매출이 636억 달러로 1년 전보다 366% 늘었는데, 발표 직후 시간외로 4.3% 내렸어요.\n3. 18일 일본은행이 기준금리를 1.25%에서 1.5%로 올렸어요. 1995년 이후 가장 높은 수준이에요.\n4. 18일 국제 금값은 온스당 3,652달러로, 1월 최고 종가 5,589달러보다 34.7% 낮아요. 순금 한 돈은 살 때 69만 원이에요(20일).\n5. KB부동산 조사(14일 기준)에서 서울 아파트값이 0.02% 내리며 97주 만에 하락 전환했어요. 송파 −0.36%, 강남 −0.28%.\n\n출처: 연합뉴스(2026.12.15), StockAnalysis(2026.12.17), 경향신문(2026.12.18), TradingNEWS(2026.12.18)·톱스타뉴스(2026.12.20), 공감신문(2026.12.17)·핀포인트뉴스(2026.12.20)\n\n그래도 저는 흔들리지 않고 내 갈 길 가요. 현금은 단기채권 약 1,000만 원으로 굴리며 관망하고, 월 배당 약 47만 원(세전)은 그대로 받고 있어요. 비 오면 우산부터 챙기는 게 제 기준이에요.\n\n다섯 개 중에 내 생활에 제일 가깝게 느껴진 뉴스는 몇 번이었어요? 댓글로 번호만 남겨 주세요 👇\n\n※ 투자 권유가 아니라 제 기록이에요\n\n#배당투자 #지난주이슈 #금리인상 #금값 #배당셰프",
+   "sources": [
+    {
+     "name": "연합뉴스: 코스피 2.4% 내린 5,010 마감, 은행주 급락 (2026-12-15)",
+     "url": "https://supple.kr/news/cmxoevox7njwfvrxhwvfa5ot2"
+    },
+    {
+     "name": "StockAnalysis: 마이크론 매출 366% 증가 636억 달러, 시간외 하락 (2026-12-17)",
+     "url": "https://stockanalysis.com/news/mu-q1-fy2027-earnings-beat/"
+    },
+    {
+     "name": "경향신문: 일본은행 기준금리 1.5%로 인상, 31년 만 최고 (2026-12-18)",
+     "url": "https://www.khan.co.kr/article/202612181326001/"
+    },
+    {
+     "name": "TradingNEWS: 금 3,652달러, 1월 고점 대비 34.7% 하락 (2026-12-18)",
+     "url": "https://www.tradingnews.com/news/gold-price-forecast-xau-usd-slips-to-3652-as-10-year-nears-5-3760-reclaim-opens-3890-usd-target"
+    },
+    {
+     "name": "톱스타뉴스: 금 한 돈 69만 원 (2026-12-20)",
+     "url": "https://www.topstarnews.net/news/articleView.html?idxno=16305093"
+    },
+    {
+     "name": "공감신문: 서울 아파트 매매가 97주 만에 하락 전환 (2026-12-17)",
+     "url": "https://www.gokorea.kr/news/articleView.html?idxno=889625"
+    },
+    {
+     "name": "핀포인트뉴스: 민간 통계도 97주 만에 하락 전환 (2026-12-20)",
+     "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=516027"
+    }
+   ]
   }
  ]
 }
