@@ -3,16 +3,14 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F2F4F6" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-title" content="판독기" />
-    <title>홈</title>
+    <title>배당셰프 홈</title>
     <script>
-      // 예전 주소(/#종목, /#/board, /#/briefing)로 들어오면 판독기로 바로 보내요
       if (location.hash.length > 1) location.replace("/reader.html" + location.search + location.hash);
     </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -28,51 +26,86 @@
         --ink-2: #4e5968;
         --ink-3: #8b95a1;
         --line: #eef0f2;
+        --blue: #3182f6;
+        --blue-bg: #e8f3ff;
+        --ok: #059669;
+        --ok-bg: #ecfdf5;
+        --warn: #d97706;
+        --warn-bg: #fffbeb;
+        --err: #e11d48;
+        --err-bg: #fff1f2;
         --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          color-scheme: dark;
-          --bg: #17171c;
-          --card: #202027;
-          --fill: #2c2c35;
-          --ink: #ececef;
-          --ink-2: #b0b8c1;
-          --ink-3: #7e8590;
-          --line: #2c2c35;
-        }
       }
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       html, body { margin: 0; }
       body {
         background: var(--bg);
         color: var(--ink);
-        font: 15px/1.6 var(--sans);
+        font: 15px/1.55 var(--sans);
         word-break: keep-all;
-        padding: 0 16px calc(32px + env(safe-area-inset-bottom));
+        padding: 0 14px calc(28px + env(safe-area-inset-bottom));
       }
       .wrap { max-width: 640px; margin: 0 auto; }
-      header { padding: calc(22px + env(safe-area-inset-top)) 4px 6px; }
-      header p { margin: 0; font-size: 14px; color: var(--ink-3); font-weight: 600; }
-      header h1 { margin: 2px 0 0; font-size: 24px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.35; }
-      .card { background: var(--card); border-radius: 22px; padding: 20px; margin-top: 14px; }
-      .card h2 { margin: 0 0 4px; font-size: 15px; color: var(--ink-3); font-weight: 600; }
-      .apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px 8px; margin-top: 12px; }
-      .app { display: flex; flex-direction: column; align-items: center; gap: 8px; text-decoration: none; color: var(--ink); font-size: 13px; font-weight: 600; text-align: center; }
-      .app svg { border-radius: 16px; transition: transform 0.12s; }
-      .app:active svg { transform: scale(0.94); }
-      .list { list-style: none; margin: 8px 0 0; padding: 0; }
-      .list a { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 0; color: var(--ink); text-decoration: none; border-top: 1px solid var(--line); }
-      .list li:first-child a { border-top: 0; }
-      .list b { font-weight: 700; }
-      .list small { display: block; color: var(--ink-3); font-size: 13px; font-weight: 400; }
-      .list .go { color: var(--ink-3); font-size: 22px; line-height: 1; }
-      @media (prefers-reduced-motion: reduce) { .app svg { transition: none; } }
+      header { padding: calc(20px + env(safe-area-inset-top)) 4px 6px; display: flex; align-items: flex-end; justify-content: space-between; gap: 8px; }
+      header p { margin: 0; font-size: 13px; color: var(--blue); font-weight: 700; }
+      header h1 { margin: 2px 0 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+      .refresh { border: 0; background: var(--card); color: var(--ink-2); font: 600 12px var(--sans); padding: 7px 12px; border-radius: 999px; cursor: pointer; }
+
+      .card { background: var(--card); border-radius: 22px; padding: 18px; margin-top: 12px; }
+      .sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+      .sec-head h2 { margin: 0; font-size: 15px; font-weight: 800; color: var(--ink); display: flex; align-items: center; gap: 6px; }
+      .sec-head a { font-size: 13px; font-weight: 600; color: var(--blue); text-decoration: none; }
+      .step { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 7px; background: var(--blue-bg); color: var(--blue); font-size: 12px; font-weight: 800; }
+
+      /* 1. Hero Action Card */
+      .hero { background: var(--blue); color: #fff; border-radius: 22px; padding: 18px; margin-top: 10px; text-decoration: none; display: block; }
+      .hero .eyebrow { font-size: 12px; font-weight: 700; opacity: 0.9; }
+      .hero h2 { margin: 4px 0 4px; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; }
+      .hero p { margin: 0; font-size: 13px; opacity: 0.92; }
+
+      .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
+      .kpi { background: var(--fill); border-radius: 14px; padding: 10px 8px; text-align: center; text-decoration: none; color: var(--ink); }
+      .kpi b { display: block; font-size: 18px; font-weight: 800; line-height: 1.2; }
+      .kpi span { display: block; font-size: 11px; color: var(--ink-2); margin-top: 3px; font-weight: 600; }
+      .kpi.ok b { color: var(--ok); }
+      .kpi.warn b { color: var(--warn); }
+      .kpi.err b { color: var(--err); }
+      .kpi.blue b { color: var(--blue); }
+
+      /* Status rows */
+      .rows { list-style: none; margin: 0; padding: 0; }
+      .rows li { border-top: 1px solid var(--line); }
+      .rows li:first-child { border-top: 0; }
+      .row-link, .row-item { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; padding: 11px 0; text-decoration: none; color: var(--ink); }
+      .row-main { min-width: 0; flex: 1; }
+      .row-title { font-size: 14px; font-weight: 700; line-height: 1.4; }
+      .row-sub { font-size: 12px; color: var(--ink-3); margin-top: 2px; line-height: 1.45; }
+      .pill { flex: 0 0 auto; font-size: 11px; font-weight: 700; padding: 4px 8px; border-radius: 999px; background: var(--fill); color: var(--ink-2); white-space: nowrap; }
+      .pill.blue { background: var(--blue-bg); color: var(--blue); }
+      .pill.ok { background: var(--ok-bg); color: var(--ok); }
+      .pill.warn { background: var(--warn-bg); color: var(--warn); }
+      .pill.err { background: var(--err-bg); color: var(--err); }
+
+      /* 3. Portfolio Newsletter Chips */
+      .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+      .chip { display: inline-flex; align-items: center; gap: 4px; padding: 7px 11px; border-radius: 12px; background: var(--fill); color: var(--ink); text-decoration: none; font-size: 12.5px; font-weight: 700; }
+      .chip small { color: var(--ink-3); font-weight: 500; font-size: 11px; }
+      .note { margin: 10px 0 0; font-size: 12px; color: var(--ink-3); line-height: 1.45; }
+
+      /* 4. Bottom compact dock */
+      .dock { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+      .app { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 10px 4px; border-radius: 16px; background: var(--fill); text-decoration: none; color: var(--ink); font-size: 12px; font-weight: 700; }
+      .app i { width: 38px; height: 38px; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; color: #fff; font-style: normal; font-size: 17px; }
+      .ic-blue { background: linear-gradient(180deg, #4c97ff, #2272eb); }
+      .ic-purp { background: linear-gradient(180deg, #7c6cff, #5b45f0); }
+      .ic-green { background: linear-gradient(180deg, #34d399, #059669); }
+      .ic-org { background: linear-gradient(180deg, #ff8a5b, #f2541c); }
+
+      .muted { color: var(--ink-3); font-size: 13px; margin: 4px 0 0; }
     </style>
   </head>
   <body>
     <script>
-      // 흰 화면 방지: 화면을 그리다 오류가 나면 빈 화면 대신 오류 내용과 '새로 고침' 버튼을 보여줘요
       (function () {
         var shown = false;
         function fail(msg) {
@@ -83,7 +116,7 @@
             var d = document.createElement("div");
             d.style.cssText = "position:fixed;inset:0;background:#f2f4f6;padding:24px;font-family:-apple-system,sans-serif;z-index:99999";
             d.innerHTML = '<div style="background:#fff;border-radius:20px;padding:20px;max-width:520px;margin:40px auto"><b style="font-size:18px">화면을 그리다 문제가 생겼어요</b><p style="color:#6b7684;font-size:14px;line-height:1.6">아래 오류 내용을 캡처해서 보내 주시면 바로 고칠게요.</p><pre style="white-space:pre-wrap;font-size:12px;background:#f2f4f6;border-radius:12px;padding:12px;color:#e42939"></pre><button style="width:100%;height:48px;border:0;border-radius:12px;background:#3182f6;color:#fff;font-size:16px;font-weight:700">저장된 화면 지우고 새로 고침</button></div>';
-            d.querySelector("pre").textContent = String(msg).slice(0, 600) + "\n" + location.pathname + location.hash + " · " + navigator.userAgent.slice(0, 80);
+            d.querySelector("pre").textContent = String(msg).slice(0, 600);
             d.querySelector("button").onclick = function () {
               Promise.resolve(window.caches ? caches.keys().then(function (k) { return Promise.all(k.map(function (x) { return caches.delete(x); })); }) : 0)
                 .then(function () { return navigator.serviceWorker ? navigator.serviceWorker.getRegistrations().then(function (r) { return Promise.all(r.map(function (x) { return x.unregister(); })); }) : 0; })
@@ -98,42 +131,219 @@
     </script>
     <div class="wrap">
       <header>
-        <p id="today"></p>
-        <h1>노아님, 오늘은 무엇을 볼까요?</h1>
+        <div>
+          <p id="today"></p>
+          <h1>노아님, 오늘 핵심부터</h1>
+        </div>
+        <button class="refresh" id="reloadBtn" type="button">새로고침</button>
       </header>
 
-      <section class="card" aria-labelledby="apps-title">
-        <h2 id="apps-title">내 앱</h2>
-        <nav class="apps">
-          <a class="app" href="/reader.html"><svg width="56" height="56" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="lg1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4C97FF"/><stop offset="1" stop-color="#2272EB"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg1)"/><g transform="translate(32 33) scale(0.84) translate(-32 -33)"><g>
-<circle cx="24" cy="15.5" r="6.8" fill="#fff"/><circle cx="32" cy="12" r="7.6" fill="#fff"/><circle cx="40" cy="15.5" r="6.8" fill="#fff"/>
-<path d="M21.5 18 H42.5 L41 22 H23 Z" fill="#fff"/>
-<path d="M23 21.5 H41 L40 34 H24 Z" fill="#fff"/>
-<path d="M22.5 21.6 H41.5" stroke="#2B7BF3" stroke-width="1.6" stroke-linecap="round"/>
-<path d="M28 24.5 V31.5 M32 24.5 V31.5 M36 24.5 V31.5" stroke="#2B7BF3" stroke-width="1.8" stroke-linecap="round"/>
-</g>
-<rect x="16" y="45" width="8" height="8" rx="2" fill="#fff" fill-opacity=".6"/>
-<rect x="28" y="41" width="8" height="12" rx="2" fill="#fff" fill-opacity=".8"/>
-<rect x="40" y="37" width="8" height="16" rx="2" fill="#fff"/></g></svg><span>판독기</span></a>
-          <a class="app" href="/travel.html"><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF8A5B"/><stop offset="1" stop-color="#F2541C"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg2)"/><path d="M19 24h26l-2.6 22.2a3 3 0 0 1-3 2.6H24.6a3 3 0 0 1-3-2.6Z" fill="#fff"/><path d="M25.5 24v-2.5a6.5 6.5 0 0 1 13 0V24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round"/><circle cx="32" cy="36" r="5" fill="#F2541C"/><path d="M32 33.4v5.2M29.4 36h5.2" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/></svg><span>여행 쇼핑</span></a>
-          <a class="app" href="/upload.html"><svg width="56" height="56" viewBox="0 0 64 64" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="lg3" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7C6CFF"/><stop offset="1" stop-color="#5B45F0"/></linearGradient></defs><rect width="64" height="64" rx="14" fill="url(#lg3)"/><path d="M47 17 15 30.5l12.5 4.5L47 17Zm0 0L32.5 49 27.5 35" fill="#fff" stroke="#fff" stroke-width="2.4" stroke-linejoin="round"/><path d="M27.5 35 47 17" stroke="#5B45F0" stroke-width="2" stroke-linecap="round"/></svg><span>콘텐츠</span></a>
-        </nav>
-      </section>
+      <!-- ① 오늘 해야 할 일 + 업로드 상태 -->
+      <a class="hero" id="heroCard" href="/upload.html">
+        <div class="eyebrow">1 · 오늘 가장 급한 일</div>
+        <h2 id="heroTitle">업로드·검수 상태 불러오는 중…</h2>
+        <p id="heroSub">중복 예약 제외하고 확인하고 있어요</p>
+      </a>
 
-      <section class="card" aria-labelledby="quick-title">
-        <h2 id="quick-title">바로가기</h2>
-        <ul class="list">
-          <li><a href="/reader.html#/briefing"><span><b>아침 시장 브리핑</b><small>어제 미국·한국 장을 한눈에 봐요</small></span><span class="go" aria-hidden="true">›</span></a></li>
-          <li><a href="/reader.html#/board"><span><b>판독표</b><small>조회한 종목을 여덟 판독자 점수로 비교해요</small></span><span class="go" aria-hidden="true">›</span></a></li>
-          <li><a href="/today.html"><span><b>오늘 할 일</b><small>자동으로 된 것과 내가 할 것을 체크해요</small></span><span class="go" aria-hidden="true">›</span></a></li>
-          <li><a href="/upload.html"><span><b>콘텐츠 발행</b><small>만들어 둔 영상과 글을 한 번에 올려요</small></span><span class="go" aria-hidden="true">›</span></a></li>
-          <li><a href="/travel.html"><span><b>일본 쇼핑 리스트</b><small>가서 사면 실제로 이득인 것부터 봐요</small></span><span class="go" aria-hidden="true">›</span></a></li>
+      <section class="card" aria-label="오늘 업로드 점검">
+        <div class="sec-head">
+          <h2><span class="step">1</span>오늘 할 일 · 업로드 점검</h2>
+          <a href="/upload.html">검수·배포 ›</a>
+        </div>
+        <div class="kpis">
+          <a class="kpi blue" href="/upload.html"><b id="kWait">-</b><span>검수 대기</span></a>
+          <a class="kpi warn" href="/upload.html"><b id="kPend">-</b><span>예약 대기</span></a>
+          <a class="kpi ok" href="/upload.html"><b id="kPost">-</b><span>발행 완료</span></a>
+          <a class="kpi err" href="/upload.html"><b id="kErr">-</b><span>오류 확인</span></a>
+        </div>
+        <ul class="rows" id="todoList" style="margin-top:8px">
+          <li><div class="row-item"><span class="row-sub">실시간 상태를 확인하고 있어요…</span></div></li>
         </ul>
       </section>
+
+      <!-- ② 중요 기사 리포트 -->
+      <section class="card" aria-label="중요 기사 리포트">
+        <div class="sec-head">
+          <h2><span class="step">2</span>중요 기사 리포트</h2>
+          <a href="/reader.html#/briefing">브리핑 전체 ›</a>
+        </div>
+        <div id="briefingBox"><p class="muted">아침 브리핑 데이터를 불러오는 중이에요.</p></div>
+      </section>
+
+      <!-- ③ 보유 주식 뉴스레터 -->
+      <section class="card" aria-label="내 보유주 뉴스레터">
+        <div class="sec-head">
+          <h2><span class="step">3</span>내 보유주 뉴스레터</h2>
+          <a href="/reader.html">종목 검색 ›</a>
+        </div>
+        <div class="chips" id="holdingChips"></div>
+        <p class="note">탭하면 최신 구글 뉴스(한국어)를 바로 열어요. 아침 브리핑과 함께 체크해 보세요.</p>
+      </section>
+
+      <!-- ④ 판독기에 걸린 종목들 -->
+      <section class="card" aria-label="판독기에 걸린 종목들">
+        <div class="sec-head">
+          <h2><span class="step">4</span>판독기에 걸린 종목</h2>
+          <a href="/reader.html#/board">판독표 전체 ›</a>
+        </div>
+        <ul class="rows" id="boardList">
+          <li><div class="row-item"><span class="row-sub">판독기 종목을 불러오는 중이에요…</span></div></li>
+        </ul>
+      </section>
+
+      <!-- ⑤ 내가 받아야 할 피드백들 -->
+      <section class="card" aria-label="채널 피드백">
+        <div class="sec-head">
+          <h2><span class="step">5</span>내가 받아야 할 피드백</h2>
+          <a href="/today.html">오늘 할 일 ›</a>
+        </div>
+        <ul class="rows" id="fbList">
+          <li><div class="row-item"><span class="row-sub">최신 플레이북 피드백을 불러오는 중이에요…</span></div></li>
+        </ul>
+      </section>
+
+      <!-- 하단 컴팩트 앱 도크 -->
+      <section class="card" aria-label="내 작업 공간">
+        <nav class="dock">
+          <a class="app" href="/reader.html"><i class="ic-blue">📊</i><span>판독기</span></a>
+          <a class="app" href="/upload.html"><i class="ic-purp">🎬</i><span>콘텐츠</span></a>
+          <a class="app" href="/today.html"><i class="ic-green">✅</i><span>할 일</span></a>
+          <a class="app" href="/travel.html"><i class="ic-org">🛍</i><span>여행 쇼핑</span></a>
+        </nav>
+      </section>
     </div>
+
     <script>
+      const $ = (s) => document.querySelector(s);
+      const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
       const d = new Date();
-      document.getElementById("today").textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일`;
+      $("#today").textContent = `${d.getMonth() + 1}월 ${d.getDate()}일 ${"일월화수목금토"[d.getDay()]}요일 · 한 방은 없다, 반복이 이긴다`;
+
+      // 노아님 보유·관심 핵심 종목 (최신 뉴스 바로가기)
+      const HOLDINGS = [
+        { label: "SCHD", sub: "핵심 ETF", q: "SCHD ETF 배당 뉴스" },
+        { label: "JEPI · JEPQ", sub: "커버드콜", q: "JEPI JEPQ 배당 ETF 뉴스" },
+        { label: "UNH", sub: "유나이티드헬스", q: "유나이티드헬스 UNH 주가 뉴스" },
+        { label: "PEP", sub: "펩시코", q: "펩시코 PEP 배당 주가 뉴스" },
+        { label: "GOOGL", sub: "구글", q: "알파벳 구글 주가 뉴스" },
+        { label: "MSFT", sub: "마이크로소프트", q: "마이크로소프트 MSFT 주가 뉴스" },
+        { label: "BRK.B", sub: "버크셔", q: "버크셔 해서웨이 주가 뉴스" },
+        { label: "네이버", sub: "국내 선별", q: "네이버 스테이블코인 데이터센터 주가" },
+      ];
+      $("#holdingChips").innerHTML = HOLDINGS.map((h) =>
+        `<a class="chip" target="_blank" rel="noopener" href="https://news.google.com/search?q=${encodeURIComponent(h.q)}&hl=ko&gl=KR&ceid=KR:ko">${esc(h.label)} <small>${esc(h.sub)}</small></a>`
+      ).join("");
+
+      const RAW_MAIN = "https://raw.githubusercontent.com/Jeonghoichoi/my-customassets/main/";
+      const RAW_TH = "https://raw.githubusercontent.com/Jeonghoichoi/my-customassets/threads/";
+      async function getJson(urls) {
+        for (const u of urls) {
+          try {
+            const r = await fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" });
+            if (r.ok) return await r.json();
+          } catch {}
+        }
+        return null;
+      }
+
+      async function loadAll() {
+        const [uploads, auto, briefing, board, playbook] = await Promise.all([
+          getJson(["/api/data/uploads", RAW_MAIN + "data/uploads.json"]),
+          getJson([RAW_TH + "auto.json"]),
+          getJson([RAW_MAIN + "data/briefing.json"]),
+          getJson([RAW_TH + "board.json"]),
+          getJson([RAW_TH + "playbook.json"]),
+        ]);
+
+        // ① 업로드 상태 & 오늘 할 일
+        const reels = auto?.reels || {};
+        const postedReels = Object.entries(reels).filter(([, v]) => v?.status === "posted");
+        const pendingReels = Object.entries(reels).filter(([, v]) => v?.status === "pending");
+        const errReels = Object.entries(reels).filter(([, v]) => v?.status === "error");
+        const items = uploads?.items || [];
+        const dupSet = new Set();
+        for (const [id, v] of Object.entries(reels)) {
+          if (v && ["posted", "pending", "skipped"].includes(v.status)) dupSet.add(String(id));
+        }
+        const waiting = items.filter((it) => !dupSet.has(String(it.id)));
+        const waitShorts = waiting.filter((it) => it.kind === "short" || it.kind === "daily");
+
+        $("#kWait").textContent = uploads ? `${waiting.length}` : "-";
+        $("#kPend").textContent = auto ? `${pendingReels.length}` : "-";
+        $("#kPost").textContent = auto ? `${postedReels.length}` : "-";
+        $("#kErr").textContent = auto ? `${errReels.length}` : "-";
+
+        if (errReels.length) {
+          $("#heroTitle").textContent = `업로드 오류 ${errReels.length}건 확인 필요`;
+          $("#heroSub").textContent = `${errReels.map(([id]) => id).join(", ")} · 탭해서 바로 점검해요`;
+        } else if (waitShorts.length) {
+          $("#heroTitle").textContent = `검수 대기 쇼츠 ${waitShorts.length}건 · 오늘 챙기기`;
+          $("#heroSub").textContent = `${waitShorts[0].title.slice(0, 34)}…`;
+        } else if (pendingReels.length) {
+          $("#heroTitle").textContent = `자동 예약 ${pendingReels.length}건 정상 대기 중`;
+          $("#heroSub").textContent = `다음 발행 확인하고, 브리핑·피드백 둘러보세요`;
+        } else {
+          $("#heroTitle").textContent = "오늘 급한 업로드 작업 없음";
+          $("#heroSub").textContent = "중요 기사와 판독기 종목을 확인해 보세요";
+        }
+
+        const todoHtml = [];
+        for (const [id, v] of errReels.slice(0, 2)) {
+          todoHtml.push(`<li><a class="row-link" href="/upload.html"><div class="row-main"><div class="row-title">${esc(id)} 업로드 실패</div><div class="row-sub">${esc(v.error || "상세 확인 필요")}</div></div><span class="pill err">오류</span></a></li>`);
+        }
+        for (const [id, v] of pendingReels.slice(0, 2)) {
+          todoHtml.push(`<li><a class="row-link" href="/upload.html"><div class="row-main"><div class="row-title">${esc(id)} 릴스 자동 예약됨</div><div class="row-sub">${esc(v.slot || "")} 슬롯 · 중복 업로드 자동 차단 중</div></div><span class="pill warn">예약</span></a></li>`);
+        }
+        for (const it of waitShorts.slice(0, 2)) {
+          todoHtml.push(`<li><a class="row-link" href="/upload.html"><div class="row-main"><div class="row-title">${esc(it.title)}</div><div class="row-sub">미발행 · 통과 후 추천 시각에 예약</div></div><span class="pill blue">검수</span></a></li>`);
+        }
+        $("#todoList").innerHTML = todoHtml.length ? todoHtml.join("") : `<li><div class="row-item"><span class="row-sub">지금 확인이 필요한 긴급 항목이 없어요.</span></div></li>`;
+
+        // ② 중요 기사 리포트
+        if (briefing) {
+          const hl = typeof briefing.headline === "string" ? briefing.headline : (briefing.headline?.title || briefing.headline?.summary || "");
+          const issues = Array.isArray(briefing.issues) ? briefing.issues.slice(0, 3) : [];
+          let bHtml = `<div class="row-title" style="margin-bottom:6px">${esc(hl || `${briefing.date || "최신"} 시장 요약`)}</div>`;
+          if (issues.length) {
+            bHtml += `<ul class="rows">${issues.map((x) => {
+              const t = typeof x === "string" ? x : (x.title || x.name || x.summary || "");
+              const s = typeof x === "string" ? "" : (x.summary || x.note || x.source || "");
+              return `<li><div class="row-item"><div class="row-main"><div class="row-title">${esc(t)}</div>${s ? `<div class="row-sub">${esc(String(s).slice(0, 80))}</div>` : ""}</div></div></li>`;
+            }).join("")}</ul>`;
+          }
+          bHtml += `<p class="note">기준일: ${esc(briefing.date || briefing.generatedAt || "최신")}</p>`;
+          $("#briefingBox").innerHTML = bHtml;
+        } else {
+          $("#briefingBox").innerHTML = `<p class="muted">브리핑 파일을 불러오지 못했어요. <a href="/reader.html#/briefing" style="color:var(--blue)">브리핑 화면 열기</a></p>`;
+        }
+
+        // ④ 판독기에 걸린 종목들
+        const rows = (board?.items || []).slice().sort((a, b) => (b.favorable || 0) - (a.favorable || 0)).slice(0, 4);
+        if (rows.length) {
+          $("#boardList").innerHTML = rows.map((r) => {
+            const sym = r.s || "";
+            const meta = [r.divYield ? `배당 ${r.divYield}%` : "", r.per ? `PER ${Number(r.per).toFixed(1)}` : "", r.pbr ? `PBR ${Number(r.pbr).toFixed(2)}` : ""].filter(Boolean).join(" · ");
+            return `<li><a class="row-link" href="/reader.html#${encodeURIComponent(sym)}"><div class="row-main"><div class="row-title">${esc(r.name || sym)} <small style="color:var(--ink-3);font-weight:500">${esc(sym)}</small></div><div class="row-sub">${esc(meta || r.priceDate || "")}</div></div><span class="pill blue">우호 ${r.favorable ?? "-"}/${r.total ?? 8}</span></a></li>`;
+          }).join("");
+        } else {
+          $("#boardList").innerHTML = `<li><a class="row-link" href="/reader.html#/board"><span class="row-sub">판독표에서 직접 확인해 보세요.</span><span class="pill">열기</span></a></li>`;
+        }
+
+        // ⑤ 내가 받아야 할 피드백들
+        const fbs = [];
+        if (playbook) {
+          const toTxt = (x) => typeof x === "string" ? x : (x?.title || x?.action || x?.text || x?.rule || JSON.stringify(x));
+          (playbook.next_experiments || []).slice(0, 2).forEach((x) => fbs.push({ tag: "실험", cls: "blue", t: toTxt(x) }));
+          (playbook.winning_hooks || []).slice(0, 1).forEach((x) => fbs.push({ tag: "잘됨", cls: "ok", t: toTxt(x) }));
+          (playbook.losing_patterns || []).slice(0, 1).forEach((x) => fbs.push({ tag: "개선", cls: "warn", t: toTxt(x) }));
+        }
+        $("#fbList").innerHTML = fbs.length
+          ? fbs.map((f) => `<li><div class="row-item"><div class="row-main"><div class="row-title">${esc(f.t.slice(0, 110))}</div></div><span class="pill ${f.cls}">${f.tag}</span></div></li>`).join("")
+          : `<li><div class="row-item"><span class="row-sub">플레이북 피드백을 아직 불러오지 못했어요.</span></div></li>`;
+      }
+
+      $("#reloadBtn").addEventListener("click", loadAll);
+      loadAll();
       if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
     </script>
   </body>
