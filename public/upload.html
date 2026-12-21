@@ -134,6 +134,17 @@
       .set { display: grid; gap: 8px; margin-top: 8px; }
       .set label { font-size: 13px; color: var(--ink-2); font-weight: 600; }
       .set .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .rev-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 4px 0 2px; margin-top: 12px; -webkit-overflow-scrolling: touch; }
+      .rev-tab { flex: none; border: 0; border-radius: 999px; padding: 8px 14px; font: 700 13px var(--sans); background: var(--card); color: var(--ink-2); cursor: pointer; white-space: nowrap; }
+      .rev-tab.on { background: var(--blue); color: #fff; }
+      .rev-badge { display: inline-block; font-size: 12px; font-weight: 700; border-radius: 6px; padding: 2px 8px; }
+      .rev-badge.wait { background: #fff4e5; color: #c76a00; }
+      .rev-badge.pass { background: var(--blue-soft); color: var(--blue); }
+      .rev-badge.hold { background: #ffeef0; color: var(--red); }
+      .rev-actions { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+      .btn.pass-on { background: var(--blue); color: #fff; }
+      .btn.hold-on { background: var(--red); color: #fff; }
+      .algo-chip { display: inline-block; font-size: 12px; font-weight: 600; border-radius: 8px; padding: 4px 8px; background: var(--fill); color: var(--ink-2); margin: 2px 4px 2px 0; }
       [hidden] { display: none !important; }
       @media (prefers-reduced-motion: reduce) { .bar i { transition: none; } }
     .istrip{display:flex;gap:6px;overflow-x:auto;margin:10px 0;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
@@ -197,12 +208,21 @@
           <p class="meta">· 본편: <b>화 오전 7시 · 일 오전 8시</b> — 180만 개 영상 분석에서 롱폼은 아침(8~11시)과 일요일 오전이 가장 강했고, 한국 유튜브 사용시간도 일요일이 가장 길어요. 피크 1~2시간 전에 올려 유튜브가 먼저 시험 노출할 시간을 줘요.</p>
           <p class="meta">· 본편 쇼츠: <b>월~토 저녁 6시 (금은 5시)</b> — 쇼츠는 저녁 6~11시, 특히 금요일 오후·저녁이 가장 강했어요. 본편이 나간 뒤에만 공개해요.</p>
           <p class="meta">· 데일리 시장 쇼츠: <b>화~토 낮 12시</b> — 미국장 다음 날 점심시간에 올려요. 본편 쇼츠와 6시간 떨어져 있어서 서로 노출을 나눠 먹지 않아요.</p>
+          <p class="meta">· 쓰레드: <b>아침 8시 · 점심 12시 · 퇴근 7시</b> — 출퇴근·점심 대화 피크에 맞춰 주제 태그 1~2개와 질문형 첫 줄로 올려요.</p>
           <p class="meta">· 이미 잡힌 예약과 겹치지 않게 비어 있는 다음 칸에 넣어요. 채널마다 시청자 시간이 달라서, 유튜브 스튜디오 '시청자' 탭 자료가 쌓이면 시간을 다시 맞춰요.</p>
         </details>
-        <button class="btn" id="allBtn">남은 영상 전부 예약 업로드</button>
+        <button class="btn" id="allBtn">통과한 영상만 전부 예약 업로드</button>
         <p class="muted" id="nDraft" style="margin: 10px 0 0"></p>
-        <p class="muted" style="margin: 10px 0 0">올리는 동안 이 화면을 켜 두세요. 영상 하나에 30초쯤 걸려요. 하루 최대 100개까지 올릴 수 있어요.</p>
+        <p class="muted" style="margin: 10px 0 0">검수에서 <b>통과</b>를 누른 영상만 한 번에 올라가요. 올리는 동안 이 화면을 켜 두세요.</p>
       </section>
+
+      <nav class="rev-tabs" id="revTabs" aria-label="검수 필터">
+        <button class="rev-tab on" data-filter="all">전체</button>
+        <button class="rev-tab" data-filter="wait">검수 대기</button>
+        <button class="rev-tab" data-filter="pass">통과</button>
+        <button class="rev-tab" data-filter="hold">수정 요청</button>
+        <button class="rev-tab" data-filter="done">발행 완료</button>
+      </nav>
 
       <section class="card" id="clipCard" hidden>
         <h2>네이버 클립 미션</h2>
@@ -345,11 +365,18 @@
       const PSLOTS = {
         tiktok: [{ d: 1, h: 13 }, { d: 2, h: 6 }, { d: 3, h: 22 }, { d: 4, h: 13 }, { d: 5, h: 18 }, { d: 6, h: 17 }, { d: 0, h: 9 }],
         reels: [1, 2, 3, 4].flatMap((d) => [{ d, h: 9 }, { d, h: 18 }]),
+        threads: [0, 1, 2, 3, 4, 5, 6].flatMap((d) => [{ d, h: 8 }, { d, h: 12 }, { d, h: 19 }]),
         clip: [0, 1, 2, 3, 4, 5, 6].map((d) => ({ d, h: 20 })),
       };
-      const PNAME = { reels: "인스타 릴스", clip: "네이버 클립", tiktok: "틱톡 라이트" };
-      const PLS = ["reels", "clip", "tiktok"];
-      const plOn = () => ({ reels: true, clip: true, tiktok: false, ...store("plOn", {}) });
+      const PNAME = { reels: "인스타 릴스", threads: "쓰레드", clip: "네이버 클립", tiktok: "틱톡 라이트" };
+      const PLS = ["reels", "threads", "clip", "tiktok"];
+      const plOn = () => ({ reels: true, threads: true, clip: true, tiktok: false, ...store("plOn", {}) });
+      let revFilter = "all";
+      const reviewStatus = (it) => {
+        if (it.done) return "done";
+        try { return localStorage.getItem("rev-" + it.id) || it.reviewStatus || "wait"; } catch { return it.reviewStatus || "wait"; }
+      };
+      const setReviewStatus = (id, st) => { try { localStorage.setItem("rev-" + id, st); } catch {} };
       // 인스타 릴스·쓰레드는 API로 바로 올릴 수 있어요 (sns/status로 연결 상태를 받아요)
       let SNS = {};
       const snsOk = (pl) => SNS[pl]?.ready && !SNS[pl]?.error;
@@ -372,14 +399,24 @@
         const skip = /^(shorts|쇼츠|배당셰프)$/i;
         return ["배당셰프", ...it.tags.filter((t) => !skip.test(t))].slice(0, n).map((t) => "#" + t.replace(/\s+/g, ""));
       };
+      // 플랫폼 알고리즘별 최적화 태그 분기
+      const algoTags = (pl, it) => {
+        const custom = it.platformTags?.[pl];
+        if (Array.isArray(custom) && custom.length) return custom.map((t) => (String(t).startsWith("#") ? t : "#" + String(t).replace(/\s+/g, "")));
+        if (pl === "threads") return tagsOf(it, 2); // 쓰레드는 1~2개 주제 태그 + 질문형 훅이 유리
+        if (pl === "tiktok") return tagsOf(it, 5);  // 틱톡은 3~5개 훅/트렌드 중심
+        if (pl === "reels") return tagsOf(it, 10);  // 릴스는 8~10개 도달·저장형
+        return tagsOf(it, 6);
+      };
       const bodyOf = (it) => it.description.split("\n").filter((l) => l.trim() && !/^출처|투자 권유|^https?:|본편|youtu/.test(l)).slice(0, 3).join("\n");
       const note = "※ 투자 권유가 아니에요.";
       function caption(pl, it) {
         const set = clipSet();
-        if (pl === "tiktok") return [cleanTitle(it.title), "", bodyOf(it), "", note, "", tagsOf(it, 5).join(" ")].join("\n");
-        if (pl === "reels") return [cleanTitle(it.title), "", bodyOf(it), "", "더 긴 이야기는 유튜브 '배당셰프'에서 볼 수 있어요.", note, "", tagsOf(it, 12).join(" ")].join("\n").slice(0, 2200);
+        if (pl === "threads") return [cleanTitle(it.title), "", bodyOf(it), "", it.pinned || "여러분은 어떻게 생각하세요? 댓글로 알려주세요!", "", algoTags("threads", it).join(" ")].join("\n").slice(0, 500);
+        if (pl === "tiktok") return [cleanTitle(it.title), "", bodyOf(it), "", note, "", algoTags("tiktok", it).join(" ")].join("\n");
+        if (pl === "reels") return [cleanTitle(it.title), "", bodyOf(it), "", "더 긴 이야기는 유튜브 '배당셰프'에서 볼 수 있어요.", note, "", algoTags("reels", it).join(" ")].join("\n").slice(0, 2200);
         const extra = [set.tag, set.info].filter(Boolean).flatMap((x) => x.split(/\s+/)).map((x) => (x.startsWith("#") ? x : "#" + x));
-        return [cleanTitle(it.title), "", bodyOf(it), "", note, "", [...extra, ...tagsOf(it, 5)].filter((x, i, a) => a.indexOf(x) === i).join(" ")].join("\n");
+        return [cleanTitle(it.title), "", bodyOf(it), "", note, "", [...extra, ...algoTags("clip", it)].filter((x, i, a) => a.indexOf(x) === i).join(" ")].join("\n");
       }
       // 클립 게시물(사진+글) 미션용: 쇼츠 하나로 게시물 1개 거리
       function clipPost(it) {
@@ -546,13 +583,21 @@
       function render() {
         renderFeed();
         const n = { wait: 0, sched: 0, pub: 0, draft: 0 };
-        items.forEach((it) => n[phase(it)]++);
+        const rn = { all: items.length, wait: 0, pass: 0, hold: 0, done: 0 };
+        items.forEach((it) => { n[phase(it)]++; rn[reviewStatus(it)] = (rn[reviewStatus(it)] || 0) + 1; });
         $("#nWait").textContent = n.wait;
         $("#nSched").textContent = n.sched;
         $("#nPub").textContent = n.pub;
-        $("#sumTitle").textContent = n.wait ? `올릴 영상 ${n.wait}개가 있어요` : n.draft ? `만드는 중인 영상 ${n.draft}개` : "모두 올렸어요";
+        $("#sumTitle").textContent = rn.pass ? `통과된 영상 ${rn.pass}개 바로 올릴 수 있어요` : n.wait ? `검수 대기 ${rn.wait}개가 있어요` : n.draft ? `만드는 중인 영상 ${n.draft}개` : "모두 올렸어요";
         $("#nDraft").textContent = n.draft ? `만드는 중 ${n.draft}개는 완성되면 버튼이 켜져요.` : "";
-        $("#allBtn").disabled = busy || !n.wait;
+        $("#allBtn").disabled = busy || !rn.pass;
+        $("#allBtn").textContent = rn.pass ? `통과한 영상 ${rn.pass}개 예약 업로드` : "통과한 영상만 전부 예약 업로드";
+        document.querySelectorAll("#revTabs .rev-tab").forEach((b) => {
+          const k = b.dataset.filter;
+          const label = { all: "전체", wait: "검수 대기", pass: "통과", hold: "수정 요청", done: "발행 완료" }[k];
+          b.textContent = `${label} ${rn[k] || 0}`;
+          b.classList.toggle("on", revFilter === k);
+        });
 
         PLAN = planTimes();
         let html = "";
@@ -562,7 +607,9 @@
         let hist = "";
         let lastH = "";
         for (const it of items) {
-          const H = isHist(it);
+          const rs = reviewStatus(it);
+          if (revFilter !== "all" && revFilter !== rs) continue;
+          const H = isHist(it) && revFilter === "all";
           const at = new Date(it.done?.publishAt || it.publishAt);
           const day = dayLabel(at);
           if (H) {
@@ -575,11 +622,25 @@
           const p = phase(it);
           const pubAt = it.done?.publishAt ? new Date(it.done.publishAt) : at;
           const st = { wait: `<span class="state">대기 중</span>`, sched: `<span class="state done">✓ 예약됨 · ${dayLabel(pubAt)} ${timeLabel(pubAt)} 공개</span>`, pub: `<span class="state done">✓ 공개됨</span>`, draft: `<span class="state">🍳 만드는 중 · ${esc(it.draft || "")}</span>` }[p];
+          const revLabel = { wait: "검수 대기", pass: "✓ 통과", hold: "↺ 수정 요청", done: "발행 완료" }[rs];
+          const revBar = !it.done && !it.draft ? `<div class="rev-actions">
+            <button class="btn sm ${rs === "pass" ? "pass-on" : "sub"}" data-rev="${it.id}" data-rs="pass">✓ 통과</button>
+            <button class="btn sm ${rs === "hold" ? "hold-on" : "sub"}" data-rev="${it.id}" data-rs="hold">↺ 수정 요청</button>
+            <button class="btn sm sub" data-rev="${it.id}" data-rs="wait">대기</button>
+          </div>` : "";
+          const algoBar = it.kind !== "long" ? `<div class="row" style="margin-top:6px">
+            <span class="algo-chip">YT SEO ${it.tags.length}개</span>
+            <span class="algo-chip">릴스 ${algoTags("reels", it).length}개</span>
+            <span class="algo-chip">틱톡 ${algoTags("tiktok", it).length}개</span>
+            <span class="algo-chip">쓰레드 ${algoTags("threads", it).length}개</span>
+          </div>` : "";
           const card = `<article class="card item ${it.kind}" id="it-${it.id}">
             <img class="thumb" src="${RAW + esc(pick(it))}" alt="" onerror="this.style.visibility='hidden'" />
             <div>
               <div class="t"><span class="badge ${it.kind}">${it.kind === "long" ? `${it.ep}편 본편` : it.kind === "daily" ? "데일리 쇼츠" : `${it.ep}편 쇼츠`}</span>${esc(it.title)}</div>
-              <div class="row">${st}${it.done ? ` <a href="https://youtu.be/${esc(it.done.id)}" target="_blank" rel="noopener">보기</a>` : ""}</div>
+              <div class="row"><span class="rev-badge ${rs === "done" ? "pass" : rs}">${revLabel}</span>${st}${it.done ? ` <a href="https://youtu.be/${esc(it.done.id)}" target="_blank" rel="noopener">보기</a>` : ""}</div>
+              ${revBar}
+              ${algoBar}
               ${p === "wait" ? `<div class="row">
                 <input type="datetime-local" data-time="${it.id}" value="${localInput(at)}" aria-label="공개 시각" />
                 <button class="btn sm" data-up="${it.id}" ${busy ? "disabled" : ""}>예약 업로드</button></div>
@@ -688,6 +749,12 @@
       }
 
       $("#list").addEventListener("click", (e) => {
+        // 검수 상태 토글 (검수 대기 / 통과 / 수정 요청)
+        const rv = e.target.closest("[data-rev]");
+        if (rv) {
+          setReviewStatus(rv.dataset.rev, rv.dataset.rs);
+          return render();
+        }
         // 다른 플랫폼 스위치 켜기·끄기 (다시 그려도 펼친 상자는 그대로 열어 둬요)
         const sw = e.target.closest("[data-sw]");
         if (sw) {
@@ -802,10 +869,17 @@
         render();
       });
       fillSet();
+      $("#revTabs").addEventListener("click", (e) => {
+        const b = e.target.closest("[data-filter]");
+        if (!b) return;
+        revFilter = b.dataset.filter;
+        render();
+      });
       $("#allBtn").addEventListener("click", () => {
         if (busy) return;
-        // 본편이 먼저 올라가야 쇼츠 설명에 본편 링크를 넣을 수 있어요
-        const ids = items.filter((x) => !x.done && !x.draft).sort((a, b) => (a.kind === b.kind ? a.publishAt.localeCompare(b.publishAt) : a.kind === "long" ? -1 : 1)).map((x) => x.id);
+        // 검수에서 '통과'된 영상만 본편 우선 순서로 올려요
+        const ids = items.filter((x) => !x.done && !x.draft && reviewStatus(x) === "pass").sort((a, b) => (a.kind === b.kind ? a.publishAt.localeCompare(b.publishAt) : a.kind === "long" ? -1 : 1)).map((x) => x.id);
+        if (!ids.length) return err("먼저 검수에서 '✓ 통과'를 눌러 주세요.");
         run(ids);
       });
       $("#connectBtn").addEventListener("click", async () => {
