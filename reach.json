@@ -1,27 +1,7 @@
 {
- "date": "2026-12-22",
- "at": "2026-12-21T22:45:09.962Z",
+ "date": "2026-12-23",
+ "at": "2026-12-22T22:45:14.454Z",
  "items": [
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18200418256396422",
-   "user": "moneytrend_kr",
-   "text": "금요일 미장 정리 깔끔하네ㅋㅋ 마이크론이 실적 넘겼는데도 -6.22% 빠진 건 기대 선반영·설비투자 부담이 컸다는 얘기라, 오늘 국내 반도체도 수출 393억 달러(+237.3%)·비중 49.8% 역대 최대 호재가 있어도 차익 실현이 나올 수 있어 보여. 참고로 9시 6분 코스피 5,207(+1.11%)·코스닥 763(+2.23%)이면 외국인이 11거래일째 팔던 흐름을 깨는지가 관전 포인트야.",
-   "url": "https://www.threads.com/@moneytrend_kr/post/DhMPaXTGe_N",
-   "at": "2026-12-21T00:56:16+0000",
-   "on": "2026-12-21-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "17921918928497462",
-   "user": "ohit_economy",
-   "text": "오늘은 외국인이 반도체주를 계속 파는지부터 보려고",
-   "url": "https://www.threads.com/@ohit_economy/post/DhMGCg3mfv5",
-   "at": "2026-12-20T23:34:22+0000",
-   "on": "2026-12-21-am"
-  },
   {
    "kind": "reply",
    "pl": "threads",
@@ -31,6 +11,36 @@
    "url": "https://www.threads.com/@after6.dart/post/DhNZ6PMk-Mk",
    "at": "2026-12-21T11:47:14+0000",
    "on": "2026-12-21-eve"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18508664446109916",
+   "user": "slow_rich_lab",
+   "text": "저도 금리 높을 때 현금이랑 단기채권에 묶어두고 관망하는 게 제일 마음 편하더라고요.",
+   "url": "https://www.threads.com/@slow_rich_lab/post/DhPxfeZo2hM",
+   "at": "2026-12-22T09:51:46+0000",
+   "on": "2026-12-22-am"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18084776600724474",
+   "user": "guksung2",
+   "text": "돈이 있어야 뭘 하지",
+   "url": "https://www.threads.com/@guksung2/post/DhOwOn8ErCD",
+   "at": "2026-12-22T00:21:30+0000",
+   "on": "2026-12-22-am"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18214413535371896",
+   "user": "ohit_economy",
+   "text": "어제는 지수 상승폭보다 기관이 얼마나 샀는지에 눈이 가더라",
+   "url": "https://www.threads.com/@ohit_economy/post/DhOqxS5GZ5n",
+   "at": "2026-12-21T23:33:48+0000",
+   "on": "2026-12-22-am"
   }
  ],
  "errors": [
@@ -88,10 +98,6 @@
    "url": "https://www.instagram.com/explore/tags/%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B6%80%EC%97%85/"
   }
  ],
- "drafts": {
-  "threads:18200418256396422": "정리 고마워! 실적 넘겼는데 빠진 거 보면 기대가 먼저 달렸나 봐. 외국인 매도 끊기는 건 뭘 보고 판단해?",
-  "threads:17921918928497462": "들러 줘서 고마워! 나도 관망하며 현금 모으는 중이라 그 흐름 궁금했어. 며칠째 이어지면 방향 바뀐다고 봐?",
-  "threads:18119458967122323": "봐 줘서 고마워. 나도 ETF에 개별주 조금 얹는 쪽이라 반갑네. 개별주는 어떤 기준으로 골라?"
- },
+ "drafts": {},
  "sent": {}
 }
