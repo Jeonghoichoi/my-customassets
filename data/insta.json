@@ -432,6 +432,56 @@
      "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=516027"
     }
    ]
+  },
+  {
+   "id": "p16",
+   "kind": "carousel",
+   "series": "dividend-calc",
+   "title": "70년째 배당 올린 회사, 제 기준엔 0.01배 모자라요 (배당 계산 기록)",
+   "images": [
+    "insta/p16/P16_01.jpg",
+    "insta/p16/P16_02.jpg",
+    "insta/p16/P16_03.jpg",
+    "insta/p16/P16_04.jpg",
+    "insta/p16/P16_05.jpg",
+    "insta/p16/P16_06.jpg",
+    "insta/p16/P16_07.jpg"
+   ],
+   "caption": "70년째 배당을 올린 회사인데, 제 기준엔 딱 0.01배가 모자라요.\n\n1. 자동차 부품 회사 제뉴인파츠(GPC)로 계산해 봤어요. 올해 70년째 배당을 올렸고, 연 배당은 4.25달러예요.\n2. 12/22 종가 116.67달러는 52주 고점 151.57달러보다 23% 낮아요.\n3. 그래서 배당률은 3.64%, 5년 평균 2.82%의 1.29배예요. 제 기준은 1.3배라서 0.01이 모자라요.\n4. 1,000만 원이면(환율 1,339.3원) 지금은 63주, 연 267.75달러, 세전 약 35.9만 원이에요.\n5. 52주 고점에 넣었다면 49주, 세전 약 27.9만 원이에요. 같은 배당인데 14주, 매년 약 8.0만 원 차이예요.\n6. 내 기준 4개 중 3개(70년 배당 인상, 10년 매출 우상향, 매출 가이던스 유지)는 통과했어요. 다만 EPS 전망 상단을 낮춰서 '주의'도 달아 뒀어요.\n7. 주가가 115.93달러 아래로 오면 1.3배를 넘어요. 12/22 종가보다 0.6% 낮은 가격이에요.\n\n출처: 제뉴인파츠 실적 발표(2026.2.17), stockscan(12/22 종가·52주 고점), Simply Safe Dividends(5년 평균, 11/25 기준), 아시아경제(환율, 12/22)\n계산: 세전, 소수점 주 버림, 천 원 단위 반올림\n\n0.01배 차이라도 기다려요. 귀족주는 배당률이 평소보다 크게 오를 때만 조금씩 사고, 요즘은 단기채권 약 1,000만 원을 굴리며 관망해요.\n\n기준에 아주 조금 모자라서 미뤄 본 경험 있으면 댓글로 알려 주세요 👇\n\n※ 사라는 얘기가 아니라 제 계산 기록이에요\n※ 투자 권유가 아니라 제 기록이에요\n\n#배당투자 #제뉴인파츠 #배당왕족주 #미국주식 #배당셰프",
+   "sources": [
+    {
+     "name": "제뉴인파츠 4분기·2025 실적 발표: 2026 연 배당 4.25달러(분기 1.0625), 70년 연속 인상 (2026-02-17)",
+     "url": "https://www.genpt.com/2026-02-17-Genuine-Parts-Company-Reports-Fourth-Quarter-and-Full-Year-2025-Results"
+    },
+    {
+     "name": "stockscan: GPC 2026-12-22 종가 116.67·52주 고점 151.57(2026-02-12)",
+     "url": "https://stockscan.io/stocks/GPC/price-history"
+    },
+    {
+     "name": "The Motley Fool: GPC 52주 범위 90.78~151.57·배당 4.25달러 (12/16 기준)",
+     "url": "https://www.fool.com/quote/nyse/gpc/"
+    },
+    {
+     "name": "Simply Safe Dividends: 5년 평균 배당률 2.82% (2026-11-25 종가 기준, monitor/dividend-watch.json)",
+     "url": "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed"
+    },
+    {
+     "name": "아시아경제: 원·달러 환율 1,339.3원 (2026-12-22 오후 3시 30분)",
+     "url": "https://view.asiae.co.kr/article/2026122215364503609"
+    },
+    {
+     "name": "stockanalysis: GPC 연매출 (FY2025, 10년 중 감소 1번)",
+     "url": "https://stockanalysis.com/stocks/gpc/revenue/"
+    },
+    {
+     "name": "제뉴인파츠 3분기 실적 발표 8-K (2026-10-20, 2026 가이던스)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0000040987/000004098726000037/gpc-earnq32026.htm"
+    },
+    {
+     "name": "제뉴인파츠 투자자의 날 보도자료 (2026-12-08, 2026 전망 재확인)",
+     "url": "https://finviz.com/news/431002/genuine-parts-company-to-present-growth-strategy-and-financial-framework-at-investor-day"
+    }
+   ]
   }
  ]
 }
