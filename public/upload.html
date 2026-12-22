@@ -3,8 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#F2F4F6" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#17171C" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F4F6F8" />
     <link rel="manifest" href="/manifest.webmanifest" />
     <link rel="icon" href="/icon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -15,7 +14,7 @@
     <style>
       :root {
         color-scheme: light;
-        --bg: #f2f4f6;
+        --bg: #f4f6f8;
         --card: #ffffff;
         --fill: #f2f4f6;
         --ink: #191f28;
@@ -26,19 +25,6 @@
         --blue-soft: #e8f3ff;
         --red: #f04452;
         --sans: "Noto Sans KR", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-      }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          color-scheme: dark;
-          --bg: #17171c;
-          --card: #202027;
-          --fill: #2c2c35;
-          --ink: #ececef;
-          --ink-2: #b0b8c1;
-          --ink-3: #7e8590;
-          --line: #2c2c35;
-          --blue-soft: #1d2a3d;
-        }
       }
       * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
       html, body { margin: 0; }
@@ -174,15 +160,92 @@
       .ireel{display:block;width:100%;max-width:180px;aspect-ratio:9/16;border-radius:14px;background:#000;margin:10px 0}
       .ipicks{display:flex;flex-direction:column;gap:8px;margin:10px 0 12px}.ipick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ipick input{width:20px;height:20px}.ipick.sub{font-size:13px;flex-wrap:nowrap;align-items:flex-start;margin:14px 0 10px}.ipick.sub span{flex:1}.isub{font-size:16px;margin:18px 0 4px}.isub small{font-size:12px;font-weight:400}.ireelrow{display:flex;gap:12px;align-items:flex-start}.ithumb{width:72px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;background:#eee;flex:none}.ireelinfo{flex:1;min-width:0}
       .iitem{border-top:1px solid var(--fill, #f2f4f6);padding-top:14px;margin-top:14px}.iitem:first-child{border:0;margin:0;padding:0}
+      /* ── 모바일 전용 1화면 1콘텐츠 결재 UI ── */
+      body { padding: 0 0 calc(104px + env(safe-area-inset-bottom)); }
+      .wrap { max-width: 560px; padding: 0 16px; }
+      .topbar { position: sticky; top: 0; z-index: 40; background: #fff; padding: calc(14px + env(safe-area-inset-top)) 0 0; border-bottom: 1px solid var(--line); }
+      .topbar-in { max-width: 560px; margin: 0 auto; padding: 0 20px; }
+      .tb-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding-bottom: 12px; }
+      .topbar h1 { margin: 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.3; color: var(--ink); }
+      .tb-deadline { font-size: 13px; font-weight: 700; color: var(--blue); white-space: nowrap; }
+      .hprog { height: 5px; border-radius: 3px; background: #e5e8eb; overflow: hidden; margin: 0 -4px 12px; }
+      .hprog i { display: block; height: 100%; width: 0; border-radius: 3px; background: var(--blue); transition: width 0.35s; }
+      #tabReview, #tabDone { padding-top: 14px; }
+      .hero-card { background: #fff; border: 1px solid #eef0f2; border-radius: 26px; padding: 14px 16px 16px; box-shadow: 0 2px 10px rgba(25, 31, 40, 0.03); }
+      .hero-stage { position: relative; display: flex; justify-content: center; }
+      .hero-media { position: relative; width: clamp(180px, 52vw, 230px); aspect-ratio: 9 / 16; border-radius: 14px; overflow: hidden; background: #1e293b; cursor: pointer; }
+      .hero-media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+      .hero-media video { display: block; width: 100%; height: 100%; object-fit: contain; background: #000; }
+      .hero-play { position: absolute; left: 50%; bottom: 14px; transform: translateX(-50%); background: rgba(17, 24, 39, 0.78); color: #fff; font-size: 13px; font-weight: 700; border-radius: 999px; padding: 7px 16px; white-space: nowrap; pointer-events: none; }
+      .hero-media.playing .hero-play { display: none; }
+      .hero-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 50%; background: rgba(255, 255, 255, 0.95); color: var(--blue); font-size: 24px; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; padding: 0 0 3px; box-shadow: 0 4px 14px rgba(25, 31, 40, 0.12); cursor: pointer; z-index: 2; }
+      .hero-nav.prev { left: 0; }
+      .hero-nav.next { right: 0; }
+      .hero-nav:active { transform: translateY(-50%) scale(0.94); }
+      .hero-count { position: absolute; top: 8px; right: 8px; background: rgba(17, 24, 39, 0.62); color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; padding: 3px 9px; z-index: 1; }
+      .hero-meta { display: flex; align-items: center; gap: 10px; margin-top: 14px; min-width: 0; }
+      .fmt-badge { flex: none; background: var(--blue-soft); color: var(--blue); font-size: 12px; font-weight: 700; border-radius: 7px; padding: 3px 8px; }
+      .hero-sub { font-size: 13px; color: var(--ink-3); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .hero-title { margin: 8px 0 0; font-size: 19px; font-weight: 800; letter-spacing: -0.02em; line-height: 1.38; color: var(--ink); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .fb-hint { margin: 12px 4px 8px; font-size: 12.5px; color: var(--ink-3); font-weight: 500; }
+      .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+      .chip { border: 1px solid #e5e8eb; border-radius: 999px; background: #fff; color: var(--ink-2); font: 600 13px var(--sans); letter-spacing: -0.02em; padding: 8px 11px; cursor: pointer; white-space: nowrap; -webkit-tap-highlight-color: transparent; }
+      .chip.on { border-color: var(--blue); background: var(--blue-soft); color: var(--blue); }
+      .hero-actions { display: grid; grid-template-columns: 0.72fr 1fr; gap: 10px; margin-top: 12px; }
+      .btn-hold { height: 56px; border: 1.5px solid var(--red); border-radius: 16px; background: #ffeef0; color: var(--red); font: 800 16px var(--sans); cursor: pointer; letter-spacing: -0.01em; }
+      .btn-pass { height: 56px; border: 0; border-radius: 16px; background: var(--blue); color: #fff; font: 800 16px var(--sans); cursor: pointer; letter-spacing: -0.01em; box-shadow: 0 6px 16px rgba(49, 130, 246, 0.24); }
+      .btn-hold:disabled, .btn-pass:disabled { opacity: 0.55; cursor: default; box-shadow: none; }
+      .btn-hold:active:not(:disabled), .btn-pass:active:not(:disabled) { transform: scale(0.985); }
+      .hero-msg { margin: 10px 2px 0; font-size: 12.5px; color: var(--ink-2); text-align: center; }
+      .hero-msg:empty { display: none; }
+      .more-line { text-align: center; padding: 10px 0 2px; }
+      .more-btn { border: 0; background: transparent; font: 500 13px var(--sans); color: var(--ink-3); cursor: pointer; padding: 6px 10px; }
+      .more-arrow { font-weight: 700; color: var(--ink-2); margin-left: 4px; }
+      #drawer { padding-bottom: 8px; }
+      .done-card { background: #fff; border: 1px solid var(--line); border-radius: 26px; padding: 34px 20px 26px; text-align: center; }
+      .done-emoji { width: 56px; height: 56px; border-radius: 50%; background: var(--blue-soft); color: var(--blue); font-size: 28px; font-weight: 800; display: flex; align-items: center; justify-content: center; margin: 0 auto 14px; }
+      .done-card b { display: block; font-size: 20px; font-weight: 800; letter-spacing: -0.02em; }
+      .done-card p { margin: 8px 0 18px; color: var(--ink-2); font-size: 14px; }
+      .err-row { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; padding: 12px 0; align-items: start; }
+      .err-row + .err-row { border-top: 1px solid var(--fill); }
+      .err-row b { font-size: 14px; }
+      .err-row p { margin: 3px 0 0; }
+      .done-h { margin: 18px 0 4px; font-size: 14px; font-weight: 800; color: var(--ink); }
+      .done-h small { color: var(--ink-3); font-weight: 600; margin-left: 4px; }
+      .done-h:first-child { margin-top: 4px; }
+      .done-row { display: flex; align-items: flex-start; gap: 10px; padding: 11px 0; border-top: 1px solid var(--fill); }
+      .done-row:first-of-type { border-top: 0; }
+      .done-info { flex: 1; min-width: 0; }
+      .done-info b { display: block; font-size: 14px; line-height: 1.45; }
+      .done-info span { display: block; font-size: 12.5px; color: var(--ink-3); margin-top: 2px; }
+      .done-row > a { flex: none; font-size: 13px; font-weight: 700; text-decoration: none; padding: 4px 0; }
+      .memo-line { margin-top: 8px; background: #fff7e8; color: #8a5a00; border-radius: 10px; padding: 8px 10px; font-size: 13px; line-height: 1.5; }
+      .sheet-back { position: fixed; inset: 0; z-index: 90; background: rgba(17, 24, 39, 0.48); display: flex; align-items: flex-end; justify-content: center; }
+      .sheet { width: 100%; max-width: 560px; background: #fff; border-radius: 24px 24px 0 0; padding: 22px 18px calc(18px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 30px rgba(25, 31, 40, 0.18); }
+      .sheet-t { font-size: 18px; font-weight: 800; letter-spacing: -0.02em; }
+      .sheet-sub { margin: 6px 0 12px; font-size: 13px; color: var(--ink-3); line-height: 1.5; }
+      .sheet textarea { width: 100%; min-height: 84px; border: 0; border-radius: 14px; background: var(--fill); padding: 13px; font: 15px/1.5 var(--sans); color: var(--ink); resize: vertical; }
+      .sheet textarea:focus { outline: 2px solid var(--blue); outline-offset: -2px; }
+      .sheet-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 16px; }
+      .sheet-btns { display: grid; grid-template-columns: 0.72fr 1fr; gap: 10px; }
+      .sheet-btns .btn-hold, .sheet-btns .btn-pass { height: 52px; font-size: 15px; }
+      .toast { position: fixed; left: 50%; bottom: calc(86px + env(safe-area-inset-bottom)); transform: translateX(-50%); z-index: 100; max-width: min(92vw, 460px); background: rgba(25, 31, 40, 0.94); color: #fff; font-size: 13.5px; font-weight: 600; line-height: 1.45; padding: 11px 16px; border-radius: 14px; box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2); text-align: center; }
+      .bnav { grid-template-columns: repeat(2, 1fr); }
+      .bnav button { padding: 12px 6px; font-size: 14px; }
+      @media (prefers-reduced-motion: reduce) { .hprog i { transition: none; } .btn-hold:active, .btn-pass:active { transform: none; } }
       </style>
   </head>
   <body>
+    <header class="topbar" id="topbar">
+      <div class="topbar-in">
+        <div class="tb-row">
+          <h1 id="headTitle">오늘 검수</h1>
+          <span class="tb-deadline" id="headDeadline"></span>
+        </div>
+        <div class="hprog" aria-hidden="true"><i id="headProg"></i></div>
+      </div>
+    </header>
     <div class="wrap">
-      <header>
-        <a class="back" href="/">‹ 홈</a>
-        <h1>콘텐츠</h1>
-        <p>만들어 둔 영상과 글을 확인하고, 필요한 곳에 한 번에 올려요.</p>
-      </header>
 
       <section class="card" id="codeCard" hidden>
         <h2>접근 코드를 넣어 주세요</h2>
@@ -206,34 +269,23 @@
         <button class="btn sub" id="copyToken">키 복사</button>
       </section>
 
-      <section id="tabReview">
+      <main id="tabReview">
         <div id="focusReview"></div>
-      </section>
+        <div class="more-line">
+          <button type="button" class="more-btn" id="moreToggle" aria-expanded="false"><span id="moreSummary">오류 0건 · 예약 0건 · 롱폼 0건</span> <span id="moreArrow" class="more-arrow">[더보기]</span></button>
+        </div>
+        <div id="drawer" hidden>
+          <section class="card" id="errorCard" hidden>
+            <h2>오류 · 확인 필요</h2>
+            <div id="errorList"></div>
+          </section>
 
-      <section id="tabDone" hidden>
-        <div class="kpi-3">
-          <div><small>대기</small><b id="kpiWait">0</b></div>
-          <div><small>기발행 숨김</small><b style="color:#03b26c">36</b></div>
-          <div><small>자동 알림</small><b style="color:var(--blue)">ON</b></div>
-        </div>
-        <div class="track-card">
-          <b>확정된 2트랙 포맷 기준</b>
-          <div class="track-pill dark">A. 잡스형 · 큰 숫자 하나 + 직설 단정</div>
-          <div class="track-pill blue">B. 대화형 · 몰입 티키타카 + 1초 헤드라인</div>
-        </div>
-        <div class="arch-box">
-          <b>✓ 이미 올라간 36개는 자동 분리됨</b><br />
-          릴스 33 · 틱톡 23 · 클립 2 중복 제거 (<code>uploads.posted-archive.json</code> 보관)<br />
-          <small>매일 08:30 판독앱 · 12:30 트렌드 · 17:15 / 19:30 검수 푸시</small>
-        </div>
         <section class="card" id="feedCard" hidden>
           <h2>올라간 영상</h2>
           <p class="muted" id="feedSub">최근 2주 동안 유튜브에 올라간 영상이에요.</p>
           <div id="feed"></div>
         </section>
-      </section>
 
-      <details class="card" id="adminBox" open hidden><summary><b>예약·배포 관리</b> <span class="muted">— 플랫폼별 최적화 · 연결 설정</span></summary>
       <a class="card golink" href="/today.html" style="background:#191f28;color:#fff"><span><b>오늘 할 일 체크리스트</b><small style="color:#b0b8c1">자동으로 된 것 · 내가 할 것 · 확인 필요를 한 화면에</small></span><span aria-hidden="true" style="color:#fff">›</span></a>
       <a class="card golink" href="/threads.html"><span><b>쓰레드 글</b><small>오늘 준비된 글을 읽고 승인만 눌러요</small></span><span aria-hidden="true">›</span></a>
 
@@ -312,8 +364,54 @@
         </ol>
         <p class="muted" id="needCode" hidden>Vercel에 <code>ACCESS_CODE</code>도 꼭 넣어 주세요. 접근 코드가 없으면 업로드 버튼이 잠겨 있어요.</p>
       </section>
-      </details>
+        </div><!-- /drawer -->
+      </main>
+
+      <section id="tabDone" hidden>
+        <div class="kpi-3">
+          <div><small>검수 대기</small><b id="kpiWait">0</b></div>
+          <div><small>기발행 숨김</small><b style="color:#03b26c">36</b></div>
+          <div><small>자동 알림</small><b style="color:var(--blue)">ON</b></div>
+        </div>
+        <section class="card" id="schedCard">
+          <h2>일정 · 완료</h2>
+          <p class="muted" id="schedSub"></p>
+          <div id="doneList"></div>
+        </section>
+        <details class="card" id="criteriaBox">
+          <summary><b>운영 기준 · 아카이브</b> <span class="muted">2트랙 포맷 · 기발행 36개</span></summary>
+          <div class="track-card">
+            <b>확정된 2트랙 포맷 기준</b>
+            <div class="track-pill dark">A. 잡스형 · 큰 숫자 하나 + 직설 단정</div>
+            <div class="track-pill blue">B. 대화형 · 몰입 티키타카 + 1초 헤드라인</div>
+          </div>
+          <div class="arch-box">
+            <b>✓ 이미 올라간 36개는 자동 분리됨</b><br />
+            릴스 33 · 틱톡 23 · 클립 2 중복 제거 (<code>uploads.posted-archive.json</code> 보관)<br />
+            <small>매일 08:30 판독앱 · 12:30 트렌드 · 17:15 / 19:30 검수 푸시</small>
+          </div>
+        </details>
+      </section>
     </div>
+
+    <div class="sheet-back" id="fbBack" hidden>
+      <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="fbTitle">
+        <div class="sheet-t" id="fbTitle">수정 요청</div>
+        <p class="sheet-sub" id="fbSub"></p>
+        <textarea id="fbText" rows="3" placeholder="어디를 어떻게 고칠지 한 줄로 적어 주세요 (예: 자막 위치를 위로, 첫 문장 더 세게)"></textarea>
+        <div class="sheet-chips" id="fbChips"></div>
+        <div class="sheet-btns">
+          <button type="button" class="btn-hold" id="fbCancel">취소</button>
+          <button type="button" class="btn-pass" id="fbSend">수정 요청 보내기</button>
+        </div>
+      </div>
+    </div>
+    <div class="toast" id="toast" hidden></div>
+
+    <nav class="bnav" id="bottomNav" aria-label="판독기 탭">
+      <button type="button" class="on" data-mtab="review">오늘 검수</button>
+      <button type="button" data-mtab="done">일정 · 완료</button>
+    </nav>
 
     <script>
       const $ = (s) => document.querySelector(s);
@@ -341,6 +439,7 @@
       function err(msg) {
         $("#err").textContent = msg || "";
         show("#err", Boolean(msg));
+        if (msg) toast(msg);
       }
 
       const DAYS = "일월화수목금토";
@@ -415,13 +514,79 @@
       const plOn = () => ({ reels: true, threads: true, clip: true, tiktok: false, ...store("plOn", {}) });
       let revFilter = "all";
       let mainTab = "review";
+      let heroIdx = 0;
+      let heroUpload = null; // { id, pct, msg, err }
+      let drawerOpen = false;
+      let connectedYT = false;
+      let HERO_Q = [];
+      let lastUploadErr = "";
+      const CHIPLIST = ["자막 위치", "말투 더 세게", "캐릭터/표정", "타이밍"];
+      const chipsOf = (id) => { try { const a = JSON.parse(localStorage.getItem("chips-" + id) || "[]"); return Array.isArray(a) ? a : []; } catch { return []; } };
+      const setChips = (id, arr) => { try { localStorage.setItem("chips-" + id, JSON.stringify(arr)); } catch {} };
+      const memoOf = (id) => { try { const m = JSON.parse(localStorage.getItem("memo-" + id) || "null"); return m && typeof m === "object" ? { text: m.text || "", chips: Array.isArray(m.chips) ? m.chips : [], at: m.at || "" } : { text: "", chips: [], at: "" }; } catch { return { text: "", chips: [], at: "" }; } };
+      const setMemo = (id, m) => { try { localStorage.setItem("memo-" + id, JSON.stringify(m)); } catch {} };
+      let toastTimer = null;
+      function toast(msg) {
+        const t = $("#toast");
+        if (!t || !msg) return;
+        t.textContent = msg;
+        t.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => { t.hidden = true; }, 4200);
+      }
+      const kstDateKey = (v) => { const t = new Date(v).getTime(); if (isNaN(t)) return ""; const p = kstParts(t); return `${p.y}-${String(p.m + 1).padStart(2, "0")}-${String(p.day).padStart(2, "0")}`; };
+      const hmKST = (v) => { const t = new Date(v).getTime(); const d = new Date(t + KST); return `${String(d.getUTCHours()).padStart(2, "0")}:${String(d.getUTCMinutes()).padStart(2, "0")}`; };
+      const isToday = (v) => kstDateKey(v) === kstDateKey(Date.now());
+      const deadlineLabel = (v) => {
+        const t = new Date(v).getTime();
+        if (isNaN(t)) return "";
+        const key = kstDateKey(t);
+        if (key === kstDateKey(Date.now())) return `오늘 ${hmKST(t)}`;
+        if (key === kstDateKey(Date.now() + 86400e3)) return `내일 ${hmKST(t)}`;
+        const d = new Date(t + KST);
+        return `${d.getUTCMonth() + 1}/${d.getUTCDate()} ${hmKST(t)}`;
+      };
+      // 오늘 검수 큐: 미발행·미예약·비중복·검수 대기. 오늘 것 → 숏폼/데일리(최신순) → 롱폼 순
+      function heroQueue() {
+        const wait = items.filter((x) => !x.done && !x.draft && !isDup(x) && reviewStatus(x) === "wait");
+        const rank = (x) => (isToday(x.publishAt) ? 0 : x.kind === "long" ? 2 : 1);
+        wait.sort((a, b) => {
+          const ra = rank(a), rb = rank(b);
+          if (ra !== rb) return ra - rb;
+          if (ra === 0) return (new Date(a.publishAt).getTime() || 0) - (new Date(b.publishAt).getTime() || 0);
+          return 0; // 숏폼·데일리·롱폼은 대기열 순서를 유지해요
+        });
+        if (heroUpload) {
+          const cur = items.find((x) => x.id === heroUpload.id);
+          if (cur && !wait.includes(cur)) wait.unshift(cur);
+        }
+        return wait;
+      }
+      function updateHead() {
+        const title = $("#headTitle"), dl = $("#headDeadline"), pg = $("#headProg");
+        if (!title) return;
+        if (mainTab === "done") return;
+        const q = HERO_Q.length ? HERO_Q : heroQueue();
+        if (!q.length) { title.textContent = "오늘 스케줄 완료"; dl.textContent = ""; }
+        else {
+          title.textContent = `오늘 검수 · ${q.length}건 남음`;
+          const at = q[0].done?.publishAt || q[0].publishAt;
+          dl.textContent = at ? `마감: ${deadlineLabel(at)}` : "";
+        }
+        const base = items.filter((x) => !x.done && !x.draft && !isDup(x) && reviewStatus(x) === "wait").length + (heroUpload ? 1 : 0);
+        const total = items.filter((x) => !x.draft).length || 1;
+        const pct = Math.round((100 * (total - Math.min(base, total))) / total);
+        if (pg) pg.style.width = `${Math.max(4, pct)}%`;
+      }
       function applyMainTab(tab) {
+        if (tab === "deploy") tab = "review";
         mainTab = tab;
-        const r = $("#tabReview"), a = $("#adminBox"), d = $("#tabDone");
+        const r = $("#tabReview"), d = $("#tabDone");
         if (r) r.hidden = tab !== "review";
-        if (a) { a.hidden = tab !== "deploy"; if (tab === "deploy") a.open = true; }
         if (d) d.hidden = tab !== "done";
         document.querySelectorAll("#bottomNav button").forEach((b) => b.classList.toggle("on", b.dataset.mtab === tab));
+        if (tab === "done") renderDone();
+        else updateHead();
       }
       let AUTOST = {};
       const isDup = (it) => {
@@ -644,39 +809,164 @@
       function renderFocus() {
         const box = $("#focusReview");
         if (!box) return;
-        const waits = items.filter((x) => !x.done && !x.draft && reviewStatus(x) === "wait");
         const kw = $("#kpiWait");
         if (kw) kw.textContent = items.filter((x) => !x.done && !x.draft).length;
-        if (!waits.length) {
-          box.innerHTML = `<div class="focus-card" style="text-align:center;padding:28px 18px"><div style="font-size:30px;margin-bottom:8px">🎉</div><b>검수 대기 영상이 없어요!</b><p class="muted" style="margin:8px 0 14px">통과한 영상은 '2. 예약·배포' 탭에서 바로 올릴 수 있어요.</p><button class="btn" data-gomtab="deploy">2. 예약·배포 열기</button></div>`;
+        HERO_Q = heroQueue();
+        if (heroIdx >= HERO_Q.length) heroIdx = 0;
+        if (heroIdx < 0) heroIdx = 0;
+        if (!HERO_Q.length) {
+          heroUpload = null;
+          box.innerHTML = `<div class="done-card">
+            <div class="done-emoji">✓</div>
+            <b>오늘 검수 끝!</b>
+            <p>예약된 일정대로 자동 업로드됩니다.</p>
+            <button type="button" class="btn" data-gomtab="done">일정 · 완료 보기</button>
+          </div>`;
+          updateHead();
           return;
         }
-        const it = waits[0];
-        const next = waits[1];
-        const fmt = it.format || (it.kind === "long" ? "롱폼" : "대화형 포맷");
-        const summary = bodyOf(it).split("\n")[0] || "";
-        box.innerHTML = `<div class="focus-card">
-          <div class="focus-pills">
-            <span class="rev-badge wait">검수 대기 ${waits.length}건</span>
-            <span class="rev-badge pass">${esc(fmt)}</span>
+        const it = HERO_Q[heroIdx];
+        const fmt = it.format || (it.kind === "long" ? "롱폼" : it.kind === "daily" ? "데일리" : "쇼츠");
+        const size = it.size ? `${(it.size / 1048576).toFixed(1)}MB` : it.done?.duration ? durLabel(it.done.duration) : "";
+        const chans = it.kind === "long" ? "유튜브 자동 예약" : "인스타/틱톡/유튜브 자동 예약";
+        const metaLine = [size, chans].filter(Boolean).join(" · ");
+        const chips = chipsOf(it.id);
+        const up = heroUpload && heroUpload.id === it.id ? heroUpload : null;
+        const pctTxt = up ? `${Math.round((up.pct || 0) * 100)}%` : "";
+        box.innerHTML = `<article class="hero-card" id="heroCard">
+          <div class="hero-stage">
+            <div class="hero-media" role="button" tabindex="0" aria-label="탭해서 재생" data-heroplay="${esc(it.id)}">
+              <img src="${RAW + esc(pick(it))}" alt="" onerror="this.style.visibility='hidden'" />
+              <span class="hero-play">탭해서 재생</span>
+            </div>
+            ${HERO_Q.length > 1 ? `<button type="button" class="hero-nav prev" data-hero-nav="-1" aria-label="이전 콘텐츠">‹</button><button type="button" class="hero-nav next" data-hero-nav="1" aria-label="다음 콘텐츠">›</button><span class="hero-count">${heroIdx + 1} / ${HERO_Q.length}</span>` : ""}
           </div>
-          <img class="focus-thumb" src="${RAW + esc(pick(it))}" alt="" onerror="this.style.visibility='hidden'" />
-          <div class="focus-title">${esc(cleanTitle(it.title))}</div>
-          <p class="focus-desc">${esc(summary)}</p>
-          <div id="focusPv" hidden style="margin-bottom:12px"></div>
-          ${it.video ? `<button class="btn sub" data-fpv="${it.id}" style="margin-bottom:10px">▶ 미리보기 재생 (옵션 · 데이터 사용)</button>` : ""}
-          <div class="focus-btns">
-            <button class="btn rev-hold" data-frev="${it.id}" data-rs="hold">← 수정 요청</button>
-            <button class="btn" data-frev="${it.id}" data-rs="pass">✓ 통과</button>
-          </div>
+          <div class="hero-meta"><span class="fmt-badge">${esc(fmt)}</span><span class="hero-sub">${esc(metaLine)}</span></div>
+          <h2 class="hero-title">${esc(cleanTitle(it.title))}</h2>
+        </article>
+        <p class="fb-hint">아쉬우면 칩 탭 → 한 줄 피드백 보내기</p>
+        <div class="chips" id="chipRow">
+          ${CHIPLIST.map((c) => `<button type="button" class="chip ${chips.includes(c) ? "on" : ""}" data-chip="${esc(c)}" aria-pressed="${chips.includes(c)}">${esc(c)}</button>`).join("")}
         </div>
-        ${next ? `<p class="muted" style="margin:12px 6px 0;font-size:13px">다음 대기 · ${esc(cleanTitle(next.title).slice(0, 32))}</p>` : ""}`;
+        <div class="hero-actions">
+          <button type="button" class="btn-hold" data-herohold="${esc(it.id)}" ${busy ? "disabled" : ""}>수정 요청</button>
+          <button type="button" class="btn-pass" data-heropass="${esc(it.id)}" ${busy ? "disabled" : ""}>${up ? `업로드 중… ${pctTxt}` : "통과 · 자동 업로드"}</button>
+        </div>
+        <p class="hero-msg" id="heroMsg">${esc(up ? up.msg : "")}</p>`;
+        updateHead();
+      }
+
+      const plName = (pl) => (pl === "cards" ? "인스타 카드뉴스" : PNAME[pl] || pl);
+      function autoEntries(status) {
+        const out = [];
+        const push = (pl, id, v) => {
+          if (!v || v.status !== status) return;
+          const it = items.find((x) => x.id === id);
+          out.push({ pl, id, title: it ? cleanTitle(it.title) : id, msg: v.error || "자동 게시 실패", slot: v.slot || "" });
+        };
+        Object.entries(AUTOST.reels || {}).forEach(([id, v]) => push("reels", id, v));
+        Object.entries(AUTOST.cards || {}).forEach(([id, v]) => push("cards", id, v));
+        for (const pl of ["tiktok", "clip"]) Object.entries(AUTOST.cross?.[pl] || {}).forEach(([id, v]) => push(pl, id, v));
+        return out;
+      }
+      const errorEntries = () => autoEntries("error");
+      const pendingEntries = () => autoEntries("pending");
+      function renderMore() {
+        const errs = errorEntries(), pend = pendingEntries();
+        const longs = items.filter((x) => x.kind === "long" && !x.done && !x.draft).length;
+        const s = $("#moreSummary");
+        if (s) s.textContent = `오류 ${errs.length}건 · 예약 ${pend.length}건 · 롱폼 ${longs}건`;
+        const arrow = $("#moreArrow");
+        if (arrow) arrow.textContent = drawerOpen ? "[접기]" : "[더보기]";
+        $("#moreToggle")?.setAttribute("aria-expanded", String(drawerOpen));
+        const ec = $("#errorCard"), el = $("#errorList");
+        if (ec && el) {
+          ec.hidden = !errs.length;
+          el.innerHTML = errs.map((e) => `<div class="err-row"><span class="rev-badge hold">오류</span><div><b>${esc(plName(e.pl))} · ${esc(e.id)}</b><p class="muted">${esc(e.title)}</p><p class="state err">${esc(e.msg)}</p></div></div>`).join("");
+        }
+        const dr = $("#drawer");
+        if (dr) dr.hidden = !drawerOpen;
+      }
+      function renderDone() {
+        const box = $("#doneList");
+        if (!box) return;
+        const sched = items.filter((x) => phase(x) === "sched").sort((a, b) => new Date(a.done?.publishAt || a.publishAt) - new Date(b.done?.publishAt || b.publishAt));
+        const pub = items.filter((x) => phase(x) === "pub").sort((a, b) => new Date(b.done?.publishAt || b.done?.uploadedAt || b.publishAt) - new Date(a.done?.publishAt || a.done?.uploadedAt || a.publishAt));
+        const pend = pendingEntries(), errs = errorEntries();
+        const row = (cls, badge, title, sub, link) => `<div class="done-row"><span class="rev-badge ${cls}">${badge}</span><div class="done-info"><b>${esc(title)}</b><span>${sub}</span></div>${link ? `<a href="${esc(link)}" target="_blank" rel="noopener">보기</a>` : ""}</div>`;
+        const pendAll = [
+          ...sched.map((it) => ({ pl: "유튜브", title: cleanTitle(it.title), when: `예약됨 · ${whenLabel(new Date(it.done?.publishAt || it.publishAt))} 공개` })),
+          ...pend.map((p) => ({ pl: plName(p.pl), title: p.title, when: p.slot ? `예약됨 · ${p.slot} 자동 게시` : "예약됨" })),
+        ];
+        const postedAll = pub.map((it) => ({ pl: "유튜브", title: cleanTitle(it.title), when: `공개됨 · ${whenLabel(new Date(it.done?.publishAt || it.done?.uploadedAt || it.publishAt))}`, link: `https://youtu.be/${it.done.id}` }));
+        let html = "";
+        if (errs.length) html += `<h3 class="done-h">오류 <small>${errs.length}</small></h3>` + errs.map((e) => row("hold", "오류", `${plName(e.pl)} · ${e.title}`, `<span class="state err">${esc(e.msg)}</span>`, "")).join("");
+        html += `<h3 class="done-h">예약됨 <small>${pendAll.length}</small></h3>` + (pendAll.length ? pendAll.map((p) => row("pass", "예약", `${p.pl} · ${p.title}`, esc(p.when), "")).join("") : `<p class="muted">예약된 항목이 없어요.</p>`);
+        html += `<h3 class="done-h">발행 완료 <small>${postedAll.length}</small></h3>` + (postedAll.length ? postedAll.map((p) => row("pass", "완료", `${p.pl} · ${p.title}`, esc(p.when), p.link)).join("") : `<p class="muted">최근 2주 동안 공개된 영상이 없어요.</p>`);
+        box.innerHTML = html;
+        const sub = $("#schedSub");
+        if (sub) sub.textContent = `예약 ${pendAll.length} · 발행 ${postedAll.length} · 오류 ${errs.length}`;
+        if (mainTab === "done") {
+          const t = $("#headTitle"), dl = $("#headDeadline"), pg = $("#headProg");
+          if (t) t.textContent = "일정 · 완료";
+          if (pg) pg.style.width = "100%";
+          if (dl) dl.textContent = `예약 ${pendAll.length} · 발행 ${postedAll.length} · 오류 ${errs.length}`;
+        }
+      }
+
+      let fbId = null;
+      function openFeedback(id) {
+        const it = items.find((x) => x.id === id);
+        if (!it) return;
+        fbId = id;
+        const m = memoOf(id);
+        const chips = chipsOf(id);
+        $("#fbSub").textContent = cleanTitle(it.title);
+        $("#fbText").value = m.text || "";
+        $("#fbChips").innerHTML = CHIPLIST.map((c) => `<button type="button" class="chip ${chips.includes(c) ? "on" : ""}" data-fbchip="${esc(c)}" aria-pressed="${chips.includes(c)}">${esc(c)}</button>`).join("");
+        $("#fbBack").hidden = false;
+        document.body.style.overflow = "hidden";
+        setTimeout(() => { try { $("#fbText").focus(); } catch {} }, 60);
+      }
+      function closeFeedback() {
+        fbId = null;
+        $("#fbBack").hidden = true;
+        document.body.style.overflow = "";
+      }
+      async function heroPass(id) {
+        if (busy) return;
+        const it = items.find((x) => x.id === id);
+        if (!it) return;
+        const dup = isDup(it);
+        if (dup) return toast(`이미 등록된 영상이에요 (${dup})`);
+        setReviewStatus(id, "pass");
+        if (!connectedYT) {
+          heroIdx = 0;
+          render();
+          return toast("통과로 저장했어요. 유튜브 연결 후 '일괄 예약 업로드'를 눌러 주세요.");
+        }
+        busy = true;
+        lastUploadErr = "";
+        heroUpload = { id, pct: 0, msg: "예약 업로드 준비 중…", err: "" };
+        heroIdx = 0;
+        render();
+        const ok = await upload(id);
+        const failMsg = ok ? "" : heroUpload?.err || lastUploadErr || "다시 눌러 주세요";
+        heroUpload = null;
+        busy = false;
+        heroIdx = 0;
+        render();
+        if (ok) {
+          const nit = items.find((x) => x.id === id);
+          toast(`✓ 통과 · 자동 예약 완료 (${deadlineLabel(nit?.done?.publishAt || nit?.publishAt)} 공개)`);
+        } else {
+          toast(`업로드 실패: ${failMsg}`);
+        }
       }
 
       function render() {
         renderFeed();
         renderFocus();
-        applyMainTab(mainTab);
         const n = { wait: 0, sched: 0, pub: 0, draft: 0 };
         const rn = { all: items.length, wait: 0, pass: 0, hold: 0, done: 0 };
         items.forEach((it) => { n[phase(it)]++; rn[reviewStatus(it)] = (rn[reviewStatus(it)] || 0) + 1; });
@@ -718,6 +1008,8 @@
           const pubAt = it.done?.publishAt ? new Date(it.done.publishAt) : at;
           const st = { wait: `<span class="state">대기 중</span>`, sched: `<span class="state done">✓ 예약됨 · ${dayLabel(pubAt)} ${timeLabel(pubAt)} 공개</span>`, pub: `<span class="state done">✓ 공개됨</span>`, draft: `<span class="state">🍳 만드는 중 · ${esc(it.draft || "")}</span>` }[p];
           const revLabel = { wait: "검수 대기", pass: "✓ 통과", hold: "↺ 수정 요청", done: "발행 완료" }[rs];
+          const memoNow = memoOf(it.id);
+          const memoBar = memoNow.text || memoNow.chips.length ? `<div class="memo-line">📝 ${esc([memoNow.chips.join(", "), memoNow.text].filter(Boolean).join(" · "))}</div>` : "";
           const revBar = !it.done && !it.draft ? `<div class="rev-actions">
             <button class="btn sm ${rs === "pass" ? "pass-on" : "sub"}" data-rev="${it.id}" data-rs="pass">✓ 통과</button>
             <button class="btn sm ${rs === "hold" ? "hold-on" : "sub"}" data-rev="${it.id}" data-rs="hold">↺ 수정 요청</button>
@@ -735,6 +1027,7 @@
               <div class="t"><span class="badge ${it.kind}">${it.kind === "long" ? `${it.ep}편 본편` : it.kind === "daily" ? "데일리 쇼츠" : `${it.ep}편 쇼츠`}</span>${esc(it.title)}</div>
               <div class="row"><span class="rev-badge ${rs === "done" ? "pass" : rs}">${revLabel}</span>${st}${it.done ? ` <a href="https://youtu.be/${esc(it.done.id)}" target="_blank" rel="noopener">보기</a>` : ""}</div>
               ${revBar}
+              ${memoBar}
               ${algoBar}
               ${p === "wait" ? `<div class="row">
                 <input type="datetime-local" data-time="${it.id}" value="${localInput(at)}" aria-label="공개 시각" />
@@ -783,18 +1076,32 @@
         opened.forEach((id) => { const d = document.querySelector(`details[data-social="${id}"]`); if (d) d.open = true; });
         open.forEach((id) => { const d = $(`[data-social="${id}"]`); if (d) d.open = true; });
         renderClip();
+        renderMore();
+        renderDone();
+        applyMainTab(mainTab);
       }
 
       async function upload(id) {
         const it = items.find((x) => x.id === id);
         const card = $(`#it-${id}`);
-        const bar = card.querySelector(`[data-bar="${id}"]`);
-        const errEl = card.querySelector(`[data-err="${id}"]`);
-        const time = card.querySelector(`[data-time="${id}"]`)?.value;
-        const parent = card.querySelector(`[data-parent="${id}"]`)?.value.trim();
-        errEl.hidden = true;
-        bar.hidden = false;
-        const set = (f) => (bar.firstElementChild.style.width = `${Math.round(f * 100)}%`);
+        const bar = card?.querySelector(`[data-bar="${id}"]`) || null;
+        const errEl = card?.querySelector(`[data-err="${id}"]`) || null;
+        const time = card?.querySelector(`[data-time="${id}"]`)?.value;
+        const parent = card?.querySelector(`[data-parent="${id}"]`)?.value.trim() || "";
+        if (errEl) errEl.hidden = true;
+        if (bar) bar.hidden = false;
+        const set = (f) => {
+          const w = `${Math.round(f * 100)}%`;
+          if (bar?.firstElementChild) bar.firstElementChild.style.width = w;
+          if (heroUpload && heroUpload.id === id) {
+            heroUpload.pct = f;
+            heroUpload.msg = `예약 업로드 중… ${Math.round(f * 100)}%`;
+            const hm = $("#heroMsg");
+            if (hm && mainTab === "review") hm.textContent = heroUpload.msg;
+            const pb = document.querySelector(`[data-heropass="${id}"]`);
+            if (pb && mainTab === "review") pb.textContent = `업로드 중… ${Math.round(f * 100)}%`;
+          }
+        };
         set(0.03);
         try {
           const h = {};
@@ -820,19 +1127,22 @@
           set(1);
           it.done = { id: vid, privacy: "private", publishAt: h["x-yt-publish"] || it.publishAt };
           render();
-          $(`[data-notes="${id}"]`).innerHTML = f.notes.map((n) => `<li>${esc(n)}</li>`).join("");
+          const notesEl = $(`[data-notes="${id}"]`);
+          if (notesEl) notesEl.innerHTML = f.notes.map((n) => `<li>${esc(n)}</li>`).join("");
           return true;
         } catch (e) {
-          bar.hidden = true;
-          errEl.textContent = e.message;
-          errEl.hidden = false;
-          if (e.status === 409) card.querySelector(`[data-parentrow="${id}"]`).hidden = false;
+          if (bar) bar.hidden = true;
+          if (errEl) { errEl.textContent = e.message; errEl.hidden = false; }
+          lastUploadErr = e.message;
+          if (heroUpload && heroUpload.id === id) heroUpload.err = e.message;
+          if (e.status === 409) { const pr = card?.querySelector(`[data-parentrow="${id}"]`); if (pr) pr.hidden = false; }
           return false;
         }
       }
 
       async function run(ids) {
         busy = true;
+        revFilter = "all";
         render();
         for (const id of ids) {
           busy = true;
@@ -967,25 +1277,80 @@
       $("#tabReview").addEventListener("click", (e) => {
         const go = e.target.closest("[data-gomtab]");
         if (go) return applyMainTab(go.dataset.gomtab);
+        const nv = e.target.closest("[data-hero-nav]");
+        if (nv) {
+          if (!HERO_Q.length) return;
+          heroIdx = (heroIdx + Number(nv.dataset.heroNav) + HERO_Q.length) % HERO_Q.length;
+          renderFocus();
+          return;
+        }
+        const hp = e.target.closest("[data-heroplay]");
+        if (hp) {
+          const it = items.find((x) => x.id === hp.dataset.heroplay);
+          if (!it?.video) return toast("미리보기 영상이 없어요.");
+          if (hp.querySelector("video")) return;
+          hp.classList.add("playing");
+          hp.innerHTML = `<video controls autoplay playsinline preload="metadata" poster="${RAW + esc(pick(it))}" src="${CDN + esc(it.video)}" onerror="this.src='${RAW + esc(it.video)}'"></video>`;
+          return;
+        }
+        const ch = e.target.closest("[data-chip]");
+        if (ch) {
+          const it = HERO_Q[heroIdx];
+          if (!it) return;
+          const c = ch.dataset.chip;
+          const cur = chipsOf(it.id);
+          const next = cur.includes(c) ? cur.filter((x) => x !== c) : [...cur, c];
+          setChips(it.id, next);
+          ch.classList.toggle("on", next.includes(c));
+          ch.setAttribute("aria-pressed", String(next.includes(c)));
+          return;
+        }
+        const hm = e.target.closest("[data-herohold]");
+        if (hm) return openFeedback(hm.dataset.herohold);
+        const hpass = e.target.closest("[data-heropass]");
+        if (hpass) return heroPass(hpass.dataset.heropass);
         const fr = e.target.closest("[data-frev]");
         if (fr) {
           setReviewStatus(fr.dataset.frev, fr.dataset.rs);
           return render();
         }
-        const fp = e.target.closest("[data-fpv]");
-        if (fp) {
-          const it = items.find((x) => x.id === fp.dataset.fpv);
-          const pv = $("#focusPv");
-          if (pv.hidden && it?.video) {
-            pv.innerHTML = `<video controls playsinline preload="metadata" style="width:100%;border-radius:14px;background:#000" poster="${RAW + esc(pick(it))}" src="${CDN + esc(it.video)}" onerror="this.src='${RAW + esc(it.video)}'"></video>`;
-            pv.hidden = false;
-            fp.textContent = "미리보기 닫기";
-          } else {
-            pv.innerHTML = "";
-            pv.hidden = true;
-            fp.textContent = "▶ 미리보기 재생 (옵션 · 데이터 사용)";
-          }
+      });
+      $("#tabReview").addEventListener("keydown", (e) => {
+        if (e.key !== "Enter" && e.key !== " ") return;
+        const hp = e.target.closest("[data-heroplay]");
+        if (hp) { e.preventDefault(); hp.click(); }
+      });
+      $("#moreToggle").addEventListener("click", () => { drawerOpen = !drawerOpen; renderMore(); });
+      $("#fbBack").addEventListener("click", (e) => { if (e.target === $("#fbBack")) closeFeedback(); });
+      $("#fbCancel").addEventListener("click", closeFeedback);
+      $("#fbChips").addEventListener("click", (e) => {
+        const c = e.target.closest("[data-fbchip]");
+        if (!c || !fbId) return;
+        const name = c.dataset.fbchip;
+        const cur = chipsOf(fbId);
+        const next = cur.includes(name) ? cur.filter((x) => x !== name) : [...cur, name];
+        setChips(fbId, next);
+        c.classList.toggle("on", next.includes(name));
+        c.setAttribute("aria-pressed", String(next.includes(name)));
+      });
+      $("#fbSend").addEventListener("click", () => {
+        if (!fbId) return;
+        const id = fbId;
+        const text = $("#fbText").value.trim();
+        const chips = chipsOf(id);
+        if (!text && !chips.length) {
+          $("#fbSub").textContent = "칩을 고르거나 한 줄 피드백을 적어 주세요";
+          $("#fbText").focus();
+          return;
         }
+        setMemo(id, { text, chips, at: new Date().toISOString() });
+        setReviewStatus(id, "hold");
+        const msg = [chips.join(", "), text].filter(Boolean).join(" · ");
+        try { navigator.clipboard?.writeText(msg).catch(() => {}); } catch {}
+        closeFeedback();
+        heroIdx = 0;
+        render();
+        toast(`수정 요청 저장 · ${msg}`);
       });
       $("#bottomNav")?.addEventListener("click", (e) => {
         const b = e.target.closest("[data-mtab]");
@@ -1225,6 +1590,7 @@
             const t = await api("yt/token", { "x-yt-code": g });
             $("#token").textContent = t.refreshToken;
             show("#tokenCard");
+            drawerOpen = true;
           } else if (q.get("error")) {
             history.replaceState(null, "", "/upload.html");
             err("구글 연결을 취소했어요. 다시 '유튜브 연결'을 눌러 주세요.");
@@ -1241,6 +1607,8 @@
           renderInsta();
           show("#setupCard", !s.ready);
           show("#connectCard", s.ready && !s.connected && $("#tokenCard").hidden);
+          connectedYT = Boolean(s.connected);
+          if (!s.ready || !s.connected || !$("#tokenCard").hidden) drawerOpen = true;
           if (s.expired) err("유튜브 연결 키가 만료됐어요. 아래 '유튜브 연결'을 눌러 새 키를 받고, Vercel의 YT_REFRESH_TOKEN 을 바꾼 뒤 다시 배포해 주세요. (구글 OAuth 동의 화면을 '프로덕션'으로 바꿔 두면 7일마다 끊기지 않아요)");
           show("#sumCard", true);
           $("#channel").textContent = s.connected ? `${s.channel} 채널에 연결됐어요` : "아직 연결 전이라 올린 상태는 확인하지 못해요";
@@ -1251,6 +1619,8 @@
         } catch (e) {
           if (e.status === 401 && /접근 코드/.test(e.message)) {
             show("#codeCard");
+            drawerOpen = true;
+            renderMore();
             return;
           }
           err(e.message);
@@ -1258,10 +1628,5 @@
       }
       load();
     </script>
-    <nav class="bnav" id="bottomNav" aria-label="판독기 탭">
-      <button type="button" class="on" data-mtab="review">1. 검수</button>
-      <button type="button" data-mtab="deploy">2. 예약·배포</button>
-      <button type="button" data-mtab="done">3. 완료·정리</button>
-    </nav>
   </body>
 </html>
