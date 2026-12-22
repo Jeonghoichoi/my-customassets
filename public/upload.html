@@ -833,6 +833,7 @@
         const chips = chipsOf(it.id);
         const up = heroUpload && heroUpload.id === it.id ? heroUpload : null;
         const pctTxt = up ? `${Math.round((up.pct || 0) * 100)}%` : "";
+        const upTxt = up ? (up.stage === "reels" ? "인스타 릴스 업로드 중…" : `유튜브 업로드 중… ${pctTxt}`) : "";
         box.innerHTML = `<article class="hero-card" id="heroCard">
           <div class="hero-stage">
             <div class="hero-media" role="button" tabindex="0" aria-label="탭해서 재생" data-heroplay="${esc(it.id)}">
@@ -850,7 +851,7 @@
         </div>
         <div class="hero-actions">
           <button type="button" class="btn-hold" data-herohold="${esc(it.id)}" ${busy ? "disabled" : ""}>수정 요청</button>
-          <button type="button" class="btn-pass" data-heropass="${esc(it.id)}" ${busy ? "disabled" : ""}>${up ? `업로드 중… ${pctTxt}` : "통과 · 자동 업로드"}</button>
+          <button type="button" class="btn-pass" data-heropass="${esc(it.id)}" ${busy ? "disabled" : ""}>${up ? upTxt : "통과 · 자동 업로드"}</button>
         </div>
         <p class="hero-msg" id="heroMsg">${esc(up ? up.msg : "")}</p>`;
         updateHead();
@@ -933,6 +934,26 @@
         $("#fbBack").hidden = true;
         document.body.style.overflow = "";
       }
+      // 이미 게시·예약·건너뜀인 릴스인지 (서버 auto.json 기록 + 이 기기의 수동 게시 기록)
+      const reelBlocked = (it) => {
+        const r = AUTOST.reels?.[it.id];
+        if (r && ["posted", "pending", "skipped"].includes(r.status)) {
+          const word = r.status === "pending" ? "예약됨" : r.status === "skipped" ? "건너뜀" : "완료";
+          return `릴스 ${word}${r.slot ? ` (${r.slot})` : ""}`;
+        }
+        if (social()[it.id]?.reels) return "릴스 완료";
+        return "";
+      };
+      // 틱톡은 서버 업로드 API가 없어서 캡션을 클립보드에 복사만 해 둬요 (실패해도 무시)
+      async function copyTikTokCaption(it) {
+        try {
+          if (!navigator.clipboard?.writeText) return false;
+          await navigator.clipboard.writeText(caption("tiktok", it));
+          return true;
+        } catch {
+          return false;
+        }
+      }
       async function heroPass(id) {
         if (busy) return;
         const it = items.find((x) => x.id === id);
@@ -947,21 +968,62 @@
         }
         busy = true;
         lastUploadErr = "";
-        heroUpload = { id, pct: 0, msg: "예약 업로드 준비 중…", err: "" };
+        heroUpload = { id, pct: 0, msg: "유튜브 업로드 준비 중…", err: "", stage: "yt" };
         heroIdx = 0;
         render();
-        const ok = await upload(id);
+        // 1) 유튜브 예약 업로드 (이미 유튜브에 올라간 영상이면 건너뛰고 릴스 단계로)
+        let ok = Boolean(it.done);
+        if (!ok) ok = await upload(id);
         const failMsg = ok ? "" : heroUpload?.err || lastUploadErr || "다시 눌러 주세요";
+        if (!ok) {
+          heroUpload = null;
+          busy = false;
+          heroIdx = 0;
+          render();
+          return toast(`업로드 실패: ${failMsg}`);
+        }
+        // 2) 인스타 릴스: 숏폼·데일리만. 롱폼은 대상 아님, 연결 안 됨·이미 게시/대기/건너뜀은 건너뜀
+        //    릴스가 실패해도 유튜브 예약 완료는 그대로 유지하고 사유만 토스트에 남겨요
+        let reel = "";
+        let reelNote = "";
+        if (it.kind !== "long") {
+          const blocked = reelBlocked(it);
+          if (blocked) { reel = "skip"; reelNote = blocked; }
+          else if (!it.video) { reel = "skip"; reelNote = "릴스 영상 파일 없음"; }
+          else if (!snsOk("reels")) { reel = "skip"; reelNote = "릴스 연결 안 됨"; }
+          else {
+            heroUpload = { id, pct: 1, msg: "인스타 릴스 업로드 중…", err: "", stage: "reels" };
+            render();
+            const say = (t) => {
+              if (heroUpload && heroUpload.id === id) {
+                heroUpload.msg = t;
+                const hm = $("#heroMsg");
+                if (hm && mainTab === "review") hm.textContent = t;
+              }
+            };
+            try {
+              say("인스타 릴스: 올리는 중…");
+              await snsRun(id, "reels", say);
+              reel = "done";
+            } catch (e) {
+              reel = "fail";
+              reelNote = e.message || "릴스 업로드 실패";
+            }
+          }
+        }
         heroUpload = null;
         busy = false;
         heroIdx = 0;
         render();
-        if (ok) {
-          const nit = items.find((x) => x.id === id);
-          toast(`✓ 통과 · 자동 예약 완료 (${deadlineLabel(nit?.done?.publishAt || nit?.publishAt)} 공개)`);
-        } else {
-          toast(`업로드 실패: ${failMsg}`);
-        }
+        const nit = items.find((x) => x.id === id) || it;
+        const when = deadlineLabel(nit.done?.publishAt || nit.publishAt);
+        if (it.kind === "long") return toast(`✓ 통과 · 자동 예약 완료 (${when} 공개)`);
+        // 3) 틱톡: 서버 API가 없어 캡션을 복사해 두고 직접 업로드하도록 안내
+        const tt = await copyTikTokCaption(nit);
+        const ttNote = tt ? "틱톡 캡션 복사됨(직접 업로드 필요)" : "틱톡 캡션을 복사해 직접 업로드";
+        if (reel === "done") toast(`✓ 통과 · 유튜브 완료 (${when} 공개) · 인스타 릴스 완료 · ${ttNote}`);
+        else if (reel === "fail") toast(`유튜브 완료 (${when} 공개) · 릴스 실패(${reelNote}) · ${ttNote}`);
+        else toast(`✓ 통과 · 유튜브 완료 (${when} 공개) · ${reelNote} · ${ttNote}`);
       }
 
       function render() {
@@ -1093,13 +1155,13 @@
         const set = (f) => {
           const w = `${Math.round(f * 100)}%`;
           if (bar?.firstElementChild) bar.firstElementChild.style.width = w;
-          if (heroUpload && heroUpload.id === id) {
+          if (heroUpload && heroUpload.id === id && heroUpload.stage !== "reels") {
             heroUpload.pct = f;
-            heroUpload.msg = `예약 업로드 중… ${Math.round(f * 100)}%`;
+            heroUpload.msg = `유튜브 업로드 중… ${Math.round(f * 100)}%`;
             const hm = $("#heroMsg");
             if (hm && mainTab === "review") hm.textContent = heroUpload.msg;
             const pb = document.querySelector(`[data-heropass="${id}"]`);
-            if (pb && mainTab === "review") pb.textContent = `업로드 중… ${Math.round(f * 100)}%`;
+            if (pb && mainTab === "review") pb.textContent = `유튜브 업로드 중… ${Math.round(f * 100)}%`;
           }
         };
         set(0.03);
