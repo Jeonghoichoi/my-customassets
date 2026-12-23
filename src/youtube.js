@@ -111,6 +111,27 @@ async function uploads() {
 
 const norm = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
+// 태그 정돈: 앞뒤 공백·빈 값·중복(대소문자 무시)을 걷어내고,
+// 유튜브 500자 제한을 피하도록 쉼표 포함 총 길이 maxChars(기본 450자)와 maxCount 안에서 앞쪽(중요한) 태그부터 남겨요
+function cleanTags(tags, maxChars = 450, maxCount = 15) {
+  const seen = new Set();
+  const out = [];
+  let chars = 0;
+  for (const raw of Array.isArray(tags) ? tags : []) {
+    const tag = String(raw ?? "").trim();
+    if (!tag) continue;
+    const key = tag.toLowerCase();
+    if (seen.has(key)) continue;
+    const add = tag.length + (out.length ? 1 : 0); // 유튜브에서 쉼표로 이어 붙인 길이
+    if (out.length >= maxCount) break;
+    if (chars + add > maxChars) continue;
+    seen.add(key);
+    out.push(tag);
+    chars += add;
+  }
+  return out;
+}
+
 async function status() {
   const c = cfg();
   const q = queue();
@@ -184,14 +205,23 @@ async function start(id, headers) {
     snippet: {
       title: it.title,
       description: await describe(it, headers),
-      tags: it.tags,
-      categoryId: "27", // 교육
+      tags: cleanTags(it.tags, 450, it.kind === "long" ? 20 : 15),
+      categoryId: String(it.categoryId || "27"), // 기본 교육(27), 항목별 오버라이드 허용
       defaultLanguage: "ko",
       defaultAudioLanguage: "ko",
     },
-    status: { privacyStatus: "private", publishAt: publishTime(it, headers), selfDeclaredMadeForKids: false, embeddable: true },
+    status: {
+      privacyStatus: "private",
+      publishAt: publishTime(it, headers),
+      selfDeclaredMadeForKids: false,
+      embeddable: true,
+      publicStatsViewable: true,
+      license: "youtube",
+      containsSyntheticMedia: Boolean(it.containsSyntheticMedia), // 비현실적 2D 일러스트/자막 보조는 false, 실사 AI 영상만 true
+    },
   };
-  const res = await yt("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=true", {
+  const notifySubscribers = it.notifySubscribers === false ? "false" : "true";
+  const res = await yt(`https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=${notifySubscribers}`, {
     method: "POST",
     headers: { "content-type": "application/json; charset=utf-8", "x-upload-content-length": String(it.size), "x-upload-content-type": "video/mp4" },
     body: JSON.stringify(body),
@@ -293,6 +323,7 @@ async function finish(id, headers) {
 
 // 이미 예약한 영상의 공개 시각 옮기기 (아직 비공개 예약 상태일 때만)
 async function reschedule(id, headers) {
+  const it = item(id);
   const videoId = headers["x-yt-video"] || "";
   if (!/^[\w-]{6,20}$/.test(videoId)) throw fail(400, "영상 ID가 이상해요.");
   const at = publishTime({ publishAt: "" }, headers);
@@ -308,10 +339,12 @@ async function reschedule(id, headers) {
       status: {
         privacyStatus: "private",
         publishAt: at,
-        embeddable: st.embeddable,
-        license: st.license,
-        publicStatsViewable: st.publicStatsViewable,
-        selfDeclaredMadeForKids: st.madeForKids ?? false,
+        embeddable: st.embeddable ?? true,
+        license: st.license || "youtube",
+        publicStatsViewable: st.publicStatsViewable ?? true,
+        selfDeclaredMadeForKids: st.selfDeclaredMadeForKids ?? st.madeForKids ?? false,
+        containsSyntheticMedia:
+          typeof st.containsSyntheticMedia === "boolean" ? st.containsSyntheticMedia : Boolean(it.containsSyntheticMedia),
       },
     }),
   });
@@ -394,4 +427,4 @@ async function stats() {
   }));
 }
 
-module.exports = { handleYt, uploads, autoUpload, stats };
+module.exports = { handleYt, uploads, autoUpload, stats, cleanTags };
