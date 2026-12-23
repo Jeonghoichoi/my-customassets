@@ -1,46 +1,26 @@
 {
- "date": "2026-12-23",
- "at": "2026-12-22T22:45:14.454Z",
+ "date": "2026-12-24",
+ "at": "2026-12-23T22:45:15.415Z",
  "items": [
   {
    "kind": "reply",
    "pl": "threads",
-   "id": "18119458967122323",
-   "user": "after6.dart",
-   "text": "저는 ETF 코어에 개별주는 작게 얹는 쪽입니다. 30~50년 배당 이력이라는 기준이 명확해서 보기 좋네요.",
-   "url": "https://www.threads.com/@after6.dart/post/DhNZ6PMk-Mk",
-   "at": "2026-12-21T11:47:14+0000",
-   "on": "2026-12-21-eve"
+   "id": "18124320218072820",
+   "user": "cellstock_official",
+   "text": "물리면 강제 장투가 되는 그 경험, 한 번 겪으면 급등 소식에도 손이 먼저 안 나가죠. 구경만 할 수 있게 된 것도 결국 그때 데인 덕분인 것 같아요.",
+   "url": "https://www.threads.com/@cellstock_official/post/DhR1mR9jsdQ",
+   "at": "2026-12-23T05:06:10+0000",
+   "on": "2026-12-22-eve"
   },
   {
    "kind": "reply",
    "pl": "threads",
-   "id": "18508664446109916",
-   "user": "slow_rich_lab",
-   "text": "저도 금리 높을 때 현금이랑 단기채권에 묶어두고 관망하는 게 제일 마음 편하더라고요.",
-   "url": "https://www.threads.com/@slow_rich_lab/post/DhPxfeZo2hM",
-   "at": "2026-12-22T09:51:46+0000",
-   "on": "2026-12-22-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18084776600724474",
-   "user": "guksung2",
-   "text": "돈이 있어야 뭘 하지",
-   "url": "https://www.threads.com/@guksung2/post/DhOwOn8ErCD",
-   "at": "2026-12-22T00:21:30+0000",
-   "on": "2026-12-22-am"
-  },
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18214413535371896",
-   "user": "ohit_economy",
-   "text": "어제는 지수 상승폭보다 기관이 얼마나 샀는지에 눈이 가더라",
-   "url": "https://www.threads.com/@ohit_economy/post/DhOqxS5GZ5n",
-   "at": "2026-12-21T23:33:48+0000",
-   "on": "2026-12-22-am"
+   "id": "18141692548736085",
+   "user": "chef_hyunjae",
+   "text": "반하리 왔어! 수익 작아도 먹는 게 먼저라는 말 진짜 공감해, 기준 세우는 모습 멋지다 🔥",
+   "url": "https://www.threads.com/@chef_hyunjae/post/DhR8DlCj1ir",
+   "at": "2026-12-23T06:02:34+0000",
+   "on": "2026-12-23-pm"
   }
  ],
  "errors": [
@@ -98,11 +78,6 @@
    "url": "https://www.instagram.com/explore/tags/%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B6%80%EC%97%85/"
   }
  ],
- "drafts": {
-  "threads:18119458967122323": "고마워! ETF 코어에 개별주 조금 얹는 거 나랑 비슷하네. 개별주는 어떤 기준으로 골라?",
-  "threads:18508664446109916": "공감 고마워. 나도 현금이랑 배당을 3~6개월 단기채에 굴리면서 관망 중이야. 만기는 보통 얼마로 잡아?",
-  "threads:18084776600724474": "댓글 고마워. 맞아, 나도 처음엔 월 배당 10만 원 채우기도 힘들었어. 요즘은 뭐부터 모으고 있어?",
-  "threads:18214413535371896": "고마워! 지수 상승폭보다 누가 샀는지 보는 거 좋은 습관 같아. 기관 매수는 주로 어디서 확인해?"
- },
+ "drafts": {},
  "sent": {}
 }
