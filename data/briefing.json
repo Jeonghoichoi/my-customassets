@@ -1,541 +1,266 @@
 {
-  "date": "2026-12-23",
-  "generatedAt": "2026-12-22T22:05:00Z",
-  "headline": "미 의회의 대중 반도체 수출통제법 통과로 반도체가 급락해 코스피가 2.21% 내린 5,173에 마쳤고, S&P 500도 0.42% 내렸어요.",
+  "date": "2026-12-24",
+  "generatedAt": "2026-12-23T22:03:00Z",
+  "headline": "트럼프의 반도체 수출통제법 반대 발언에 미국 반도체가 반등해 나스닥이 1.14% 올랐고, 코스피는 기관 매수와 원전 강세로 0.97% 오른 5,223에 마쳤어요.",
   "us": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "closed": false,
     "indices": [
-      {
-        "name": "S&P 500",
-        "value": 7318.07,
-        "changePct": -0.42
-      },
-      {
-        "name": "나스닥",
-        "value": 24745.98,
-        "changePct": -1.08
-      },
-      {
-        "name": "다우",
-        "value": 49781.23,
-        "changePct": -0.04
-      },
-      {
-        "name": "러셀2000",
-        "value": 2676.87,
-        "changePct": -0.7
-      }
+      { "name": "S&P 500", "value": 7378.44, "changePct": 0.82 },
+      { "name": "나스닥", "value": 25028.96, "changePct": 1.14 },
+      { "name": "다우", "value": 50106.46, "changePct": 0.65 },
+      { "name": "러셀2000", "value": 2687.34, "changePct": 0.39 }
     ],
     "macro": [
-      {
-        "name": "미 10년물",
-        "value": "5.02%",
-        "change": "보합",
-        "dir": 0
-      },
-      {
-        "name": "달러인덱스",
-        "value": null,
-        "change": null,
-        "dir": 0
-      },
-      {
-        "name": "WTI",
-        "value": "$84.5",
-        "change": "+3% 넘게",
-        "dir": 1
-      },
-      {
-        "name": "금",
-        "value": "$3,613",
-        "change": "-0.6%",
-        "dir": -1
-      },
-      {
-        "name": "비트코인",
-        "value": null,
-        "change": null,
-        "dir": 0
-      },
-      {
-        "name": "VIX",
-        "value": "17.31",
-        "change": "+1.8%",
-        "dir": 1
-      }
+      { "name": "미 10년물", "value": "5.03%", "change": "보합권", "dir": 0 },
+      { "name": "달러인덱스", "value": null, "change": null, "dir": 0 },
+      { "name": "WTI", "value": "$81.4", "change": "-3.5%", "dir": -1 },
+      { "name": "금", "value": "$3,636", "change": "+0.8%", "dir": 1 },
+      { "name": "비트코인", "value": "$46,957", "change": "-2.1%", "dir": -1 },
+      { "name": "VIX", "value": "15.68", "change": "-9.6%", "dir": -1 }
     ],
     "movers": [
-      {
-        "name": "케이던스",
-        "symbol": "CDNS",
-        "changePct": -13.9,
-        "why": "반도체 설계 소프트웨어주가 칩 규제 충격에 크게 밀렸어요. 단일 원인은 확인되지 않았어요."
-      },
-      {
-        "name": "시놉시스",
-        "symbol": "SNPS",
-        "changePct": -10.7,
-        "why": "케이던스와 함께 반도체 설계 소프트웨어주가 급락했어요."
-      },
-      {
-        "name": "마벨 테크놀로지",
-        "symbol": "MRVL",
-        "changePct": -7.6,
-        "why": "대중 수출통제법 통과에 AI 반도체주가 일제히 약했어요."
-      },
-      {
-        "name": "AMD",
-        "symbol": "AMD",
-        "changePct": -5.8,
-        "why": "첨단 AI 칩의 중국 판매 제한 우려가 커졌어요."
-      },
-      {
-        "name": "엔비디아",
-        "symbol": "NVDA",
-        "changePct": -4.6,
-        "why": "수출통제법에 더해 S&P가 신용등급을 AA에서 AA-로 낮췄어요."
-      }
+      { "name": "앤트로픽", "symbol": null, "changePct": 10.92, "why": "이틀간 11% 가까이 빠진 뒤 기술주 반등에 크게 올랐어요" },
+      { "name": "엔비디아", "symbol": "NVDA", "changePct": 4.36, "why": "전날 수출통제법 우려로 급락한 뒤 저가 매수가 들어왔어요" },
+      { "name": "코어위브", "symbol": null, "changePct": 6.6, "why": "AI 인프라주가 함께 반등했어요" },
+      { "name": "브로드컴", "symbol": "AVGO", "changePct": 2.75, "why": "반도체 투자심리가 살아나며 올랐어요" },
+      { "name": "아이온큐", "symbol": null, "changePct": -4.6, "why": "S&P 500 안에서 가장 크게 내린 종목 중 하나였어요" }
     ]
   },
   "kr": {
-    "date": "2026-12-22",
+    "date": "2026-12-23",
     "closed": false,
     "indices": [
-      {
-        "name": "코스피",
-        "value": 5173.41,
-        "changePct": -2.21
-      },
-      {
-        "name": "코스닥",
-        "value": 744.27,
-        "changePct": -1.97
-      }
+      { "name": "코스피", "value": 5223.44, "changePct": 0.97 },
+      { "name": "코스닥", "value": 740.53, "changePct": -0.5 }
     ],
-    "fx": {
-      "name": "원·달러",
-      "value": "1,339.3원",
-      "change": "+6.9원",
-      "dir": 1
-    },
+    "fx": { "name": "원·달러", "value": "1,338.9원", "change": "-0.4원", "dir": -1 },
     "movers": [
-      {
-        "name": "SK하이닉스",
-        "symbol": "000660",
-        "changePct": -5.21,
-        "why": "미국 수출통제 강화에 외국인 매도가 몰렸어요."
-      },
-      {
-        "name": "삼성전자",
-        "symbol": "005930",
-        "changePct": -3.61,
-        "why": "외국인이 가장 많이 판 종목이에요. 중국 공장 규제 불확실성이 부담이에요."
-      },
-      {
-        "name": "한국항공우주",
-        "symbol": "047810",
-        "changePct": 6.12,
-        "why": "한미 정상회담 뒤 국방비 확대 재확인과 수주 기대가 이어졌어요."
-      },
-      {
-        "name": "삼성에피스홀딩스",
-        "symbol": null,
-        "changePct": 14.16,
-        "why": "제약·바이오로 순환매가 들어오며 크게 올랐어요."
-      },
-      {
-        "name": "삼성바이오로직스",
-        "symbol": "207940",
-        "changePct": 2.93,
-        "why": "반도체에서 빠진 돈이 제약 업종으로 옮겨갔어요."
-      }
+      { "name": "두산에너빌리티", "symbol": "034020", "changePct": null, "why": "EU가 체코 원전 금융을 승인했다는 소식에 급등했어요" },
+      { "name": "유니온머티리얼", "symbol": null, "changePct": 30.0, "why": "중국 희토류 수출 제한 우려에 상한가까지 올랐어요" },
+      { "name": "고려아연", "symbol": "010130", "changePct": 9.39, "why": "희토류·핵심광물 공급망 주목에 크게 올랐어요" },
+      { "name": "삼성전자", "symbol": "005930", "changePct": 1.06, "why": "장중 4% 가까이 올랐다가 상승폭을 많이 반납했어요" },
+      { "name": "SK하이닉스", "symbol": "000660", "changePct": -0.42, "why": "장 초반 강세를 지키지 못하고 약보합으로 마쳤어요" }
     ],
     "flows": {
       "foreign": {
-        "kospi": null,
-        "kosdaq": null,
+        "kospi": 2179,
+        "kosdaq": -1106,
         "buy": [],
-        "sell": [
-          {
-            "name": "삼성전자",
-            "symbol": "005930",
-            "amount": -4380
-          },
-          {
-            "name": "SK하이닉스",
-            "symbol": "000660",
-            "amount": -3067
-          }
-        ],
+        "sell": [],
         "into": null,
-        "outOf": "반도체",
-        "note": "코스피에서 1조1천억~1조5천억 원을 순매도했어요(기사마다 집계가 달라 숫자는 비워 뒀어요). 13거래일 연속 순매도로 누적 약 13.7조 원이에요. 종목 금액은 헤럴드경제 기준이에요."
+        "outOf": null,
+        "note": "13거래일 연속 순매도 끝에 14거래일 만에 순매수로 돌아섰어요. 장 마감 직후 집계라 매체마다 금액이 조금씩 달라요."
       },
       "institution": {
-        "kospi": null,
-        "kosdaq": -1499,
+        "kospi": 10274,
+        "kosdaq": -500,
+        "buy": [],
+        "sell": [],
+        "into": "원전·건설·방산·바이오",
+        "outOf": "반도체",
+        "note": "투신과 사모펀드가 매수를 이끌었고, 연기금 등은 순매도했어요. 외국인·기관 합산 순매수 1위는 삼성전자(약 1,757억 원)였어요."
+      },
+      "individual": {
+        "kospi": -12450,
+        "kosdaq": 1471,
         "buy": [],
         "sell": [],
         "into": null,
         "outOf": null,
-        "note": "코스피에서는 오전 내내 팔다가 오후에 소폭 순매수(수십억~수백억 원)로 돌아섰어요. 연기금 등 세부 주체는 확인하지 못했어요."
+        "note": null
       },
-      "individual": {
-        "kospi": null,
-        "kosdaq": null,
-        "buy": [],
-        "sell": [],
-        "into": "반도체 대형주",
-        "outOf": null,
-        "note": "코스피에서 1조 원 넘게 순매수하며 외국인 물량을 받아냈어요. 코스닥에서도 3천억 원 넘게 샀어요."
-      },
-      "summary": "외국인이 반도체를 대거 팔고 개인이 받아냈어요. 기관은 코스피에서 거의 중립이었어요."
+      "summary": "기관이 1조 원 넘게 사고 외국인도 소폭 순매수했지만, 개인은 1조 원 넘게 팔아 방향이 엇갈렸어요."
     }
   },
-  "usFlows": "12월 들어 미국 현물 비트코인 ETF에서 약 20억 달러가 순유출됐어요(블룸버그, 21일까지). 주식 ETF 일간 자금 흐름은 확인하지 못했어요.",
-  "themes": [
-    {
-      "key": "semis",
-      "name": "반도체",
-      "hot": true,
-      "us": {
-        "changePct": -4.57,
-        "proxy": "필라델피아 반도체 지수"
-      },
-      "kr": {
-        "changePct": -4.06,
-        "proxy": "코스피 전기·전자"
-      },
-      "summary": "수출통제법 통과에 양쪽 시장 모두 급락했어요.",
-      "detail": "미 하원이 대중 첨단 AI 칩·장비 수출을 막는 수출통제법을 331대 0으로 통과시켜 트럼프 대통령 서명만 남았어요. 동맹국도 장비 통제를 맞추도록 해 장비·설계주까지 흔들렸고, 한국은 외국인이 삼성전자·SK하이닉스를 집중 매도했어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        {
-          "name": "엔비디아",
-          "symbol": "NVDA",
-          "changePct": -4.6
-        },
-        {
-          "name": "AMD",
-          "symbol": "AMD",
-          "changePct": -5.8
-        },
-        {
-          "name": "SK하이닉스",
-          "symbol": "000660",
-          "changePct": -5.21
-        },
-        {
-          "name": "삼성전자",
-          "symbol": "005930",
-          "changePct": -3.61
-        }
-      ]
-    },
-    {
-      "key": "bigtech",
-      "name": "빅테크(AI·플랫폼)",
-      "hot": false,
-      "us": {
-        "changePct": -1.33,
-        "proxy": "나스닥 100"
-      },
-      "kr": null,
-      "summary": "칩주는 약했지만 메타·아마존은 올랐어요.",
-      "detail": "나스닥 100은 엔비디아 하락 영향으로 1.33% 내렸어요. 반면 메타와 아마존은 1%대 올라 플랫폼주로는 매수가 이어졌어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        {
-          "name": "메타",
-          "symbol": "META",
-          "changePct": 1.3
-        },
-        {
-          "name": "아마존",
-          "symbol": "AMZN",
-          "changePct": 1.2
-        }
-      ]
-    },
-    {
-      "key": "security",
-      "name": "정보보안",
-      "hot": false,
-      "us": null,
-      "kr": null,
-      "summary": "미국 보안주 움직임은 확인하지 못했고, 국내 안랩은 올랐어요.",
-      "detail": "코스닥 약세 속에서도 안랩은 3.79% 올랐어요. 미국 사이버보안 ETF 등락은 확인하지 못했어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        {
-          "name": "안랩",
-          "symbol": null,
-          "changePct": 3.79
-        }
-      ]
-    },
-    {
-      "key": "health",
-      "name": "헬스케어·바이오",
-      "hot": true,
-      "us": null,
-      "kr": {
-        "changePct": 2.43,
-        "proxy": "코스피 제약"
-      },
-      "summary": "반도체에서 빠진 돈이 제약·바이오로 옮겨갔어요.",
-      "detail": "코스피 제약 업종이 2.43% 올라 가장 강했어요. 미국에서도 길리어드가 장중 S&P 500 상승률 1위에 오르며 방어적 헬스케어 수요가 보였어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        {
-          "name": "삼성바이오로직스",
-          "symbol": "207940",
-          "changePct": 2.93
-        },
-        {
-          "name": "셀트리온",
-          "symbol": "068270",
-          "changePct": 2.89
-        },
-        {
-          "name": "삼성에피스홀딩스",
-          "symbol": null,
-          "changePct": 14.16
-        }
-      ]
-    },
-    {
-      "key": "battery",
-      "name": "2차전지·전기차",
-      "hot": false,
-      "us": null,
-      "kr": null,
-      "summary": "국내 2차전지주는 대체로 약했어요.",
-      "detail": "LG에너지솔루션은 소폭 내렸고 에코프로비엠·롯데에너지머티리얼즈는 3~7% 밀렸어요. 뚜렷한 개별 재료보다는 시장 전체 약세 영향이었어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        {
-          "name": "LG에너지솔루션",
-          "symbol": "373220",
-          "changePct": -0.43
-        },
-        {
-          "name": "에코프로비엠",
-          "symbol": "247540",
-          "changePct": -3.7
-        },
-        {
-          "name": "에코프로",
-          "symbol": "086520",
-          "changePct": -1.11
-        }
-      ]
-    },
-    {
-      "key": "finance",
-      "name": "금융·보험",
-      "hot": false,
-      "us": {
-        "changePct": 0.6,
-        "proxy": "금융 ETF(XLF)"
-      },
-      "kr": {
-        "changePct": -1.28,
-        "proxy": "코스피 보험"
-      },
-      "summary": "미국 금융주는 올랐고 국내 보험주는 내렸어요.",
-      "detail": "미국은 기술주에서 빠진 돈이 금융·유틸리티 등으로 옮겨가 금융 ETF가 0.6%쯤 올랐어요. 국내는 삼성생명이 2.46% 내리며 보험 업종이 약했어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        {
-          "name": "삼성생명",
-          "symbol": "032830",
-          "changePct": -2.46
-        }
-      ]
-    },
-    {
-      "key": "energy",
-      "name": "에너지·원자재",
-      "hot": false,
-      "us": {
-        "changePct": 1.5,
-        "proxy": "에너지 ETF(XLE)"
-      },
-      "kr": null,
-      "summary": "호르무즈 해협 유조선 공격에 유가가 뛰며 에너지주가 강했어요.",
-      "detail": "WTI가 3% 넘게 올라 배럴당 84달러대가 됐어요. 미국 에너지 ETF는 1.5% 올라 업종 중 가장 강했고, 금값은 0.6% 내렸어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": []
-    },
-    {
-      "key": "defense",
-      "name": "방산·조선",
-      "hot": true,
-      "us": null,
-      "kr": null,
-      "summary": "국방비 확대 기대에 국내 방산주가 하락장에서 올랐어요.",
-      "detail": "한미 정상회담 뒤 국방비 증액이 재확인되고 해외 수주 기대가 이어지며 방산·우주주가 강했어요. 반도체를 판 돈 일부가 방산·자동차로 옮겨갔어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        {
-          "name": "한국항공우주",
-          "symbol": "047810",
-          "changePct": 6.12
-        },
-        {
-          "name": "한화에어로스페이스",
-          "symbol": "012450",
-          "changePct": 3.86
-        },
-        {
-          "name": "현대로템",
-          "symbol": "064350",
-          "changePct": 2.14
-        }
-      ]
-    },
-    {
-      "key": "consumer",
-      "name": "소비재",
-      "hot": false,
-      "us": {
-        "changePct": 0.8,
-        "proxy": "필수소비재 ETF(XLP)"
-      },
-      "kr": {
-        "changePct": 2.14,
-        "proxy": "코스피 오락·문화"
-      },
-      "summary": "방어적인 소비재와 엔터·자동차로 돈이 옮겨갔어요.",
-      "detail": "미국 필수소비재 ETF가 0.8% 올랐어요. 국내는 엔터·유통으로 순환매가 들어왔고(KB증권), 운송장비·부품 업종도 1.87% 오르며 기아가 3.68% 올랐어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        {
-          "name": "기아",
-          "symbol": "000270",
-          "changePct": 3.68
-        },
-        {
-          "name": "현대차",
-          "symbol": "005380",
-          "changePct": 0.64
-        }
-      ]
-    },
-    {
-      "key": "defensive",
-      "name": "통신·유틸리티",
-      "hot": false,
-      "us": {
-        "changePct": 0.6,
-        "proxy": "유틸리티 ETF(XLU)"
-      },
-      "kr": {
-        "changePct": -2.15,
-        "proxy": "코스피 전기·가스"
-      },
-      "summary": "미국 유틸리티는 올랐지만 국내 전기·가스는 내렸어요.",
-      "detail": "미국은 기술주 매도 속 방어주로 돈이 옮겨가 유틸리티가 0.6%쯤 올랐어요. 국내 전기·가스 업종은 2.15% 내렸어요. 통신주 등락은 확인하지 못했어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": []
-    }
-  ],
+  "usFlows": null,
   "issues": [
     {
-      "title": "미 의회, 대중 반도체 수출통제법 통과",
-      "body": "상원에 이어 하원이 331대 0으로 수출통제 현대화법을 통과시켰어요. 블랙웰급 AI 칩의 중국 수출을 막고, 동맹국이 150일 안에 장비 통제를 맞추도록 해요. 백악관은 서명 여부를 밝히지 않았어요."
+      "title": "트럼프, 반도체 수출통제법에 반대 뜻",
+      "body": "의회를 만장일치로 통과한 대중 반도체 수출통제법에 대해 트럼프 대통령이 '큰 무역전쟁'을 부를 수 있다고 말해 거부권 가능성이 커졌어요. 전날 급락한 반도체주가 반등했어요."
     },
     {
-      "title": "외국인 13거래일 연속 순매도",
-      "body": "외국인이 코스피에서 13거래일째 팔아 누적 약 13.7조 원이 빠졌어요. 이날은 반도체 대형주에 매도가 집중됐어요."
+      "title": "미국 근원 PCE 3년 만에 최고",
+      "body": "11월 근원 PCE 물가가 전년보다 3.4% 올라 3년 만에 가장 높았어요. 3분기 GDP 확정치는 4.3%로 탄탄했고, 시장은 1월 금리 인상 가능성을 80%대로 보고 있어요."
     },
     {
-      "title": "S&P, 엔비디아 신용등급 강등",
-      "body": "S&P글로벌이 내부통제 취약점과 진행 중인 조사를 이유로 엔비디아 등급을 AA에서 AA-로 낮추고 전망을 부정적으로 뒀어요."
+      "title": "미국 신규주택 판매 급감",
+      "body": "11월 신규주택 판매가 연율 56.2만 채로 예상(65만 채)을 크게 밑돌아 2022년 9월 이후 가장 낮았어요. 애틀랜타 연은의 4분기 성장 추정치도 0.78%로 낮아졌어요."
     },
     {
-      "title": "중동 긴장에 유가 급등",
-      "body": "호르무즈 해협 근처 유조선 공격 소식에 WTI가 3% 넘게 올랐어요. 미 10년물 금리는 5%대에 머물렀어요."
+      "title": "체코 원전 금융 승인에 원전주 급등",
+      "body": "EU가 한국전력 주도의 체코 두코바니 원전 사업 금융을 승인하면서 불확실성이 줄었어요. 원전·건설주로 기관 매수가 몰렸어요."
     },
     {
-      "title": "미 소비자신뢰 급락",
-      "body": "12월 콘퍼런스보드 소비자신뢰지수가 10.2포인트 내린 92.2로 나왔어요."
+      "title": "중국 희토류 수출 제한 검토",
+      "body": "중국이 반도체법에 맞서 희토류 수출 제한을 검토한다는 보도가 나오면서 국내외 희토류·금속주가 크게 올랐어요."
     }
   ],
   "dividend": [
-    "미국은 기술주 매도 속에 에너지·필수소비재·유틸리티·금융 같은 배당 성격 업종이 올랐어요.",
-    "국내 보험 업종은 1.28% 내렸고, 삼성생명이 2.46% 하락했어요."
+    "국내 보험 업종이 2.02%, 금융 업종이 1.94% 올라 배당 금융주가 강했어요.",
+    "배당 매력이 큰 삼성전자우는 외국인·기관이 합쳐서 약 1,750억 원어치를 순매도했어요."
   ],
   "today": [
-    {
-      "time": "22:30",
-      "title": "미국 3분기 GDP 확정치·주간 신규 실업수당 청구건수"
-    },
-    {
-      "time": "오늘 밤",
-      "title": "미국 PCE 물가지수"
-    },
-    {
-      "time": "24일",
-      "title": "미국 증시 조기 폐장 (25일 크리스마스 휴장)"
-    }
+    { "time": "09:00", "title": "국내 증시 정상 개장 (25일 성탄절 휴장)" },
+    { "time": "오전", "title": "일본 11월 실업률·12월 도쿄 소비자물가" },
+    { "time": "미정", "title": "우에다 일본은행 총재 발언" },
+    { "time": "25일 03:00", "title": "미국 증시 조기 폐장 (현지 오후 1시), 25일은 휴장" }
   ],
   "sources": [
+    { "title": "Markets Shake Off Higher-Than-Expected Inflation Gauge. Stocks Climb. (Yahoo Finance)", "url": "https://finance.yahoo.com/markets/stocks/articles/markets-shake-off-higher-expected-210317418.html" },
+    { "title": "Stock market today: Dow, S&P 500, Nasdaq gain as tech rebounds (Yahoo Finance)", "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-23-dow-sp-500-nasdaq-090642629.html" },
+    { "title": "Stocks rise as Anthropic jumps 10.9% and tech leads (Unusual Whales)", "url": "https://unusualwhales.com/news/stock-market-close-anthropic-tech-rally-2026-12-23" },
+    { "title": "뉴욕증시, 반도체 규제 완화 기대에 반등 (뉴시안)", "url": "https://www.newsian.co.kr/news/articleView.html?idxno=103782" },
+    { "title": "[뉴욕증시 마감] 근원물가 3년래 최고에도 반도체주 반등 (블록미디어)", "url": "https://www.blockmedia.co.kr/archives/1183130" },
+    { "title": "[마감시황] 코스피, 기관 1조원 '사자'에 0.97% 상승 (뉴스핌)", "url": "https://www.newspim.com/news/view/20261223001054" },
+    { "title": "코스피 5200선 회복…원전·방산株 강세 (파이낸셜뉴스)", "url": "https://www.fnnews.com/news/202612231558336065" },
+    { "title": "코스피, 5300선 찍고 5220선으로 (뉴시안)", "url": "https://www.newsian.co.kr/news/articleView.html?idxno=103756" },
+    { "title": "외국인 14거래일 만에 '사자'…희토류·원전 강세 (한국경제TV)", "url": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612230165" },
+    { "title": "12월 23일 마감 시황 (한국투자증권)", "url": "https://www.haninvest.co.kr/posts/close-2026-12-23" },
+    { "title": "방산주 대체로 올라 (CBC뉴스)", "url": "https://cbci.co.kr/news/articleView.html?idxno=638872" },
+    { "title": "Newsquawk Weekly Economic Release 21st - 25th December 2026", "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-21st---25th-december-2026" }
+  ],
+  "themes": [
     {
-      "title": "How major US stock indexes fared Tuesday 12/22/2026 (AP·야후파이낸스)",
-      "url": "https://finance.yahoo.com/markets/world-indices/articles/major-us-stock-indexes-fared-212427266.html"
+      "key": "semis", "name": "반도체", "hot": true,
+      "us": { "changePct": 1.75, "proxy": "필라델피아 반도체 지수" },
+      "kr": { "changePct": null, "proxy": "KRX 반도체" },
+      "summary": "미국은 사흘 만에 반등했고, 한국은 장중 상승분을 대부분 반납했어요.",
+      "detail": "트럼프 대통령이 수출통제법에 반대 뜻을 밝히자 전날 급락한 미국 반도체주에 저가 매수가 들어왔어요. 한국에서는 법안이 중국 밖 기존 공장을 예외로 둔다는 해석에 삼성전자가 장중 4% 가까이 올랐지만, 오후에 상승폭을 줄였고 SK하이닉스는 약보합으로 마쳤어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "엔비디아", "symbol": "NVDA", "changePct": 4.36 },
+        { "name": "브로드컴", "symbol": "AVGO", "changePct": 2.75 },
+        { "name": "삼성전자", "symbol": "005930", "changePct": 1.06 },
+        { "name": "SK하이닉스", "symbol": "000660", "changePct": -0.42 }
+      ]
     },
     {
-      "title": "Most S&P 500 stocks rose, but a 4.6% chip selloff snapped the four-day rally",
-      "url": "https://thecompanychronicle.com/story/stocks-close-chips-nvidia-cadence-sp500-december-22-2026"
+      "key": "bigtech", "name": "빅테크(AI·플랫폼)",
+      "us": { "changePct": 1.2, "proxy": "QQQ(나스닥 100 ETF)" },
+      "kr": null,
+      "summary": "미국 AI 대형주가 기술주 반등을 이끌었어요.",
+      "detail": "앤트로픽이 이틀간의 하락 뒤 10% 넘게 올랐고, 코어위브·슈퍼마이크로 같은 AI 인프라주도 함께 올랐어요. 기술 업종(XLK)이 1.3% 올라 업종 중 가장 강했어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "앤트로픽", "symbol": null, "changePct": 10.92 },
+        { "name": "코어위브", "symbol": null, "changePct": 6.6 }
+      ]
     },
     {
-      "title": "Semiconductor Export Control Bill Passes, Nvidia Credit Rating Downgraded (BigGo Finance)",
-      "url": "https://finance.biggo.com/news/6ec0c6e3-0804-42ee-962b-8e5b309eb41a"
+      "key": "security", "name": "정보보안",
+      "us": null,
+      "kr": { "changePct": null, "proxy": "보안 테마" },
+      "summary": "국내에서는 안랩이 코스닥 약세 속에서도 올랐어요.",
+      "detail": "코스닥 시가총액 상위주 대부분이 내린 가운데 안랩이 3%대 올랐어요. 미국 보안주 등락은 확인하지 못했어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "안랩", "symbol": null, "changePct": 3.65 }
+      ]
     },
     {
-      "title": "What’s in the chip export bill, who stands to lose",
-      "url": "https://finance.yahoo.com/technology/ai/articles/chip-export-bill-stands-lose-185030128.html"
+      "key": "health", "name": "헬스케어·바이오",
+      "us": null,
+      "kr": { "changePct": null, "proxy": "KRX 헬스케어" },
+      "summary": "한국은 삼성바이오로직스가 올랐어요.",
+      "detail": "반도체에서 빠진 돈 일부가 바이오 대형주로 옮겨갔다는 분석이 나왔어요. 삼성바이오로직스가 2%대 올랐고, 알테오젠은 보합이었어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "삼성바이오로직스", "symbol": "207940", "changePct": 2.49 },
+        { "name": "알테오젠", "symbol": "196170", "changePct": -0.11 }
+      ]
     },
     {
-      "title": "Stock Market Today: December 22, 2026 (TheStreet)",
-      "url": "https://pro.thestreet.com/stock-market-today/2026-12-22"
+      "key": "battery", "name": "2차전지·전기차",
+      "us": null,
+      "kr": { "changePct": null, "proxy": "2차전지 대표주" },
+      "summary": "한국 2차전지는 약세였어요.",
+      "detail": "시장이 원전·방산·금속으로 쏠리면서 2차전지 대형주는 소폭 내렸어요. 테슬라는 첫 사이버캡을 개인 고객에게 인도했다는 소식이 있었어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "LG에너지솔루션", "symbol": "373220", "changePct": -0.29 },
+        { "name": "에코프로비엠", "symbol": "247540", "changePct": -0.83 },
+        { "name": "에코프로", "symbol": "086520", "changePct": -1.82 }
+      ]
     },
     {
-      "title": "[마감시황]코스피, 외국인 1조1319억원 순매도에 2.21% 하락 마감 (서울신문)",
-      "url": "https://seoul.co.kr/news/economy/securities/2026/12/22/20261222500197"
+      "key": "finance", "name": "금융·보험",
+      "us": null,
+      "kr": { "changePct": 1.94, "proxy": "코스피 금융업" },
+      "summary": "한국 금융·보험주가 고르게 올랐어요.",
+      "detail": "코스피 보험 업종이 2.02%, 금융 업종이 1.94% 올랐어요. 미국은 금리 인상 우려 속에 은행주 지수가 8월 고점보다 20% 넘게 내려 있는 상태예요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "KB금융", "symbol": "105560", "changePct": 1.86 },
+        { "name": "삼성생명", "symbol": "032830", "changePct": 1.26 }
+      ]
     },
     {
-      "title": "코스피, 美 반도체 수출통제 강화에 5200선 붕괴 [MTN 마감시황]",
-      "url": "https://news.mtn.co.kr/article/2026122216021964873"
+      "key": "energy", "name": "에너지·원자재", "hot": true,
+      "us": { "changePct": 0.1, "proxy": "XLE(에너지 ETF)" },
+      "kr": { "changePct": 4.03, "proxy": "코스피 금속" },
+      "summary": "유가는 내렸지만 희토류·금속주가 급등했어요.",
+      "detail": "중국이 희토류 수출 제한을 검토한다는 보도에 중국 밖 공급망이 주목받으면서 국내 희토류·금속주로 돈이 몰렸어요. WTI는 3%대 내렸고, 금은 0.8% 올랐어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "유니온머티리얼", "symbol": null, "changePct": 30.0 },
+        { "name": "고려아연", "symbol": "010130", "changePct": 9.39 }
+      ]
     },
     {
-      "title": "美 ‘반도체 족쇄’에 삼전·하닉 뚝…외인 13일째 13.8조 투매 (헤럴드경제)",
-      "url": "https://biz.heraldcorp.com/article/10977568"
+      "key": "defense", "name": "방산·조선",
+      "us": null,
+      "kr": { "changePct": null, "proxy": "방산·조선 대표주" },
+      "summary": "한국 방산·조선주가 나흘째 올랐어요.",
+      "detail": "중동 긴장과 국내외 수주 기대에 방산주가 대부분 올랐어요. 한화시스템만 1% 가까이 내렸고, 조선주도 함께 강했어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "한국항공우주", "symbol": "047810", "changePct": 2.72 },
+        { "name": "한화에어로스페이스", "symbol": "012450", "changePct": 2.2 },
+        { "name": "현대로템", "symbol": "064350", "changePct": 1.96 },
+        { "name": "한화오션", "symbol": "042660", "changePct": 1.54 }
+      ]
     },
     {
-      "title": "반도체 수출 규제에 외국인 1조원 투매 (디지털데일리)",
-      "url": "https://ddaily.co.kr/page/view/2026122215512814464"
+      "key": "consumer", "name": "소비재",
+      "us": { "changePct": 0.3, "proxy": "XLY(경기소비재 ETF)" },
+      "kr": { "changePct": 2.98, "proxy": "코스피 유통업" },
+      "summary": "한국 유통 업종이 3% 가까이 올랐어요.",
+      "detail": "코스피 유통 업종이 2.98% 올랐어요. 미국 경기소비재는 소폭 오르는 데 그쳤어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": []
     },
     {
-      "title": "'對중국 반도체 수출통제' 우려···코스피 2.21% 하락 (서울파이낸스)",
-      "url": "https://www.seoulfn.com/news/articleView.html?idxno=646505"
+      "key": "defensive", "name": "통신·유틸리티",
+      "us": null,
+      "kr": { "changePct": 3.0, "proxy": "코스피 전기·가스업" },
+      "summary": "원전 호재에 한국 전기·가스 업종이 3% 올랐어요.",
+      "detail": "체코 원전 금융 승인 소식에 한국전력 등 전력주가 함께 올랐어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": []
     },
     {
-      "title": "[마감시황] 코스피 2.21% 급락, 5173.41 마감 (폴리뉴스)",
-      "url": "https://www.polinews.co.kr/news/articleView.html?idxno=751439"
+      "key": "nuclear", "name": "원전", "hot": true,
+      "us": null,
+      "kr": { "changePct": null, "proxy": "원전 테마" },
+      "summary": "체코 원전 금융 승인에 원전·건설주가 급등했어요.",
+      "detail": "EU가 체코 두코바니 원전 사업 금융을 승인하면서 불확실성이 걷혔어요. 반도체에서 빠진 기관 자금이 원전·건설로 옮겨가 코스피 건설 업종이 4.87% 올랐어요.",
+      "flows": null,
+      "usFlow": null,
+      "leaders": [
+        { "name": "두산에너빌리티", "symbol": "034020", "changePct": null },
+        { "name": "현대건설", "symbol": "000720", "changePct": null }
+      ]
     }
   ]
 }
