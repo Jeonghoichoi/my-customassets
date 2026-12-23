@@ -320,9 +320,8 @@
    "postedAt": "2026-12-13T22:32:08+0000"
   },
   "59-2": {
-   "status": "error",
-   "error": "인스타 오류예요 (An unknown error has occurred.).",
-   "at": "2026-12-14T05:50:04.608Z"
+   "status": "skipped",
+   "at": "2026-12-23T22:55:41.000Z"
   },
   "is1215": {
    "status": "posted",
@@ -614,9 +613,8 @@
   },
   "clip": {
    "d1126": {
-    "status": "error",
-    "error": "clip.naver.com이 크롬 확장 안전 제한으로 열리지 않음(7회째)",
-    "at": "2026-12-06T12:25:00Z"
+    "status": "skipped",
+    "at": "2026-12-23T22:55:41.000Z"
    },
    "is1208": {
     "status": "posted",
