@@ -482,6 +482,44 @@
      "url": "https://finviz.com/news/431002/genuine-parts-company-to-present-growth-strategy-and-financial-framework-at-investor-day"
     }
    ]
+  },
+  {
+   "id": "p17",
+   "kind": "carousel",
+   "series": "dividend-calc",
+   "title": "배당은 43년 올렸는데 매출은 3년째 줄었어요 (배당 계산 기록)",
+   "images": [
+    "insta/p17/P17_01.jpg",
+    "insta/p17/P17_02.jpg",
+    "insta/p17/P17_03.jpg",
+    "insta/p17/P17_04.jpg",
+    "insta/p17/P17_05.jpg",
+    "insta/p17/P17_06.jpg",
+    "insta/p17/P17_07.jpg"
+   ],
+   "caption": "잭다니엘 회사 배당은 43년째 올랐는데, 매출은 3년 연속 줄었어요.\n\n1. 위스키 잭다니엘을 만드는 브라운포맨(BF.B)으로 계산해 봤어요. 11/18에 분기 배당을 0.2356달러로 2% 올렸고, 43년 연속 인상이에요.\n2. 12/24 종가 27.75달러 기준 배당률은 3.40%, 5년 평균 1.81%의 1.88배예요. 계산상 40.05달러까지 올라도 제 기준선(1.3배)을 넘어요.\n3. 1,000만 원이면(환율 1,335.4원) 지금은 269주, 연 253.51달러, 세전 약 33.9만 원이에요.\n4. 1년 고점(11/5, 31.64달러)에 넣었다면 236주, 세전 약 29.7만 원. 같은 배당인데 33주, 매년 약 4.2만 원 차이예요.\n5. 그런데 매출은 FY2024부터 3년 연속 줄었고, 10년 중 4번 감소했어요. 올해 회사 전망도 유기적 매출 '약 보합'이에요.\n6. 그래서 내 기준 4개 중 3개는 통과, '10년 매출 우상향'에서 탈락이에요.\n\n출처: 브라운포맨 1H FY27 실적 발표(2026.12.3), stockscan(12/24 종가·52주 고점), Simply Safe Dividends(5년 평균, 11/25 종가 기준), stockanalysis(연 매출), 파이낸셜뉴스(환율, 12/24)\n계산: 세전, 소수점 주 버림, 천 원 단위 반올림\n\n배당은 결국 매출에서 나와서, 배당률이 높아도 매출이 줄면 저는 안 사요. 요즘은 관망하며 단기채권 약 1,000만 원으로 현금을 굴려요.\n\n배당률이 높아진 이유, 여러분은 뭘로 먼저 확인해요? 댓글로 알려 주세요 👇\n\n※ 사라는 얘기가 아니라 제 계산 기록이에요\n※ 투자 권유가 아니라 제 기록이에요\n\n#배당투자 #브라운포맨 #배당귀족주 #미국주식 #배당셰프",
+   "sources": [
+    {
+     "name": "브라운포맨: 1H FY27 실적 발표·FY27 전망 재확인·배당 2% 인상(2026-12-03)",
+     "url": "https://investors.brown-forman.com/investors/news-releases/press-release/2026/Brown-Forman-Reports-First-Half-Fiscal-2027-Results-Reaffirms-Full-Year-Outlook/default.aspx"
+    },
+    {
+     "name": "stockscan: BF.B 12/24 종가 27.75달러·52주 고점 31.64달러(11/5)",
+     "url": "https://stockscan.io/stocks/BF.B/price-history"
+    },
+    {
+     "name": "Simply Safe Dividends: BF.B 5년 평균 배당률 1.81%(11/25 종가 기준)",
+     "url": "https://www.simplysafedividends.com/world-of-dividends/posts/6-dividend-aristocrats-list-ranked-analyzed"
+    },
+    {
+     "name": "stockanalysis: 브라운포맨 연 매출(FY2016~FY2026)",
+     "url": "https://stockanalysis.com/stocks/bf.b/revenue/"
+    },
+    {
+     "name": "파이낸셜뉴스: 원·달러 환율 1335.4원 마감(2026-12-24)",
+     "url": "https://www.fnnews.com/news/202612241552219593"
+    }
+   ]
   }
  ]
 }
