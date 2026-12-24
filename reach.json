@@ -1,17 +1,7 @@
 {
- "date": "2026-12-24",
- "at": "2026-12-23T22:45:15.415Z",
+ "date": "2026-12-25",
+ "at": "2026-12-24T22:45:09.936Z",
  "items": [
-  {
-   "kind": "reply",
-   "pl": "threads",
-   "id": "18124320218072820",
-   "user": "cellstock_official",
-   "text": "물리면 강제 장투가 되는 그 경험, 한 번 겪으면 급등 소식에도 손이 먼저 안 나가죠. 구경만 할 수 있게 된 것도 결국 그때 데인 덕분인 것 같아요.",
-   "url": "https://www.threads.com/@cellstock_official/post/DhR1mR9jsdQ",
-   "at": "2026-12-23T05:06:10+0000",
-   "on": "2026-12-22-eve"
-  },
   {
    "kind": "reply",
    "pl": "threads",
@@ -21,6 +11,36 @@
    "url": "https://www.threads.com/@chef_hyunjae/post/DhR8DlCj1ir",
    "at": "2026-12-23T06:02:34+0000",
    "on": "2026-12-23-pm"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "17926296621497279",
+   "user": "jjhrhs0724",
+   "text": "저는 어제 반등 보고 아무것도 안 산 파 ㅋㅋ 근원 PCE 3.4%에 10년물 5%인데 오른 이유가 휴전 연장이랑 거부권 시사라, 연휴 앞두고는 단기채처럼 현금 들고 있는 게 마음 편하더라고요",
+   "url": "https://www.threads.com/@jjhrhs0724/post/DhT5zd6k0qn",
+   "at": "2026-12-24T00:21:22+0000",
+   "on": "2026-12-24-am"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18156819307560713",
+   "user": "tenyearview",
+   "text": "좋은 기업을 고르기 전에 탈락 조건부터 걸러 내는 감점 방식이 찰리 멍거의 '뒤집어 생각하기(Inversion)'와 정확히 맞닿아 있습니다. 저희도 기업을 살펴볼 때 부채 부담과 여러 해에 걸친 잉여현금흐름의 일관성, 그리고 자본이 얼마나 효율적으로 굴러가는지(ROIC)를 먼저 확인하는 편입니다.",
+   "url": "https://www.threads.com/@tenyearview/post/DhUUkQammyv",
+   "at": "2026-12-24T04:15:13+0000",
+   "on": "2026-12-24-noon"
+  },
+  {
+   "kind": "reply",
+   "pl": "threads",
+   "id": "18148994053621526",
+   "user": "ohit_economy",
+   "text": "관심 목록에 넣을 때랑 실제로 살 때 기준이 따로 있구나",
+   "url": "https://www.threads.com/@ohit_economy/post/DhVQ06AHWy5",
+   "at": "2026-12-24T13:01:47+0000",
+   "on": "2026-12-24-eve"
   }
  ],
  "errors": [
@@ -78,9 +98,6 @@
    "url": "https://www.instagram.com/explore/tags/%EC%A7%81%EC%9E%A5%EC%9D%B8%EB%B6%80%EC%97%85/"
   }
  ],
- "drafts": {
-  "threads:18124320218072820": "맞아, 나도 제약주·로봇주에서 데이고 나서야 구경만 하게 됐어. 답글 고마워! 제일 크게 데인 종목은 뭐였어?",
-  "threads:18141692548736085": "와 줘서 고마워! 나도 예전엔 사팔사팔하다 데여서 이젠 작아도 먹고 나오려고. 요즘 세운 기준 하나 있어?"
- },
+ "drafts": {},
  "sent": {}
 }
