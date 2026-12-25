@@ -1,231 +1,160 @@
 {
-  "date": "2026-12-25",
-  "generatedAt": "2026-12-24T21:58:00Z",
-  "headline": "미·중 무역휴전 연장에 크리스마스이브 미국 증시가 올라 S&P 500이 0.71% 상승했고, 코스피는 기관 1.5조 원 매수로 0.44% 오른 5,246에 마쳤어요.",
+  "date": "2026-12-26",
+  "generatedAt": "2026-12-25T21:51:37Z",
+  "headline": "12월 25일 크리스마스로 미국과 한국 증시가 모두 쉬었어요. 두 시장 모두 28일(월)에 다시 열려요.",
   "us": {
-    "date": "2026-12-24",
-    "closed": false,
-    "indices": [
-      { "name": "S&P 500", "value": 7430.92, "changePct": 0.71 },
-      { "name": "나스닥", "value": 25187.15, "changePct": 0.63 },
-      { "name": "다우", "value": 50539.15, "changePct": 0.86 },
-      { "name": "러셀2000", "value": null, "changePct": null }
-    ],
-    "macro": [
-      { "name": "미 10년물", "value": "5.03%", "change": "소폭 상승", "dir": 1 },
-      { "name": "달러인덱스", "value": null, "change": null, "dir": 0 },
-      { "name": "WTI", "value": null, "change": null, "dir": 0 },
-      { "name": "금", "value": "$3,646.7", "change": "+0.78%", "dir": 1 },
-      { "name": "비트코인", "value": null, "change": null, "dir": 0 },
-      { "name": "VIX", "value": null, "change": null, "dir": 0 }
-    ],
-    "movers": [
-      { "name": "XPLR 인프라스트럭처", "symbol": "XIFR", "changePct": null, "why": "아레스 펀드가 전 유닛을 1주당 11달러 현금에 사들이기로 해 급등했어요" },
-      { "name": "리소시스 커넥션", "symbol": "RGP", "changePct": 42.08, "why": "7,400만 달러 규모 자산 매각을 발표했어요" },
-      { "name": "화이트파이버", "symbol": "WYFI", "changePct": -11.23, "why": "최대 5억 달러 증권 발행을 신청하고 클라우드 매출 전망을 낮췄어요" },
-      { "name": "마벨", "symbol": "MRVL", "changePct": -2.4, "why": "반도체주가 약한 가운데 크게 내렸어요" },
-      { "name": "엔비디아", "symbol": "NVDA", "changePct": 0.7, "why": "반도체 약세 속에서도 소폭 올랐어요" }
-    ]
+    "date": "2026-12-25",
+    "closed": true
   },
   "kr": {
-    "date": "2026-12-24",
-    "closed": false,
-    "indices": [
-      { "name": "코스피", "value": 5246.43, "changePct": 0.44 },
-      { "name": "코스닥", "value": 737.23, "changePct": -0.45 }
-    ],
-    "fx": { "name": "원·달러", "value": "1,335.4원", "change": "-3.5원", "dir": -1 },
-    "movers": [
-      { "name": "현대차", "symbol": "005380", "changePct": 3.16, "why": "기관 매수 속에 대형주 중 가장 강했어요" },
-      { "name": "삼성전자", "symbol": "005930", "changePct": 1.6, "why": "반도체 저가 매수가 들어와 183,700원에 마쳤어요" },
-      { "name": "LG에너지솔루션", "symbol": "373220", "changePct": -3.15, "why": "2차전지주가 함께 약했어요" },
-      { "name": "알테오젠", "symbol": "196170", "changePct": -2.22, "why": "코스닥 시총 1위가 내리며 지수를 눌렀어요" },
-      { "name": "레인보우로보틱스", "symbol": null, "changePct": 2.1, "why": "CES 2027을 앞두고 피지컬 AI 기대가 이어졌어요" }
-    ],
-    "flows": {
-      "foreign": {
-        "kospi": -4075,
-        "kosdaq": 344,
-        "buy": [],
-        "sell": [],
-        "into": null,
-        "outOf": null,
-        "note": "전날 14거래일 만에 순매수했다가 다시 순매도로 돌아섰어요"
-      },
-      "institution": {
-        "kospi": 15424,
-        "kosdaq": -507,
-        "buy": [],
-        "sell": [],
-        "into": null,
-        "outOf": null,
-        "note": "금융투자 5,986억 원, 투신 2,716억 원, 연기금 1,189억 원 순매수했어요"
-      },
-      "individual": {
-        "kospi": -11798,
-        "kosdaq": 589,
-        "buy": [],
-        "sell": [],
-        "into": null,
-        "outOf": null,
-        "note": null
-      },
-      "summary": "코스피는 기관이 홀로 1.5조 원 넘게 샀고, 외국인과 개인은 함께 팔았어요. 코스닥은 반대로 기관만 팔았어요."
-    }
+    "date": "2026-12-25",
+    "closed": true
   },
   "usFlows": null,
   "issues": [
     {
-      "title": "미·중 무역휴전 6개월 연장",
-      "body": "베선트 재무장관이 무역휴전을 2027년 7월 10일까지 늘린다고 밝혔고, 중국 상무부도 확인했어요. 연말 위험 회피 심리가 누그러졌어요."
+      "title": "한·미 증시 크리스마스 휴장",
+      "body": "12월 25일(금)은 크리스마스라 한국거래소와 뉴욕증권거래소·나스닥, 유럽 주요 증시가 모두 문을 닫았어요. 직전 거래일인 24일 장 내용은 어제 브리핑에서 볼 수 있어요."
     },
     {
-      "title": "AI 반도체 대중 수출금지법 서명 전망",
-      "body": "NBC는 트럼프 대통령이 최고 성능 AI 칩의 중국 판매를 막는 법안에 서명할 거라고 보도했어요. 중국이 희토류 등으로 맞대응할 수 있다는 우려에 반도체 지수는 0.9% 내렸어요."
+      "title": "미국 증시 28일(월) 정상 거래 재개",
+      "body": "뉴욕 증시는 24일 오후 1시(미 동부시간) 조기 마감 뒤 28일(월)부터 정상 거래로 돌아와요. S&P 500 선물·원유·금 선물은 27일(일) 오후 6시(미 동부시간)에 다시 열려요."
     },
     {
-      "title": "얇은 거래 속 산타랠리 시작",
-      "body": "조기 폐장한 미국 증시 거래량은 평소의 절반 수준이었지만 상승 종목이 하락 종목보다 약 4배 많았어요. 이번 주 S&P 500은 1.78% 올랐어요."
+      "title": "다음 주 관심사: FOMC 의사록",
+      "body": "12월 FOMC 회의 의사록이 30일(수) 오후 2시(미 동부시간), 한국 시간 31일(목) 새벽 4시에 나올 예정이라는 안내가 있어요. 연말 거래가 한산한 가운데 금리 경로 단서로 주목받을 수 있어요."
     },
     {
-      "title": "코스피, 기관 매수 vs 외국인 매도",
-      "body": "기관이 1.5조 원 넘게 샀지만 외국인이 다시 팔면서 코스피는 5,300 문턱에서 밀려 강보합에 그쳤어요. 오른 종목보다 내린 종목이 더 많았어요."
-    },
-    {
-      "title": "피지컬 AI 기대에 순환매",
-      "body": "CES 2027을 앞두고 로봇·IT서비스 등 반도체 밖 업종으로 매수가 퍼졌다는 분석이 나왔어요."
+      "title": "영국 28일(월) 대체 휴장",
+      "body": "박싱데이 대체 공휴일로 28일(월) 런던 증시가 쉬어요. 이날 해외 거래량은 평소보다 적을 수 있어요."
     }
   ],
-  "dividend": [
-    "삼성전자 대규모 주주환원을 앞두고 연말 배당을 받으려면 28일까지 사야 한다는 보도가 나왔어요.",
-    "코스피 통신 업종이 1.90% 올라 배당 방어주가 강했어요.",
-    "보험주 삼성생명은 0.89% 내렸어요."
-  ],
+  "dividend": [],
   "today": [
-    { "time": "종일", "title": "성탄절로 한국·미국 증시 모두 휴장해요" },
-    { "time": "28일(월)", "title": "한국·미국 증시가 다시 열려요" },
-    { "time": "다음 주", "title": "미국 AI 칩 수출금지법 서명 여부와 중국 대응" }
+    {
+      "time": "12/26(토)",
+      "title": "주말이라 국내외 주요 지표 발표가 없어요"
+    },
+    {
+      "time": "12/28(월)",
+      "title": "한국·미국 증시 거래 재개, 영국 증시 휴장"
+    },
+    {
+      "time": "12/31(목) 04:00",
+      "title": "미국 12월 FOMC 의사록 공개"
+    }
   ],
   "sources": [
-    { "title": "Wall Street ends higher in shortened Christmas Eve session as trade truce lifts sentiment (N환구)", "url": "https://nglobenews.com/en/article/us-wall-street-christmas-eve-close-higher-trade-truce-2026-12-24" },
-    { "title": "Stock Market Today, Dec. 24 (The Motley Fool)", "url": "https://www.fool.com/coverage/stock-market-today/2026/12/24/stock-market-today-dec-24-stocks-keep-climbing-as-easing-trade-tensions-fuel-a-santa-claus-rally/" },
-    { "title": "Stock Market Today Live, December 24, 2026 (StockTitan)", "url": "https://www.stocktitan.net/articles/stock-market-today-live-december-24-2026" },
-    { "title": "코스피, 기관 1.5조 순매수 속 5240선 마감 (핀포인트뉴스)", "url": "https://www.pinpointnews.co.kr/news/articleView.html?idxno=517797" },
-    { "title": "[MD증시] 성탄절 앞두고 코스피 이틀째 상승 (마이데일리)", "url": "https://www.mydaily.co.kr/page/view/2026122416113760287" },
-    { "title": "코스피, 기관 1.8조 '사자'에 5240선 강보합 마감 (이투데이)", "url": "https://www.etoday.co.kr/news/view/2665223" },
-    { "title": "성탄절 앞두고 기관 1.5조 순매수에 코스피 0.4% 상승 (한국경제)", "url": "https://www.hankyung.com/article/202612241060i" }
+    {
+      "title": "SBS Biz 주간경제일정 (크리스마스 주간 증시 휴장)",
+      "url": "https://biz.sbs.co.kr/article/20000353957"
+    },
+    {
+      "title": "FinanceFeeds 2026 크리스마스 이브 증시 거래 시간",
+      "url": "https://financefeeds.com/ko/stock-market-hours-christmas-eve-2026-4/"
+    },
+    {
+      "title": "Newsquawk Weekly Economic Release 21st - 25th December 2026",
+      "url": "https://www.newsquawk.com/headlines/newsquawk-weekly-economic-release-21st---25th-december-2026"
+    },
+    {
+      "title": "ThriveInMarkets 경제 캘린더 (2026-12-28 주간)",
+      "url": "https://thriveinmarkets.com/calendar/2026-12-28/"
+    }
   ],
   "themes": [
     {
       "key": "semis",
       "name": "반도체",
-      "us": { "changePct": -0.9, "proxy": "필라델피아 반도체 지수" },
-      "kr": { "changePct": 0.75, "proxy": "코스피 전기·전자" },
-      "summary": "미국은 수출금지법 우려에 내렸고, 한국은 삼성전자 중심으로 올랐어요.",
-      "detail": "트럼프 대통령이 AI 칩 대중 수출금지법에 서명할 거라는 보도에 미국 반도체 지수가 0.9% 내렸어요. 한국은 저가 매수로 삼성전자가 1.6% 올랐지만, SK하이닉스는 장중 120만 원을 넘었다가 상승폭을 거의 반납했어요.",
+      "hot": false,
+      "us": null,
+      "kr": null,
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
-      "leaders": [
-        { "name": "삼성전자", "symbol": "005930", "changePct": 1.6 },
-        { "name": "SK하이닉스", "symbol": "000660", "changePct": 0.08 },
-        { "name": "엔비디아", "symbol": "NVDA", "changePct": 0.7 },
-        { "name": "마벨", "symbol": "MRVL", "changePct": -2.4 }
-      ]
+      "leaders": []
     },
     {
       "key": "bigtech",
       "name": "빅테크(AI·플랫폼)",
-      "hot": true,
-      "us": { "changePct": 1.2, "proxy": "S&P 500 커뮤니케이션" },
-      "kr": { "changePct": 3.04, "proxy": "코스피 IT서비스" },
-      "summary": "양쪽 시장 모두 플랫폼·IT서비스가 가장 강했어요.",
-      "detail": "미국은 메타와 알파벳이 이끈 커뮤니케이션 업종이 1.2% 올라 업종 1위였어요. 한국은 반도체에서 IT서비스로 매수가 번지며 업종 상승률 1위를 기록했어요.",
+      "hot": false,
+      "us": null,
+      "kr": null,
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
-      "leaders": [
-        { "name": "앤트로픽", "symbol": null, "changePct": 2.7 },
-        { "name": "SK스퀘어", "symbol": null, "changePct": 2.88 }
-      ]
+      "leaders": []
     },
     {
       "key": "security",
       "name": "정보보안",
+      "hot": false,
       "us": null,
       "kr": null,
-      "summary": "뚜렷한 재료 없이 조용했어요.",
-      "detail": "보안 업종 등락률 자료는 확인되지 않았어요. 코스닥에서 안랩이 0.85% 올랐어요.",
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
-      "leaders": [
-        { "name": "안랩", "symbol": null, "changePct": 0.85 }
-      ]
+      "leaders": []
     },
     {
       "key": "health",
       "name": "헬스케어·바이오",
+      "hot": false,
       "us": null,
-      "kr": { "changePct": -1.33, "proxy": "코스피 제약" },
-      "summary": "한국 바이오 대형주가 일제히 약했어요.",
-      "detail": "코스피 제약 업종이 1.33% 내렸고, 코스닥 시총 1위 알테오젠도 2.22% 빠지며 코스닥 하락을 이끌었어요.",
+      "kr": null,
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
-      "leaders": [
-        { "name": "알테오젠", "symbol": "196170", "changePct": -2.22 },
-        { "name": "삼성바이오로직스", "symbol": "207940", "changePct": -0.97 },
-        { "name": "삼천당제약", "symbol": null, "changePct": -0.95 }
-      ]
+      "leaders": []
     },
     {
       "key": "battery",
       "name": "2차전지·전기차",
+      "hot": false,
       "us": null,
       "kr": null,
-      "summary": "한국 2차전지 대표주가 동반 하락했어요.",
-      "detail": "LG에너지솔루션이 3.15%, 에코프로가 2.85% 내렸어요. 반도체 밖으로 퍼진 매수가 2차전지에는 들어오지 않았어요. 반면 현대차는 3.16% 올랐어요.",
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
-      "leaders": [
-        { "name": "LG에너지솔루션", "symbol": "373220", "changePct": -3.15 },
-        { "name": "에코프로", "symbol": "086520", "changePct": -2.85 },
-        { "name": "에코프로비엠", "symbol": "247540", "changePct": -1.26 },
-        { "name": "현대차", "symbol": "005380", "changePct": 3.16 }
-      ]
+      "leaders": []
     },
     {
       "key": "finance",
       "name": "금융·보험",
+      "hot": false,
       "us": null,
-      "kr": { "changePct": 1.69, "proxy": "코스피 증권" },
-      "summary": "미국 은행과 한국 증권주가 올랐어요.",
-      "detail": "미국은 뱅크오브아메리카가 1.2% 오르며 은행 지수를 끌어올렸어요. 한국은 기관 매수가 몰린 장에서 증권 업종이 1.69% 올랐지만, 보험주 삼성생명은 0.89% 내렸어요.",
+      "kr": null,
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
-      "leaders": [
-        { "name": "뱅크오브아메리카", "symbol": "BAC", "changePct": 1.2 },
-        { "name": "삼성생명", "symbol": "032830", "changePct": -0.89 }
-      ]
+      "leaders": []
     },
     {
       "key": "energy",
       "name": "에너지·원자재",
+      "hot": false,
       "us": null,
-      "kr": { "changePct": -2.92, "proxy": "코스피 금속" },
-      "summary": "미국 에너지주는 강했고, 한국 금속 업종은 크게 내렸어요.",
-      "detail": "미국은 에너지 업종이 업종 상승을 이끌었고, XPLR 인프라스트럭처가 인수 소식에 급등했어요. 희토류주는 수출금지법 보도 뒤 오름세로 돌아섰어요. 한국은 금속 업종이 2.92% 내려 업종 하락률 1위였어요.",
+      "kr": null,
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
-      "leaders": [
-        { "name": "XPLR 인프라스트럭처", "symbol": "XIFR", "changePct": null },
-        { "name": "MP 머티리얼즈", "symbol": "MP", "changePct": null }
-      ]
+      "leaders": []
     },
     {
       "key": "defense",
       "name": "방산·조선",
+      "hot": false,
       "us": null,
-      "kr": { "changePct": 1.06, "proxy": "코스피 운송장비·부품(조선·자동차 포함)" },
-      "summary": "운송장비 업종이 올랐지만 방산·조선 개별 자료는 없었어요.",
-      "detail": "조선과 자동차가 함께 묶인 코스피 운송장비·부품 업종이 1.06% 올랐어요. 상승은 현대차 강세의 영향이 컸고, 방산·조선 종목별 등락은 확인되지 않았어요.",
+      "kr": null,
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
       "leaders": []
@@ -233,10 +162,11 @@
     {
       "key": "consumer",
       "name": "소비재",
+      "hot": false,
       "us": null,
-      "kr": { "changePct": -2.27, "proxy": "코스피 음식료·담배" },
-      "summary": "양쪽 시장 모두 소비 업종이 뒤처졌어요.",
-      "detail": "미국은 경기소비재 업종이 시장 상승을 따라가지 못했어요. 한국은 음식료·담배 업종이 2.27% 내려 하락률 상위였어요.",
+      "kr": null,
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
       "leaders": []
@@ -244,28 +174,14 @@
     {
       "key": "defensive",
       "name": "통신·유틸리티",
-      "us": { "changePct": -0.25, "proxy": "S&P 500 유틸리티" },
-      "kr": { "changePct": 1.9, "proxy": "코스피 통신" },
-      "summary": "한국 통신주는 강했고, 미국 유틸리티는 약했어요.",
-      "detail": "미국은 10년물 금리가 5.03%로 소폭 오른 가운데 유틸리티 업종이 0.25% 내렸어요. 한국은 통신 업종이 1.90% 올라 업종 상승률 2위였어요.",
+      "hot": false,
+      "us": null,
+      "kr": null,
+      "summary": "크리스마스 휴장이라 양쪽 시장 모두 거래가 없었어요.",
+      "detail": "12월 25일은 미국과 한국 증시가 모두 쉬었어요. 이 테마의 움직임은 12월 28일(월) 장이 다시 열리면 확인할 수 있어요.",
       "flows": null,
       "usFlow": null,
       "leaders": []
-    },
-    {
-      "key": "robot",
-      "name": "로봇·피지컬 AI",
-      "hot": true,
-      "us": null,
-      "kr": null,
-      "summary": "CES 2027 기대에 한국 로봇주가 올랐어요.",
-      "detail": "내년 1월 CES를 앞두고 피지컬 AI 기대가 커지며 반도체 밖으로 매수가 퍼졌어요. 코스닥 하락 속에서도 로봇주는 강세였어요.",
-      "flows": null,
-      "usFlow": null,
-      "leaders": [
-        { "name": "레인보우로보틱스", "symbol": null, "changePct": 2.1 },
-        { "name": "로보티즈", "symbol": null, "changePct": 1.92 }
-      ]
     }
   ]
 }
