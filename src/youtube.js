@@ -379,7 +379,7 @@ async function autoUpload() {
     return 3;
   };
   const todo = queue().items
-    .filter((it) => !it.draft && it.video && !have.has(norm(it.title)))
+    .filter((it) => !it.draft && !it.review && it.video && !have.has(norm(it.title))) // review: 노아 님이 검수 화면에서 통과·업로드할 때까지 자동 업로드 안 함
     .filter((it) => !(it.issue && now - new Date(it.publishAt).getTime() > 30 * 3600e3))
     .sort((a, b) => rank(a) - rank(b) || String(a.publishAt).localeCompare(String(b.publishAt)));
   const done = [], notes = [];
