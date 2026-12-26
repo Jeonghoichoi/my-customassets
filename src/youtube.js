@@ -197,6 +197,18 @@ function publishTime(it, headers) {
   return t.toISOString().replace(/\.\d{3}Z$/, ".000Z");
 }
 
+// 언어별 제목·설명 (항목에 localizations 가 있을 때만). 시청자 언어에 맞는 제목이 유튜브에서 자동으로 보여요
+function localized(it) {
+  const out = {};
+  for (const [lang, v] of Object.entries(it.localizations || {})) {
+    const title = String(v?.title || "").replace(/[<>]/g, "").trim();
+    if (!title) continue;
+    if ([...title].length > 100) throw fail(400, `${lang} 제목이 100자를 넘어요.`);
+    out[lang] = { title, description: String(v.description || "").replace(/[<>]/g, "") };
+  }
+  return Object.keys(out).length ? out : null;
+}
+
 // 1단계: 업로드 자리 만들기 (제목·설명·태그·예약 시각을 먼저 보내요)
 async function start(id, headers) {
   const it = item(id);
@@ -220,8 +232,10 @@ async function start(id, headers) {
       containsSyntheticMedia: Boolean(it.containsSyntheticMedia), // 비현실적 2D 일러스트/자막 보조는 false, 실사 AI 영상만 true
     },
   };
+  const loc = localized(it);
+  if (loc) body.localizations = loc;
   const notifySubscribers = it.notifySubscribers === false ? "false" : "true";
-  const res = await yt(`https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status&notifySubscribers=${notifySubscribers}`, {
+  const res = await yt(`https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status${loc ? ",localizations" : ""}&notifySubscribers=${notifySubscribers}`, {
     method: "POST",
     headers: { "content-type": "application/json; charset=utf-8", "x-upload-content-length": String(it.size), "x-upload-content-type": "video/mp4" },
     body: JSON.stringify(body),
@@ -284,6 +298,24 @@ async function thumb(id, headers) {
   return { videoId, thumb: path };
 }
 
+async function addCaption(videoId, language, path) {
+  const res = await fetch(media(path));
+  if (!res.ok) throw fail(502, `자막 파일을 가져오지 못했어요 (${res.status}).`);
+  const srt = Buffer.from(await res.arrayBuffer());
+  const b = "bdchef" + Date.now() + language.replace(/\W/g, "");
+  const meta = JSON.stringify({ snippet: { videoId, language, name: language === "ko" ? "한국어" : "", isDraft: false } });
+  const body = Buffer.concat([
+    Buffer.from(`--${b}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${b}\r\ncontent-type: application/octet-stream\r\n\r\n`),
+    srt,
+    Buffer.from(`\r\n--${b}--\r\n`),
+  ]);
+  await yt("https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart", {
+    method: "POST",
+    headers: { "content-type": `multipart/related; boundary=${b}`, "content-length": String(body.length) },
+    body,
+  });
+}
+
 // 3단계: 썸네일·자막 붙이기 (실패해도 영상은 이미 올라가 있어요)
 async function finish(id, headers) {
   const it = item(id);
@@ -300,23 +332,19 @@ async function finish(id, headers) {
   }
   if (it.srt) {
     try {
-      const srt = Buffer.from(await (await fetch(media(it.srt))).arrayBuffer());
-      const b = "bdchef" + Date.now();
-      const meta = JSON.stringify({ snippet: { videoId, language: "ko", name: "한국어", isDraft: false } });
-      const body = Buffer.concat([
-        Buffer.from(`--${b}\r\ncontent-type: application/json; charset=UTF-8\r\n\r\n${meta}\r\n--${b}\r\ncontent-type: application/octet-stream\r\n\r\n`),
-        srt,
-        Buffer.from(`\r\n--${b}--\r\n`),
-      ]);
-      await yt("https://www.googleapis.com/upload/youtube/v3/captions?part=snippet&uploadType=multipart", {
-        method: "POST",
-        headers: { "content-type": `multipart/related; boundary=${b}`, "content-length": String(body.length) },
-        body,
-      });
+      await addCaption(videoId, "ko", it.srt);
       notes.push("한국어 자막을 넣었어요");
     } catch (e) {
       notes.push(`자막은 못 넣었어요: ${e.message}`);
     }
+  }
+  // 다른 언어 자막: captions {"en":"shorts/x_en.srt", …}
+  const more = Object.entries(it.captions || {}).filter(([lang, path]) => lang !== "ko" && path);
+  if (more.length) {
+    const r = await Promise.allSettled(more.map(([lang, path]) => addCaption(videoId, lang, path)));
+    const ok = more.filter((_, k) => r[k].status === "fulfilled").map(([lang]) => lang);
+    if (ok.length) notes.push(`다른 언어 자막 ${ok.length}개를 넣었어요 (${ok.join(", ")})`);
+    r.forEach((x, k) => { if (x.status === "rejected") notes.push(`${more[k][0]} 자막은 못 넣었어요: ${x.reason?.message || x.reason}`); });
   }
   return { videoId, url: `https://youtu.be/${videoId}`, notes };
 }
